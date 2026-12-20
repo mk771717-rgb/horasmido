@@ -3,163 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة سكان ميدو — تقييم الحراس</title>
+  <title>ميدو — بوابة السكان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #162033;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --border: rgba(255,255,255,0.09);
+      --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8;
+      --ink: #0d231d; --muted: #5d736c; --emerald: #0b6e56; --mint: #e3f5ee;
+      --gold: #d99b16; --line: rgba(13, 35, 29, 0.08);
+      --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
+      --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
+      margin: 0; font-family: "Cairo", system-ui, sans-serif; color: var(--ink);
+      background: radial-gradient(circle at 90% 0%, rgba(18,155,118,0.13), transparent 42%), var(--bg);
+      padding-bottom: 92px;
     }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 14px 16px;
-      display: flex; justify-content: space-between; align-items: center;
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
     }
-    .title { font-weight: 800; font-size: 16px; }
-    .sub { font-size: 12px; color: var(--muted); }
-    main { max-width: 760px; margin: 0 auto; padding: 14px; display: grid; gap: 14px; }
-    .hero {
-      background: linear-gradient(135deg, rgba(16,185,129,0.22), rgba(15,23,42,0.9));
-      border: 1px solid rgba(16,185,129,0.35); border-radius: 18px; padding: 16px;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(145deg,#084c3c,#14b88a); color: #fff; display: grid; place-items: center; font-size: 19px; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .star-hero {
+      background: linear-gradient(135deg, #073f32, #0b6e56 60%, #14a87e);
+      color: #fff; border-radius: 26px; padding: 20px; box-shadow: var(--shadow-md);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px;
-    }
-    .guard-card {
-      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; display: flex; gap: 12px; align-items: center; justify-content: space-between;
-      margin-top: 10px;
-    }
-    .avatar {
-      width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
-      background: #0f172a; border: 1px solid var(--border); flex-shrink: 0;
-    }
-    button {
-      border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700;
-      cursor: pointer; background: var(--accent); color: #fff; font-size: 13px;
-    }
-    button:hover { background: var(--accent-dark); }
-    button.secondary { background: #334155; }
-    input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 14px;
-    }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
-    .modal {
-      position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,0.65);
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .sheet {
-      width: 100%; max-width: 620px; background: var(--card); border-top-left-radius: 20px;
-      border-top-right-radius: 20px; padding: 18px; border: 1px solid var(--border);
-    }
-    .nav {
-      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(2, 1fr); padding: 8px;
-    }
-    .nav button { background: transparent; color: var(--muted); padding: 10px; }
-    .nav button.active { color: #34d399; background: rgba(16,185,129,0.12); }
+    .search { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; font-size: 14px; box-shadow: var(--shadow-sm); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 11px; }
+    .top { display: flex; gap: 11px; align-items: center; }
+    .avatar { width: 56px; height: 56px; border-radius: 18px; object-fit: cover; background: var(--mint); flex-shrink: 0; }
+    .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .chip { margin-right: auto; background: #fff8e6; color: #9a6700; border: 1px solid rgba(217,155,22,0.28); padding: 4px 9px; border-radius: 12px; font-size: 12px; font-weight: 900; }
+    .btn { border: 0; border-radius: 13px; padding: 10px 14px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--emerald); color: #fff; }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(9,24,19,0.55); display: flex; align-items: flex-end; justify-content: center; }
+    .sheet { width: 100%; max-width: 620px; background: var(--surface); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 13.5px; }
+    .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(360px, calc(100% - 24px)); background: rgba(255,255,255,0.95); border: 1px solid var(--line); border-radius: 22px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; box-shadow: 0 14px 32px rgba(13,35,29,0.16); }
+    .dock button { border: 0; background: transparent; border-radius: 16px; padding: 10px; font-family: inherit; font-weight: 800; color: var(--muted); cursor: pointer; }
+    .dock button.active { background: var(--mint); color: var(--emerald); }
     .hidden { display: none !important; }
-    .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
-      background: #065f46; color: #ecfdf5; padding: 10px 16px; border-radius: 12px;
-      font-size: 13px; font-weight: 700; z-index: 50;
-    }
+    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 60; background: #073f32; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; }
   </style>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="title">بوابة سكان عمارات ميدو</div>
-      <div class="sub">تقييم الحراس الشهري — يعتمد بواسطة رئيس الاتحاد</div>
-    </div>
-    <span class="sub" id="connText">...</span>
+  <header class="topbar">
+    <div class="brand"><div class="logo">🏢</div><div><strong style="font-size:15px;">عمارات ميدو</strong><div class="muted">بوابة السكان</div></div></div>
+    <span class="muted" id="liveTxt">...</span>
   </header>
-
   <div class="toast hidden" id="toast"></div>
 
-  <main>
+  <main class="wrap">
     <section id="tab-home">
-      <div class="hero" id="starBanner">
-        <div class="sub">نجم الشهر (بناءً على التقييمات المعتمدة)</div>
-        <div style="font-size:18px; font-weight:800; margin-top:4px;">جاري التحميل...</div>
+      <div class="star-hero" id="starBox">
+        <div><div class="muted" style="color:rgba(255,255,255,0.8)">نجم الشهر</div><div style="font-size:20px;font-weight:900;">جاري التحميل...</div></div>
       </div>
-
-      <div class="card">
-        <input id="searchInput" placeholder="ابحث باسم الحارس أو رقم العمارة..." />
-        <div id="guardsContainer"></div>
-      </div>
+      <div style="margin:12px 0;"><input class="search" id="q" placeholder="ابحث باسم الحارس أو رقم العمارة..." /></div>
+      <div class="grid" id="cards"></div>
     </section>
-
-    <section id="tab-rank" class="hidden">
-      <div class="card">
-        <strong>الترتيب العام للحراس</strong>
-        <div id="rankContainer"></div>
-      </div>
-    </section>
+    <section id="tab-rank" class="hidden"><div id="rankList" style="display:grid;gap:10px;"></div></section>
   </main>
 
-  <div class="modal hidden" id="reviewModal">
+  <div class="sheet-bg hidden" id="sheetBg">
     <div class="sheet">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <strong id="modalTitle">تقييم الحارس</strong>
-        <button class="secondary" type="button" onclick="closeModal()">إغلاق</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="sheetTitle">تقييم الحارس</strong>
+        <button class="btn btn-soft" type="button" onclick="closeSheet()">إغلاق</button>
       </div>
-      <form id="reviewForm" style="display:grid; gap:10px;">
-        <input type="hidden" id="revGuardId" />
-        <div>
-          <label>اسم الساكن (اختياري)</label>
-          <input id="revName" placeholder="مثال: م. خالد فؤاد" />
+      <form id="revForm" style="display:grid;gap:10px;">
+        <input type="hidden" id="rGuardId" />
+        <div class="grid2">
+          <div><label>الاسم (اختياري)</label><input id="rName" placeholder="م. خالد فؤاد" /></div>
+          <div><label>الشقة / الدور</label><input id="rUnit" placeholder="شقة 12 - الدور 5" /></div>
         </div>
-        <div>
-          <label>الشقة / الدور</label>
-          <input id="revUnit" placeholder="مثال: شقة 12 - الدور 5" />
+        <div class="grid2">
+          <div><label>النظافة</label><select id="c1"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+          <div><label>الأمان</label><select id="c2"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+          <div><label>الاستجابة</label><select id="c3"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
+          <div><label>التعامل</label><select id="c4"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
         </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <div>
-            <label>النظافة والنظام</label>
-            <select id="rClean"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-          </div>
-          <div>
-            <label>الأمان والانضباط</label>
-            <select id="rSafety"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-          </div>
-          <div>
-            <label>سرعة الاستجابة</label>
-            <select id="rSpeed"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-          </div>
-          <div>
-            <label>حسن التعامل</label>
-            <select id="rEthics"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select>
-          </div>
-        </div>
-        <div>
-          <label>إشادة أو مميزات لاحظتها</label>
-          <textarea id="revNote" placeholder="اكتب ملاحظتك..."></textarea>
-        </div>
-        <button type="submit">إرسال التقييم للمراجعة</button>
+        <div><label>ملاحظة أو إشادة</label><textarea id="rNote" rows="3" placeholder="اكتب رأيك..."></textarea></div>
+        <button class="btn" type="submit">إرسال التقييم للمراجعة</button>
       </form>
     </div>
   </div>
 
-  <nav class="nav">
-    <button class="active" data-tab="home">الرئيسية</button>
-    <button data-tab="rank">الترتيب</button>
+  <nav class="dock">
+    <button class="active" data-t="home">🏠 الرئيسية</button>
+    <button data-t="rank">🏆 الترتيب</button>
   </nav>
 
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -168,117 +108,74 @@
     const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
-
-    let guards = {};
-    let approvedReviews = {};
+    let guards = {}, approved = {};
     const $ = (id) => document.getElementById(id);
+    const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2600); };
 
-    function showToast(msg) {
-      const el = $("toast");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add("hidden"), 2800);
-    }
+    window.openSheet = (id, name) => { $("rGuardId").value = id; $("sheetTitle").textContent = "تقييم: " + name; $("sheetBg").classList.remove("hidden"); };
+    window.closeSheet = () => $("sheetBg").classList.add("hidden");
 
-    function openReviewModal(id, name) {
-      $("revGuardId").value = id;
-      $("modalTitle").textContent = `تقييم: ${name}`;
-      $("reviewModal").classList.remove("hidden");
-    }
-    window.openReviewModal = openReviewModal;
-    window.closeModal = () => $("reviewModal").classList.add("hidden");
-
-    function getRankedGuards() {
+    function ranked() {
       return Object.values(guards || {}).map((g) => {
-        const list = Object.values(approvedReviews || {}).filter((r) => r.guardId === g.id);
+        const list = Object.values(approved || {}).filter((r) => r.guardId === g.id);
         const count = list.length;
-        const avg = count
-          ? Number((list.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2))
-          : Number(g.avgRating || 0);
+        const avg = count ? Number((list.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2)) : Number(g.avgRating || 0);
         return { ...g, avg, count };
       }).sort((a, b) => (b.avg - a.avg) || (b.count - a.count));
     }
 
     function render() {
-      const ranked = getRankedGuards();
-      const top = ranked.find((g) => g.count > 0) || ranked[0];
-      $("starBanner").innerHTML = top
-        ? `<div class="sub">نجم الشهر (تقييمات معتمدة)</div>
-           <div style="font-size:18px; font-weight:800; margin-top:4px;">★ ${top.avg} — ${top.name} (${top.building || ""})</div>`
-        : `<div class="sub">لا يوجد تقييمات معتمدة بعد</div>`;
+      const r = ranked();
+      const top = r.find((x) => x.count > 0) || r[0];
+      $("starBox").innerHTML = top
+        ? `<div><div class="muted" style="color:rgba(255,255,255,0.8)">⭐ نجم الشهر</div><div style="font-size:20px;font-weight:900;">${top.name} — ${top.building || ""}</div></div><div style="background:rgba(255,255,255,0.18);padding:8px 14px;border-radius:16px;font-weight:900;">★ ${top.avg}</div>`
+        : `<div><div style="font-size:16px;font-weight:800;">لا توجد تقييمات معتمدة بعد</div></div>`;
 
-      const q = ($("searchInput").value || "").trim().toLowerCase();
-      const filtered = ranked.filter((g) =>
-        !q || (g.name || "").toLowerCase().includes(q) || (g.building || "").toLowerCase().includes(q)
-      );
+      const term = ($("q").value || "").trim().toLowerCase();
+      const items = r.filter((g) => !term || (g.name || "").toLowerCase().includes(term) || (g.building || "").toLowerCase().includes(term));
+      $("cards").innerHTML = items.map((g) => `
+        <div class="card">
+          <div class="top">
+            <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
+            <div><div style="font-weight:900;">${g.name}</div><div class="muted">${g.building || "-"} • ${g.count} تقييم</div></div>
+            <div class="chip">★ ${g.avg}</div>
+          </div>
+          ${g.perks ? `<div class="muted">${g.perks}</div>` : ""}
+          <button class="btn" onclick="openSheet('${g.id}','${(g.name||"").replace(/'/g,"")}')">تقييم الحارس</button>
+        </div>
+      `).join("");
 
-      $("guardsContainer").innerHTML = filtered.length
-        ? filtered.map((g) => `
-            <div class="guard-card">
-              <div style="display:flex; gap:12px; align-items:center;">
-                <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
-                <div>
-                  <div><strong>${g.name}</strong> <span class="sub">(${g.building || "-"})</span></div>
-                  <div class="sub">★ ${g.avg} (${g.count} تقييم معتمد) • إجازة: ${g.dayOff || "—"}</div>
-                  ${g.perks ? `<div class="sub" style="margin-top:3px;">${g.perks}</div>` : ""}
-                </div>
-              </div>
-              <button type="button" onclick="openReviewModal('${g.id}', '${(g.name || "").replace(/'/g, "")}')">تقييم</button>
-            </div>
-          `).join("")
-        : `<p class="sub">لا توجد نتائج مطابقة.</p>`;
-
-      $("rankContainer").innerHTML = ranked.map((g, i) => `
-        <div class="guard-card">
-          <div><strong>#${i + 1} ${g.name}</strong> <span class="sub">(${g.building || "-"})</span></div>
-          <div><strong>★ ${g.avg}</strong> <span class="sub">(${g.count})</span></div>
+      $("rankList").innerHTML = r.map((g, i) => `
+        <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;">
+          <div><strong>#${i+1} ${g.name}</strong> <span class="muted">(${g.building || "-"})</span></div>
+          <div class="chip">★ ${g.avg} (${g.count})</div>
         </div>
       `).join("");
     }
 
-    $("reviewForm").addEventListener("submit", async (e) => {
+    $("revForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const ratings = {
-        clean: Number($("rClean").value),
-        safety: Number($("rSafety").value),
-        speed: Number($("rSpeed").value),
-        ethics: Number($("rEthics").value)
-      };
-      const overall = Number(((ratings.clean + ratings.safety + ratings.speed + ratings.ethics) / 4).toFixed(2));
+      const vals = [+$("c1").value, +$("c2").value, +$("c3").value, +$("c4").value];
+      const overall = Number((vals.reduce((a,b)=>a+b,0)/4).toFixed(2));
       await db.ref("reviews").push({
-        guardId: $("revGuardId").value,
-        residentName: $("revName").value.trim() || "ساكن",
-        unit: $("revUnit").value.trim(),
-        ratings,
-        overall,
-        note: $("revNote").value.trim(),
-        status: "pending",
-        createdAt: Date.now()
+        guardId: $("rGuardId").value, residentName: $("rName").value.trim() || "ساكن",
+        unit: $("rUnit").value.trim(), overall, note: $("rNote").value.trim(),
+        status: "pending", createdAt: Date.now()
       });
-      $("reviewForm").reset();
-      closeModal();
-      showToast("تم إرسال التقييم — بانتظار اعتماد رئيس الاتحاد");
+      $("revForm").reset(); closeSheet(); toast("تم إرسال التقييم — بانتظار الاعتماد");
     });
 
-    $("searchInput").addEventListener("input", render);
+    $("q").addEventListener("input", render);
+    document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      $("tab-home").classList.toggle("hidden", b.dataset.t !== "home");
+      $("tab-rank").classList.toggle("hidden", b.dataset.t !== "rank");
+    }));
 
-    document.querySelectorAll(".nav button").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        $("tab-home").classList.toggle("hidden", tab !== "home");
-        $("tab-rank").classList.toggle("hidden", tab !== "rank");
-      });
-    });
-
-    db.ref(".info/connected").on("value", (s) => { $("connText").textContent = s.val() ? "مباشر" : "أوفلاين"; });
+    db.ref(".info/connected").on("value", (s) => $("liveTxt").textContent = s.val() ? "مباشر" : "أوفلاين");
     db.ref("public_guards").on("value", (s) => { guards = s.val() || {}; render(); });
-    db.ref("reviews").orderByChild("status").equalTo("approved").on("value", (s) => {
-      approvedReviews = s.val() || {};
-      render();
-    });
+    db.ref("reviews").orderByChild("status").equalTo("approved").on("value", (s) => { approved = s.val() || {}; render(); });
   </script>
 </body>
 </html>
