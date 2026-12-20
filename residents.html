@@ -11,7 +11,8 @@
     :root {
       --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8;
       --ink: #0d231d; --muted: #5d736c; --emerald: #0b6e56; --mint: #e3f5ee;
-      --gold: #d99b16; --warn-bg: #fff4db; --warn-ink: #9c6200;
+      --gold: #d99b16; --gold-off: #d6dfd9;
+      --warn-bg: #fff4db; --warn-ink: #9c6200;
       --danger: #cf3b3b; --danger-bg: #fdecec;
       --line: rgba(13, 35, 29, 0.08);
       --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
@@ -21,7 +22,7 @@
     body {
       margin: 0; font-family: "Cairo", system-ui, sans-serif; color: var(--ink);
       background: radial-gradient(circle at 90% 0%, rgba(18,155,118,0.13), transparent 42%), var(--bg);
-      padding-bottom: 96px;
+      padding-bottom: 100px;
     }
     .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .topbar {
@@ -50,8 +51,19 @@
     .card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
     .top { display: flex; gap: 11px; align-items: center; }
     .avatar { width: 56px; height: 56px; border-radius: 18px; object-fit: cover; background: var(--mint); flex-shrink: 0; }
+    .nick { color: var(--emerald); font-weight: 800; font-size: 13px; }
     .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
-    .chip { margin-right: auto; background: #fff8e6; color: #9a6700; border: 1px solid rgba(217,155,22,0.28); padding: 4px 9px; border-radius: 12px; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; }
+
+    .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
+    .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
+    .star-ico.on { color: var(--gold); }
+    .stars-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
+
+    .rate-picker { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 8px 12px; }
+    .star-btn { background: none; border: 0; padding: 2px; cursor: pointer; color: var(--gold-off); display: inline-flex; }
+    .star-btn svg { width: 22px; height: 22px; }
+    .star-btn.on { color: var(--gold); }
+
     .status-banner { border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
     .st-black { background: var(--danger-bg); color: var(--danger); }
     .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
@@ -61,11 +73,12 @@
     .sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow: auto; background: var(--surface); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 20px; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 13.5px; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 13.5px; }
     .privacy-note { background: var(--mint); color: var(--emerald); border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
     .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(380px, calc(100% - 24px)); background: rgba(255,255,255,0.95); border: 1px solid var(--line); border-radius: 22px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; box-shadow: 0 14px 32px rgba(13,35,29,0.16); }
     .dock button { border: 0; background: transparent; border-radius: 16px; padding: 10px; font-family: inherit; font-weight: 800; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .dock button.active { background: var(--mint); color: var(--emerald); }
+    .app-footer { text-align: center; padding: 16px 12px 10px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
     .hidden { display: none !important; }
     .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 60; background: #073f32; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; }
   </style>
@@ -92,7 +105,7 @@
       <div class="star-hero" id="starBox">
         <div><div class="muted" style="color:rgba(255,255,255,0.8)">نجم الشهر</div><div style="font-size:20px;font-weight:900;">جاري التحميل...</div></div>
       </div>
-      <div style="margin:12px 0 10px;"><input class="search" id="q" placeholder="ابحث باسم الحارس أو رقم العمارة..." /></div>
+      <div style="margin:12px 0 10px;"><input class="search" id="q" placeholder="ابحث باسم الحارس، اسم الشهرة، أو رقم العمارة..." /></div>
       <div class="filters" style="margin-bottom:12px;">
         <button class="chip-btn active" data-f="all" onclick="setFilter('all')">الكل</button>
         <button class="chip-btn" data-f="warning" onclick="setFilter('warning')"><svg class="ico"><use href="#i-warn"/></svg> قائمة التحذيرات (≤3)</button>
@@ -101,6 +114,7 @@
       <div class="grid" id="cards"></div>
     </section>
     <section id="tab-rank" class="hidden"><div id="rankList" style="display:grid;gap:10px;"></div></section>
+    <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد</footer>
   </main>
 
   <div class="sheet-bg hidden" id="sheetBg">
@@ -120,12 +134,12 @@
           <div><label>رقم البرج</label><input id="rTower" required placeholder="برج 3" /></div>
           <div><label>رقم الشقة</label><input id="rUnit" required placeholder="شقة 12 - الدور 5" /></div>
         </div>
-        <div class="grid2">
-          <div><label>النظافة</label><select id="c1"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-          <div><label>الأمان</label><select id="c2"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-          <div><label>الاستجابة</label><select id="c3"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-          <div><label>التعامل</label><select id="c4"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></div>
-        </div>
+
+        <div class="rate-picker" data-k="c1"><strong>النظافة</strong><div class="stars-row" id="pick-c1"></div></div>
+        <div class="rate-picker" data-k="c2"><strong>الأمان</strong><div class="stars-row" id="pick-c2"></div></div>
+        <div class="rate-picker" data-k="c3"><strong>الاستجابة</strong><div class="stars-row" id="pick-c3"></div></div>
+        <div class="rate-picker" data-k="c4"><strong>التعامل</strong><div class="stars-row" id="pick-c4"></div></div>
+
         <div><label>ملاحظة أو إشادة</label><textarea id="rNote" rows="3" placeholder="اكتب رأيك..."></textarea></div>
         <button class="btn" type="submit"><svg class="ico"><use href="#i-star"/></svg> إرسال التقييم بسرية للمراجعة</button>
       </form>
@@ -144,15 +158,42 @@
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
     let guards = {}, approved = {}, filterMode = "all";
+    const scores = { c1: 5, c2: 5, c3: 5, c4: 5 };
     const $ = (id) => document.getElementById(id);
     const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2800); };
+
+    function renderStars(score) {
+      const rounded = Math.round(Number(score || 0));
+      let html = `<span class="stars-row" title="${score || 0} من 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<svg class="star-ico ${i <= rounded ? "on" : ""}"><use href="#i-star"/></svg>`;
+      }
+      html += `</span>`;
+      return html;
+    }
+
+    function renderPickers() {
+      ["c1", "c2", "c3", "c4"].forEach((k) => {
+        const val = scores[k];
+        $("pick-" + k).innerHTML = [1,2,3,4,5].map((n) =>
+          `<button type="button" class="star-btn ${n <= val ? "on" : ""}" onclick="setScore('${k}',${n})"><svg><use href="#i-star"/></svg></button>`
+        ).join("");
+      });
+    }
+    window.setScore = (k, n) => { scores[k] = n; renderPickers(); };
 
     window.setFilter = (f) => {
       filterMode = f;
       document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f));
       render();
     };
-    window.openSheet = (id, name) => { $("rGuardId").value = id; $("sheetTitle").textContent = "تقييم: " + name; $("sheetBg").classList.remove("hidden"); };
+    window.openSheet = (id, name, nick) => {
+      $("rGuardId").value = id;
+      $("sheetTitle").textContent = "تقييم: " + name + (nick ? ` (${nick})` : "");
+      scores.c1 = scores.c2 = scores.c3 = scores.c4 = 5;
+      renderPickers();
+      $("sheetBg").classList.remove("hidden");
+    };
     window.closeSheet = () => $("sheetBg").classList.add("hidden");
 
     function ranked() {
@@ -170,12 +211,12 @@
       const r = ranked();
       const top = r.find((x) => !x.isBlack && x.count > 0) || r.find((x) => !x.isBlack) || r[0];
       $("starBox").innerHTML = top
-        ? `<div><div class="muted" style="color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:5px;"><svg class="ico"><use href="#i-star"/></svg> نجم الشهر</div><div style="font-size:20px;font-weight:900;">${top.name} — ${top.building || ""}</div></div><div style="background:rgba(255,255,255,0.18);padding:8px 14px;border-radius:16px;font-weight:900;">★ ${top.avg}</div>`
+        ? `<div><div class="muted" style="color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:5px;"><svg class="ico"><use href="#i-star"/></svg> نجم الشهر</div><div style="font-size:19px;font-weight:900;">${top.name}${top.nickname ? ` (${top.nickname})` : ""} — ${top.building || ""}</div></div><div style="background:rgba(255,255,255,0.18);padding:8px 12px;border-radius:16px;">${renderStars(top.avg)}</div>`
         : `<div><div style="font-size:16px;font-weight:800;">لا توجد تقييمات معتمدة بعد</div></div>`;
 
       const term = ($("q").value || "").trim().toLowerCase();
       const items = r.filter((g) => {
-        const match = !term || (g.name || "").toLowerCase().includes(term) || (g.building || "").toLowerCase().includes(term);
+        const match = !term || (g.name || "").toLowerCase().includes(term) || (g.nickname || "").toLowerCase().includes(term) || (g.building || "").toLowerCase().includes(term);
         if (!match) return false;
         if (filterMode === "warning") return g.isWarn;
         if (filterMode === "blacklist") return g.isBlack;
@@ -183,6 +224,7 @@
       });
 
       $("cards").innerHTML = items.map((g) => {
+        const nickTxt = g.nickname ? ` <span class="nick">(${g.nickname})</span>` : "";
         const banner = g.isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>قائمة سوداء${g.blackReason ? " — " + g.blackReason : ""}</span></div>`
           : g.isWarn
@@ -192,28 +234,30 @@
           <div class="card ${g.isBlack ? "is-black" : ""}">
             <div class="top">
               <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
-              <div><div style="font-weight:900;">${g.name}</div><div class="muted">${g.building || "-"} • ${g.count} تقييم</div></div>
-              <div class="chip"><svg class="ico" style="width:13px;height:13px;"><use href="#i-star"/></svg> ${g.avg}</div>
+              <div><div style="font-weight:900;">${g.name}${nickTxt}</div><div class="muted">${g.building || "-"}</div></div>
+            </div>
+            <div class="stars-box">
+              ${renderStars(g.avg)}
+              <span class="muted">${g.count} تقييم</span>
             </div>
             ${banner}
             ${g.perks ? `<div class="muted">${g.perks}</div>` : ""}
-            <button class="btn" onclick="openSheet('${g.id}','${(g.name||"").replace(/'/g,"")}')"><svg class="ico"><use href="#i-star"/></svg> تقييم الحارس</button>
+            <button class="btn" onclick="openSheet('${g.id}','${(g.name||"").replace(/'/g,"")}','${(g.nickname||"").replace(/'/g,"")}')"><svg class="ico"><use href="#i-star"/></svg> تقييم الحارس</button>
           </div>
         `;
       }).join("");
 
       $("rankList").innerHTML = r.filter((g) => !g.isBlack).map((g, i) => `
-        <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;">
-          <div><strong>#${i+1} ${g.name}</strong> <span class="muted">(${g.building || "-"})</span></div>
-          <div class="chip">★ ${g.avg} (${g.count})</div>
+        <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div><strong>#${i+1} ${g.name}</strong>${g.nickname ? ` <span class="nick">(${g.nickname})</span>` : ""} <span class="muted">(${g.building || "-"})</span></div>
+          <div style="display:flex;align-items:center;gap:6px;">${renderStars(g.avg)}<span class="muted">(${g.count})</span></div>
         </div>
       `).join("");
     }
 
     $("revForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const vals = [+$("c1").value, +$("c2").value, +$("c3").value, +$("c4").value];
-      const overall = Number((vals.reduce((a,b)=>a+b,0)/4).toFixed(2));
+      const overall = Number(((scores.c1 + scores.c2 + scores.c3 + scores.c4) / 4).toFixed(2));
       const ref = db.ref("reviews").push();
       const rid = ref.key;
       await Promise.all([
@@ -234,6 +278,7 @@
     db.ref(".info/connected").on("value", (s) => $("liveTxt").textContent = s.val() ? "مباشر" : "أوفلاين");
     db.ref("public_guards").on("value", (s) => { guards = s.val() || {}; render(); });
     db.ref("reviews").orderByChild("status").equalTo("approved").on("value", (s) => { approved = s.val() || {}; render(); });
+    renderPickers();
   </script>
 </body>
 </html>
