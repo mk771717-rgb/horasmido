@@ -2,1741 +2,460 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>حراس عمارات ميدو — اتحاد الملاك</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Cairo & Tajawal -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
-          },
-          colors: {
-            emeraldDeep: '#064e3b',
-            slateDeep: '#0f172a',
-          },
-          boxShadow: {
-            app: '0 25px 60px -15px rgba(15, 23, 42, 0.35)',
-            card: '0 6px 20px -6px rgba(15, 23, 42, 0.08)',
-            nav: '0 -8px 25px -6px rgba(15, 23, 42, 0.1)',
-          }
-        }
-      }
-    };
-  </script>
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة حراس عمارات ميدو — رئيس الاتحاد</title>
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.09);
     }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Cairo', 'Tajawal', sans-serif;
-      background: radial-gradient(circle at top right, #e2e8f0, #cbd5e1);
-      color: #0f172a;
       margin: 0;
-      padding: 0;
-      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
     }
-
-    /* Native Mobile App Shell (max-width 430px centered) */
-    .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background-color: #f4f7f6;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-    }
-
-    @media (min-width: 480px) {
-      body {
-        padding: 20px 0;
-      }
-      .app-shell {
-        min-height: calc(100vh - 40px);
-        max-height: 900px;
-        border-radius: 36px;
-        box-shadow: 0 25px 60px -15px rgba(15, 23, 42, 0.35), 0 0 0 8px rgba(15, 23, 42, 0.06);
-        overflow: hidden;
-      }
-    }
-
-    /* Scrollable App Content */
-    .app-content {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 96px;
-      scroll-behavior: smooth;
-    }
-    .app-content::-webkit-scrollbar {
-      width: 4px;
-    }
-    .app-content::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-
-    /* Bottom Navigation Bar */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 430px;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(226, 232, 240, 0.9);
-      box-shadow: 0 -8px 25px -6px rgba(15, 23, 42, 0.1);
-    }
-
-    @media (min-width: 480px) {
-      .bottom-nav {
-        position: absolute;
-        border-bottom-left-radius: 36px;
-        border-bottom-right-radius: 36px;
-      }
-    }
-
-    /* Glassmorphism Hero Banner */
-    .hero-gradient {
-      background: linear-gradient(135deg, #022c22 0%, #065f46 52%, #0d9488 100%);
-    }
-    .glass-chip {
-      background: rgba(255, 255, 255, 0.14);
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-
-    /* Bottom Sheet Modal Animation */
-    .sheet-backdrop {
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+    .title { font-weight: 800; font-size: 16px; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .pill {
+      font-size: 11px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
+      white-space: nowrap;
     }
-    .sheet-backdrop.active {
-      opacity: 1;
-      pointer-events: auto;
+    main { max-width: 780px; margin: 0 auto; padding: 14px; display: grid; gap: 14px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
     }
-    .sheet-panel {
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      font-size: 14px;
     }
-    .sheet-backdrop.active .sheet-panel {
-      transform: translateY(0);
+    textarea { min-height: 76px; resize: vertical; }
+    button {
+      border: 0; border-radius: 10px; padding: 10px 14px;
+      font-weight: 700; cursor: pointer; font-size: 13px; color: #fff;
+      background: var(--accent);
     }
-
-    /* Smooth Tab Transition */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    button:hover { background: var(--accent-dark); }
+    button.secondary { background: #334155; }
+    button.danger { background: var(--danger); }
+    button.small { padding: 7px 11px; font-size: 12px; }
+    .guard-item {
+      display: flex; gap: 12px; align-items: center; justify-content: space-between;
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-top: 10px;
     }
-    .animate-fade-up {
-      animation: fadeUp 0.25s ease-out forwards;
+    .avatar {
+      width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
+      background: #0f172a; border: 1px solid var(--border); flex-shrink: 0;
     }
-
-    /* Star interactive pop */
-    .star-tap {
-      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    .review-card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-top: 10px;
     }
-    .star-tap:active {
-      transform: scale(0.85);
+    .badge-pending { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
+    .badge-approved { background: rgba(16,185,129,0.18); color: #34d399; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
+    .nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px;
     }
-    .star-tap:hover {
-      transform: scale(1.15);
+    .nav button {
+      background: transparent; color: var(--muted); display: flex; flex-direction: column;
+      align-items: center; gap: 3px; padding: 8px; position: relative;
     }
-
-    /* Crown Float */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-6deg); }
-      50% { transform: translateY(-4px) rotate(4deg); }
+    .nav button.active { color: #34d399; background: rgba(16,185,129,0.12); }
+    .count-dot {
+      position: absolute; top: 3px; left: 22%;
+      background: var(--warn); color: #0f172a; font-size: 10px; font-weight: 800;
+      padding: 1px 6px; border-radius: 999px;
     }
-    .crown-float {
-      animation: floatSlow 3s ease-in-out infinite;
+    .hidden { display: none !important; }
+    .imgs-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .imgs-preview img { width: 92px; height: 62px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .toast {
+      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      background: #065f46; color: #ecfdf5; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; z-index: 50; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
     }
   </style>
 </head>
 <body>
-
-  <!-- ==================== MOBILE APP SHELL ==================== -->
-  <div class="app-shell">
-
-    <!-- Top App Header -->
-    <header class="sticky top-0 z-30 bg-[#f4f7f6]/90 backdrop-blur-md px-4 pt-4 pb-3 border-b border-slate-200/70 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center shadow-md shadow-emerald-600/25 shrink-0">
-          <i data-lucide="shield-check" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h1 class="text-sm font-extrabold text-slate-900 leading-tight">حراس عمارات ميدو</h1>
-          <p class="text-[11px] font-semibold text-emerald-700">اتحاد الملاك • التقييم الرسمي</p>
-        </div>
-      </div>
-
-      <!-- Month Selector Pill -->
-      <div class="relative">
-        <select id="global-month-select"
-          class="appearance-none bg-white border border-slate-200/90 text-slate-800 text-[11px] font-bold rounded-full pr-3 pl-7 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30 cursor-pointer">
-        </select>
-        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-      </div>
-    </header>
-
-    <!-- Main Scrollable Content -->
-    <main class="app-content px-4 pt-4 space-y-5">
-
-      <!-- ==================== TAB 1: HOME (الرئيسية - للملاك) ==================== -->
-      <section id="view-home" class="space-y-4 animate-fade-up">
-
-        <!-- Hero Card: نجم الشهر -->
-        <div id="hero-star-card" class="hero-gradient relative rounded-[26px] p-4 text-white overflow-hidden shadow-xl shadow-emerald-950/20">
-          <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-teal-300/20 blur-2xl pointer-events-none"></div>
-          <div class="absolute -right-8 -bottom-10 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
-          <div class="relative z-10" id="hero-star-content"></div>
-        </div>
-
-        <!-- Quick Stats Row -->
-        <div class="grid grid-cols-3 gap-2">
-          <div class="bg-white rounded-2xl p-2.5 text-center shadow-card border border-slate-100">
-            <div class="text-lg font-black text-slate-900" id="stat-total-guards">0</div>
-            <div class="text-[10px] font-semibold text-slate-500">إجمالي الحراس</div>
-          </div>
-          <div class="bg-white rounded-2xl p-2.5 text-center shadow-card border border-slate-100">
-            <div class="text-lg font-black text-emerald-700" id="stat-avg-rating">0.0</div>
-            <div class="text-[10px] font-semibold text-slate-500">متوسط التقييم</div>
-          </div>
-          <div class="bg-white rounded-2xl p-2.5 text-center shadow-card border border-slate-100">
-            <div class="text-lg font-black text-amber-600" id="stat-total-traits">0</div>
-            <div class="text-[10px] font-semibold text-slate-500">ميزة وإشادة</div>
-          </div>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="relative">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input type="text" id="home-search"
-            placeholder="ابحث باسم الحارس أو رقم العمارة..."
-            class="w-full bg-white border border-slate-200/80 rounded-2xl pr-10 pl-4 py-3 text-sm font-medium text-slate-800 placeholder:text-slate-400 shadow-card focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 transition" />
-        </div>
-
-        <!-- Guards Cards List -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm font-extrabold text-slate-800">حراس عمارات ميدو</h2>
-            <span class="text-[10px] font-semibold text-slate-500">اضغط على البطاقة للتفاصيل</span>
-          </div>
-          <div id="home-guards-list" class="space-y-3"></div>
-        </div>
-
-        <!-- Credit Footer -->
-        <div class="pt-3 pb-2 text-center">
-          <p class="text-[11px] font-bold text-slate-400">فكرة وتنفيذ م/ محمد خالد</p>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 2: LEADERBOARD (الترتيب) ==================== -->
-      <section id="view-leaderboard" class="hidden space-y-5 animate-fade-up">
-        <div class="text-center pt-1">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold mb-2">
-            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-            ترتيب التميز الشهري
-          </span>
-          <h2 class="text-xl font-black text-slate-900">أفضل حراس عمارات ميدو</h2>
-          <p class="text-xs font-medium text-slate-500 mt-0.5" id="leaderboard-subtitle"></p>
-        </div>
-
-        <!-- Top 3 Podium -->
-        <div id="leaderboard-podium" class="flex items-end justify-center gap-2 pt-4 pb-2 px-1"></div>
-
-        <!-- Full Ranked List with Score Bars -->
-        <div class="space-y-2.5" id="leaderboard-list"></div>
-
-        <!-- Credit Footer -->
-        <div class="pt-3 pb-2 text-center">
-          <p class="text-[11px] font-bold text-slate-400">فكرة وتنفيذ م/ محمد خالد</p>
-        </div>
-      </section>
-
-      <!-- ==================== TAB 3: ADMIN (الإدارة) ==================== -->
-      <section id="view-admin" class="hidden space-y-4 animate-fade-up">
-        <!-- Admin Banner -->
-        <div class="bg-slate-900 text-white rounded-[24px] p-4 relative overflow-hidden shadow-lg">
-          <div class="absolute -left-8 -top-8 w-28 h-28 bg-emerald-500/20 rounded-full blur-xl pointer-events-none"></div>
-          <div class="relative z-10 flex items-center justify-between gap-3">
-            <div>
-              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 mb-1">
-                <i data-lucide="lock-keyhole" class="w-3.5 h-3.5"></i>
-                صلاحية رئيس اتحاد الملاك
-              </div>
-              <h2 class="text-base font-extrabold leading-snug">إدارة الحراس والتقييمات</h2>
-              <p class="text-[11px] text-slate-300 mt-1">يمكنك عرض الملف الرسمي السري، تعديل البيانات، أو التقييم الشهري.</p>
-            </div>
-            <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-              <i data-lucide="sliders-horizontal" class="w-5 h-5 text-emerald-400"></i>
-            </div>
-          </div>
-        </div>
-
-        <!-- Primary Action Button -->
-        <button type="button" id="btn-open-add-guard"
-          class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.98] text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
-          <i data-lucide="user-plus" class="w-5 h-5"></i>
-          <span>+ إضافة حارس جديد</span>
-        </button>
-
-        <!-- Compact Management List -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm font-extrabold text-slate-800">قائمة الحراس (اضغط للاطلاع على الملف الرسمي)</h3>
-            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full shrink-0" id="admin-count-badge">0 حراس</span>
-          </div>
-          <div id="admin-guards-list" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Credit Footer -->
-        <div class="pt-3 pb-2 text-center">
-          <p class="text-[11px] font-bold text-slate-400">فكرة وتنفيذ م/ محمد خالد</p>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="bottom-nav px-2 py-2 flex items-center justify-around">
-      <button type="button" id="nav-home" data-tab="home"
-        class="nav-tab-btn flex-1 flex flex-col items-center gap-1 py-1 text-emerald-700 transition">
-        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center bg-emerald-100 text-emerald-700 transition">
-          <i data-lucide="home" class="w-4 h-4"></i>
-        </div>
-        <span class="text-[11px] font-extrabold">الرئيسية</span>
-      </button>
-
-      <button type="button" id="nav-leaderboard" data-tab="leaderboard"
-        class="nav-tab-btn flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 transition">
-        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
-          <i data-lucide="trophy" class="w-4 h-4"></i>
-        </div>
-        <span class="text-[11px] font-extrabold">الترتيب</span>
-      </button>
-
-      <button type="button" id="nav-admin" data-tab="admin"
-        class="nav-tab-btn flex-1 flex flex-col items-center gap-1 py-1 text-slate-400 transition">
-        <div class="nav-icon-wrap w-10 h-7 rounded-full flex items-center justify-center transition">
-          <i data-lucide="shield-check" class="w-4 h-4"></i>
-        </div>
-        <span class="text-[11px] font-extrabold">الإدارة</span>
-      </button>
-    </nav>
-
-  </div>
-
-  <!-- ==================== BOTTOM SHEET 1: GUARD PROFILE ==================== -->
-  <div id="profile-sheet" class="sheet-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-end justify-center">
-    <div class="sheet-panel w-full max-w-[430px] bg-white rounded-t-[30px] max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="pt-3 pb-1 flex justify-center cursor-pointer sheet-close-trigger" data-sheet="profile-sheet">
-        <div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
-      </div>
-      <div class="px-5 pb-3 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900">ملف حارس العقار</h3>
-          <p class="text-[11px] font-semibold text-emerald-700" id="profile-sheet-subtitle"></p>
-        </div>
-        <button type="button" class="sheet-close-trigger w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition" data-sheet="profile-sheet">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="profile-sheet-body" class="overflow-y-auto px-5 py-4 space-y-4"></div>
+  <header>
+    <div>
+      <div class="title">لوحة رئيس اتحاد الملاك — عمارات ميدو</div>
+      <div class="sub">إدارة الحراس • الملف السري • اعتماد تقييمات السكان</div>
     </div>
-  </div>
+    <span class="pill" id="syncStatus">جاري الربط...</span>
+  </header>
 
-  <!-- ==================== BOTTOM SHEET 2: EVALUATE GUARD (ADMIN) ==================== -->
-  <div id="eval-sheet" class="sheet-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-end justify-center">
-    <div class="sheet-panel w-full max-w-[430px] bg-white rounded-t-[30px] max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="pt-3 pb-1 flex justify-center cursor-pointer sheet-close-trigger" data-sheet="eval-sheet">
-        <div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
-      </div>
-      <div class="px-5 pb-3 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900" id="eval-sheet-title">تقييم شهري</h3>
-          <p class="text-[11px] font-semibold text-emerald-700" id="eval-sheet-subtitle"></p>
+  <div class="toast hidden" id="toast"></div>
+
+  <main>
+    <!-- تبويب 1: الحراس -->
+    <section id="tab-guards">
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <strong id="formTitle">إضافة حارس جديد</strong>
+          <button class="secondary small hidden" id="cancelEditBtn" type="button">إلغاء التعديل</button>
         </div>
-        <button type="button" class="sheet-close-trigger w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition" data-sheet="eval-sheet">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="overflow-y-auto px-5 py-4 space-y-4">
-        <!-- Live Average Banner -->
-        <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+        <form id="guardForm" class="grid-2">
+          <input type="hidden" id="guardId" />
           <div>
-            <p class="text-[11px] font-semibold text-slate-300">متوسط التقييم الشهري المباشر</p>
-            <p class="text-xs font-bold text-emerald-400">يتم الحساب تلقائياً من 4 معايير</p>
+            <label>اسم الحارس</label>
+            <input id="gName" required placeholder="مثال: إبراهيم فتحي حسن" />
           </div>
-          <div class="flex items-center gap-1.5 bg-amber-400 text-slate-950 px-3 py-1.5 rounded-xl font-black text-lg">
-            <i data-lucide="star" class="w-4 h-4 fill-slate-950"></i>
-            <span id="eval-live-avg">4.0</span>
-          </div>
-        </div>
-
-        <!-- 4 Criteria Star Selectors -->
-        <div id="eval-criteria-container" class="space-y-2.5"></div>
-
-        <!-- Praises / Traits Management -->
-        <div class="space-y-2 pt-2 border-t border-slate-100">
-          <label class="block text-xs font-extrabold text-slate-800">مميزات وإشادات الحارس</label>
-          <div class="flex gap-2">
-            <input type="text" id="eval-new-trait" placeholder="أضف ميزة جديدة..."
-              class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
-            <button type="button" id="btn-add-trait"
-              class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 active:scale-95 transition">
-              إضافة
-            </button>
-          </div>
-          <div id="eval-traits-container" class="flex flex-wrap gap-1.5 pt-1"></div>
-        </div>
-
-        <button type="button" id="btn-save-eval"
-          class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
-          حفظ التقييم والمميزات
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== BOTTOM SHEET 3: ADD / EDIT GUARD ==================== -->
-  <div id="add-sheet" class="sheet-backdrop fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-[2px] flex items-end justify-center">
-    <div class="sheet-panel w-full max-w-[430px] bg-white rounded-t-[30px] max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
-      <div class="pt-3 pb-1 flex justify-center cursor-pointer sheet-close-trigger" data-sheet="add-sheet">
-        <div class="w-12 h-1.5 rounded-full bg-slate-200"></div>
-      </div>
-      <div class="px-5 pb-3 border-b border-slate-100 flex items-center justify-between">
-        <div>
-          <h3 class="text-sm font-extrabold text-slate-900" id="add-sheet-title">إضافة حارس جديد</h3>
-          <p class="text-[11px] font-semibold text-emerald-700">البيانات الأساسية والملف الرسمي السري</p>
-        </div>
-        <button type="button" class="sheet-close-trigger w-9 h-9 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center hover:bg-slate-200 transition" data-sheet="add-sheet">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="add-guard-form" class="overflow-y-auto px-5 py-4 space-y-4">
-        <input type="hidden" id="edit-guard-id" value="" />
-
-        <!-- Profile Photo Upload -->
-        <div class="flex flex-col items-center gap-2 pb-1">
-          <div class="relative">
-            <div id="avatar-preview-wrap" class="w-24 h-24 rounded-full bg-slate-100 border-2 border-dashed border-emerald-400 flex flex-col items-center justify-center overflow-hidden shadow-inner">
-              <i data-lucide="camera" class="w-7 h-7 text-emerald-600"></i>
-              <span class="text-[10px] font-bold text-slate-500 mt-1">صورة الحارس</span>
-            </div>
-            <button type="button" id="btn-remove-avatar"
-              class="hidden absolute -top-1 -left-1 w-7 h-7 rounded-full bg-red-600 text-white flex items-center justify-center shadow-md border-2 border-white hover:bg-red-700 transition" title="حذف الصورة">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold hover:bg-emerald-100 transition">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>رفع / تغيير الصورة الشخصية</span>
-            <input type="file" id="input-avatar" accept="image/*" class="hidden" />
-          </label>
-        </div>
-
-        <!-- Basic Public Info -->
-        <div class="space-y-3 bg-slate-50/80 p-3.5 rounded-2xl border border-slate-200/70">
-          <h4 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-            <i data-lucide="user" class="w-4 h-4 text-emerald-600"></i>
-            البيانات العامة (تظهر للملاك)
-          </h4>
-
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">اسم الحارس بالكامل *</label>
-            <input type="text" id="add-name" required placeholder="مثال: محمود حسن عبد الله"
-              class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+            <label>رقم/اسم العمارة</label>
+            <input id="gBuilding" required placeholder="مثال: عمارة 3" />
           </div>
+          <div>
+            <label>الرقم القومي (سري — لا يظهر للسكان)</label>
+            <input id="gNationalId" placeholder="14 رقم" />
+          </div>
+          <div>
+            <label>رقم الطوارئ / الهاتف (سري)</label>
+            <input id="gPhone" placeholder="01xxxxxxxxx" />
+          </div>
+          <div>
+            <label>تاريخ الاستلام</label>
+            <input type="date" id="gStartDate" />
+          </div>
+          <div>
+            <label>يوم الإجازة</label>
+            <input id="gDayOff" placeholder="مثال: الجمعة" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label>أبرز المميزات</label>
+            <input id="gPerks" placeholder="مثال: انضباط، تنظيم الجراج، استلام الطرود" />
+          </div>
+          <div>
+            <label>الصورة الشخصية</label>
+            <input type="file" id="gAvatarFile" accept="image/*" />
+            <div class="imgs-preview"><img id="gAvatarPreview" class="hidden" alt="avatar" /></div>
+          </div>
+          <div>
+            <label>صور البطاقة (أمامي وخلفي — سرية)</label>
+            <input type="file" id="gIdFiles" accept="image/*" multiple />
+            <div class="imgs-preview" id="gIdPreview"></div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button type="submit" id="saveGuardBtn">حفظ ومزامنة الحارس</button>
+          </div>
+        </form>
+      </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">العمارة *</label>
-              <input type="text" id="add-building" required placeholder="عمارة 12 ميدو"
-                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">رقم الموبايل *</label>
-              <input type="tel" id="add-phone" required dir="ltr" placeholder="01000000000"
-                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium text-right focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
-            </div>
-          </div>
+      <div class="card">
+        <strong>قائمة الحراس المسجلين</strong>
+        <div id="guardsList"></div>
+      </div>
+    </section>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">يوم الإجازة *</label>
-              <select id="add-dayoff" required
-                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30">
-                <option value="الجمعة">الجمعة</option>
-                <option value="السبت">السبت</option>
-                <option value="الأحد">الأحد</option>
-                <option value="الاثنين">الاثنين</option>
-                <option value="الثلاثاء">الثلاثاء</option>
-                <option value="الأربعاء">الأربعاء</option>
-                <option value="الخميس">الخميس</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ الاستلام *</label>
-              <input type="date" id="add-startdate" required
-                class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
-            </div>
-          </div>
+    <!-- تبويب 2: مراجعة التقييمات -->
+    <section id="tab-reviews" class="hidden">
+      <div class="card">
+        <strong>تقييمات السكان (قيد المراجعة والمعتمدة)</strong>
+        <div class="sub" style="margin-top:4px;">أي تقييم يرسله الساكن يظهر هنا أولاً، ولن يدخل في ترتيب السكان أو نجم الشهر إلا بعد «اعتماد ونشر».</div>
+        <div id="reviewsList"></div>
+      </div>
+    </section>
 
-          <div id="add-trait-wrap">
-            <label class="block text-xs font-bold text-slate-600 mb-1">ميزة مبدئية (اختياري)</label>
-            <input type="text" id="add-trait" placeholder="مثال: بشوش ومتعاون مع السكان"
-              class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
-          </div>
+    <!-- تبويب 3: روابط ومشاركة -->
+    <section id="tab-share" class="hidden">
+      <div class="card">
+        <strong>روابط النظام</strong>
+        <p class="sub">انسخ رابط بوابة السكان وأرسله في جروب عمارات ميدو:</p>
+        <input readonly value="https://mk771717-rgb.github.io/horasmido/residents.html" onclick="this.select()" />
+        <div class="row" style="margin-top:10px;">
+          <button type="button" onclick="copyResidentLink()">نسخ رابط السكان</button>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- Confidential Admin-Only Official File -->
-        <div class="space-y-3 bg-slate-900 text-white p-4 rounded-2xl border border-slate-700/80 shadow-md">
-          <div class="flex items-center justify-between gap-2">
-            <h4 class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-              <i data-lucide="lock" class="w-4 h-4"></i>
-              الملف الرسمي (سري للإدارة فقط)
-            </h4>
-            <span class="text-[10px] font-bold bg-white/10 text-emerald-300 px-2 py-0.5 rounded-full shrink-0">مخفي عن الملاك</span>
-          </div>
+  <nav class="nav">
+    <button class="active" data-tab="guards"><span>الحراس</span></button>
+    <button data-tab="reviews">
+      <span class="count-dot hidden" id="pendingBadge">0</span>
+      <span>مراجعة التقييمات</span>
+    </button>
+    <button data-tab="share"><span>الروابط</span></button>
+  </nav>
 
-          <div class="space-y-2.5">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1">الرقم القومي (14 رقم)</label>
-              <input type="text" id="add-national-id" dir="ltr" maxlength="14" placeholder="29001011234567"
-                class="w-full bg-slate-800 border border-slate-600 text-white placeholder:text-slate-500 rounded-xl px-3.5 py-2.5 text-sm font-medium text-right focus:outline-none focus:ring-2 focus:ring-emerald-400/50" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1">العنوان الأصلي / المحافظة</label>
-              <input type="text" id="add-address" placeholder="مثال: مركز بنها، محافظة القليوبية"
-                class="w-full bg-slate-800 border border-slate-600 text-white placeholder:text-slate-500 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-400/50" />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1">رقم هاتف للطوارئ / قريب</label>
-              <input type="tel" id="add-emergency-phone" dir="ltr" placeholder="01000000000"
-                class="w-full bg-slate-800 border border-slate-600 text-white placeholder:text-slate-500 rounded-xl px-3.5 py-2.5 text-sm font-medium text-right focus:outline-none focus:ring-2 focus:ring-emerald-400/50" />
-            </div>
-          </div>
-
-          <!-- National ID Card Photos -->
-          <div class="pt-1 space-y-2">
-            <label class="block text-[11px] font-bold text-slate-300">صور البطاقة الشخصية (يتم ضغطها تلقائياً للحفظ السريع)</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <!-- Front -->
-              <div class="relative">
-                <label class="cursor-pointer block rounded-xl border-2 border-dashed border-slate-600 hover:border-emerald-400 bg-slate-800/80 h-24 overflow-hidden transition">
-                  <input type="file" id="input-id-front" accept="image/*" class="hidden" />
-                  <div id="id-front-preview-wrap" class="w-full h-full flex flex-col items-center justify-center p-2 text-center">
-                    <i data-lucide="id-card" class="w-6 h-6 text-emerald-400 mb-1"></i>
-                    <span class="text-[10px] font-bold text-slate-300">صورة البطاقة أمام</span>
-                  </div>
-                </label>
-                <button type="button" id="btn-remove-id-front"
-                  class="hidden absolute -top-2 -left-2 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow border border-white hover:bg-red-700 transition">
-                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-
-              <!-- Back -->
-              <div class="relative">
-                <label class="cursor-pointer block rounded-xl border-2 border-dashed border-slate-600 hover:border-emerald-400 bg-slate-800/80 h-24 overflow-hidden transition">
-                  <input type="file" id="input-id-back" accept="image/*" class="hidden" />
-                  <div id="id-back-preview-wrap" class="w-full h-full flex flex-col items-center justify-center p-2 text-center">
-                    <i data-lucide="credit-card" class="w-6 h-6 text-emerald-400 mb-1"></i>
-                    <span class="text-[10px] font-bold text-slate-300">صورة البطاقة خلف</span>
-                  </div>
-                </label>
-                <button type="button" id="btn-remove-id-back"
-                  class="hidden absolute -top-2 -left-2 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center shadow border border-white hover:bg-red-700 transition">
-                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pt-1 pb-2">
-          <button type="submit" id="add-submit-btn"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 text-white font-extrabold text-sm shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition">
-            حفظ وإضافة الحارس للنظام
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== FULLSCREEN LIGHTBOX MODAL ==================== -->
-  <div id="lightbox-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-4">
-    <div id="lightbox-inner" class="relative max-w-full max-h-full flex flex-col items-center gap-3">
-      <button type="button" id="btn-close-lightbox" class="self-end w-10 h-10 rounded-full bg-white/15 text-white flex items-center justify-center hover:bg-white/25 transition">
-        <i data-lucide="x" class="w-6 h-6"></i>
-      </button>
-      <img id="lightbox-img" src="" alt="صورة مكبرة" class="max-w-[92vw] max-h-[75vh] rounded-2xl shadow-2xl border border-white/20 object-contain" />
-      <p id="lightbox-caption" class="text-sm font-bold text-white/90 text-center"></p>
-    </div>
-  </div>
-
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="app-toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[80] bg-slate-900 text-white px-4 py-2.5 rounded-full shadow-xl flex items-center gap-2 text-xs font-bold border border-slate-700 whitespace-nowrap">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
-    <span id="app-toast-text">تم الحفظ بنجاح</span>
-  </div>
-
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    (function () {
-      'use strict';
+    const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
+    if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
+    const db = firebase.database();
 
-      const STORAGE_KEY = 'mido_guards_app_v3';
+    let publicGuards = {};
+    let privateGuards = {};
+    let reviews = {};
+    let currentAvatar = "";
+    let currentIdImages = [];
 
-      const MONTHS = [
-        { id: '2026-12', label: 'ديسمبر 2026' },
-        { id: '2026-11', label: 'نوفمبر 2026' },
-        { id: '2026-10', label: 'أكتوبر 2026' }
-      ];
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2600);
+    };
 
-      const CRITERIA = [
-        { key: 'cleanliness', label: 'النظافة والنظام العام', icon: 'sparkles', barColor: 'bg-emerald-500' },
-        { key: 'security', label: 'الأمان والانضباط', icon: 'shield', barColor: 'bg-teal-600' },
-        { key: 'responsiveness', label: 'سرعة الاستجابة والمساعدة', icon: 'zap', barColor: 'bg-amber-500' },
-        { key: 'manners', label: 'حسن التعامل والأخلاق', icon: 'heart-handshake', barColor: 'bg-sky-500' }
-      ];
-
-      const AVATAR_GRADIENTS = [
-        'from-emerald-500 to-teal-700',
-        'from-sky-500 to-indigo-700',
-        'from-amber-500 to-orange-600',
-        'from-slate-600 to-slate-800',
-        'from-rose-500 to-pink-700'
-      ];
-
-      const INITIAL_GUARDS = [
-        {
-          id: 'g1',
-          name: 'أحمد سيد محمود',
-          building: 'عمارة 12',
-          phone: '01012345678',
-          startDate: '2022-03-15',
-          dayOff: 'الجمعة',
-          avatarColor: 0,
-          avatarUrl: '',
-          nationalId: '28905121401234',
-          address: 'قرية ميت نما، مركز شبرا الخيمة، القليوبية',
-          emergencyPhone: '01022334455',
-          idFrontUrl: '',
-          idBackUrl: '',
-          traits: [
-            'أمين جداً ويحافظ على سرية السكان',
-            'نظافة ممتازة للمدخل والأسانسير',
-            'بشوش ومتعاون مع كبار السن'
-          ],
-          ratings: {
-            '2026-12': { cleanliness: 5, security: 5, responsiveness: 5, manners: 5 },
-            '2026-11': { cleanliness: 5, security: 4, responsiveness: 5, manners: 5 },
-            '2026-10': { cleanliness: 4, security: 5, responsiveness: 4, manners: 5 }
-          }
-        },
-        {
-          id: 'g2',
-          name: 'محمد عبد الرحمن علي',
-          building: 'عمارة 5',
-          phone: '01198765432',
-          startDate: '2023-07-01',
-          dayOff: 'السبت',
-          avatarColor: 1,
-          avatarUrl: '',
-          nationalId: '29308192105678',
-          address: 'مركز طامية، محافظة الفيوم',
-          emergencyPhone: '01144556677',
-          idFrontUrl: '',
-          idBackUrl: '',
-          traits: [
-            'ملتزم جداً بمواعيد التواجد',
-            'سريع في حل الأعطال البسيطة'
-          ],
-          ratings: {
-            '2026-12': { cleanliness: 5, security: 5, responsiveness: 4, manners: 5 },
-            '2026-11': { cleanliness: 4, security: 4, responsiveness: 4, manners: 5 },
-            '2026-10': { cleanliness: 5, security: 4, responsiveness: 4, manners: 4 }
-          }
-        },
-        {
-          id: 'g3',
-          name: 'إبراهيم فتحي حسن',
-          building: 'عمارة 8',
-          phone: '01234567890',
-          startDate: '2021-11-10',
-          dayOff: 'الأحد',
-          avatarColor: 2,
-          avatarUrl: '',
-          nationalId: '28511031309876',
-          address: 'مركز منيا القمح، محافظة الشرقية',
-          emergencyPhone: '01277889900',
-          idFrontUrl: '',
-          idBackUrl: '',
-          traits: [
-            'دقيق في متابعة دخول الغرباء',
-            'يجيد تنظيم الجراج والسيارات'
-          ],
-          ratings: {
-            '2026-12': { cleanliness: 4, security: 5, responsiveness: 4, manners: 4 },
-            '2026-11': { cleanliness: 5, security: 5, responsiveness: 4, manners: 4 },
-            '2026-10': { cleanliness: 4, security: 4, responsiveness: 4, manners: 4 }
-          }
-        },
-        {
-          id: 'g4',
-          name: 'خالد مصطفى سعيد',
-          building: 'عمارة 19',
-          phone: '01556677889',
-          startDate: '2024-02-20',
-          dayOff: 'الاثنين',
-          avatarColor: 3,
-          avatarUrl: '',
-          nationalId: '29603221504321',
-          address: 'مركز البدرشين، محافظة الجيزة',
-          emergencyPhone: '01599887766',
-          idFrontUrl: '',
-          idBackUrl: '',
-          traits: [
-            'نشيط وسريع الاستجابة للطلبات',
-            'محترم وهادئ في التعامل'
-          ],
-          ratings: {
-            '2026-12': { cleanliness: 4, security: 4, responsiveness: 4, manners: 4 },
-            '2026-11': { cleanliness: 4, security: 4, responsiveness: 3, manners: 4 },
-            '2026-10': { cleanliness: 3, security: 4, responsiveness: 4, manners: 4 }
-          }
-        }
-      ];
-
-      // App State
-      let guards = [];
-      let currentMonth = '2026-12';
-      let currentTab = 'home';
-      let editingGuardId = null;
-      let draftEval = { cleanliness: 4, security: 4, responsiveness: 4, manners: 4 };
-      let draftTraits = [];
-      let draftImages = { avatar: '', idFront: '', idBack: '' };
-      let toastTimer = null;
-
-      // ==================== SAFE STORAGE WRAPPER ====================
-      function safeReadStorage(key) {
-        try {
-          if (typeof window.localStorage === 'undefined') return null;
-          return window.localStorage.getItem(key);
-        } catch (err) {
-          console.warn('Storage read blocked:', err);
-          return null;
-        }
-      }
-
-      function safeWriteStorage(key, value) {
-        try {
-          if (typeof window.localStorage === 'undefined') return false;
-          window.localStorage.setItem(key, value);
-          return true;
-        } catch (err) {
-          console.warn('Storage write blocked or quota exceeded:', err);
-          showToast('تم الحفظ في الجلسة الحالية (مساحة التخزين ممتلئة أو محظورة)');
-          return false;
-        }
-      }
-
-      function loadData() {
-        const raw = safeReadStorage(STORAGE_KEY);
-        if (raw) {
-          try {
-            const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              guards = parsed;
-              return;
-            }
-          } catch (err) {
-            console.warn('Corrupt JSON in storage, resetting:', err);
-          }
-        }
-        guards = JSON.parse(JSON.stringify(INITIAL_GUARDS));
-      }
-
-      function saveData() {
-        safeWriteStorage(STORAGE_KEY, JSON.stringify(guards));
-      }
-
-      // ==================== SAFE ICON REFRESH ====================
-      function refreshIcons() {
-        try {
-          if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons();
-          }
-        } catch (err) {
-          console.warn('Icon render skipped:', err);
-        }
-      }
-
-      // ==================== UTILITIES ====================
-      function esc(str) {
-        return String(str == null ? '' : str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function getInitials(name) {
-        const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
-        if (parts.length >= 2) return parts[0].charAt(0) + parts[1].charAt(0);
-        return parts[0] ? parts[0].charAt(0) : 'ح';
-      }
-
-      function getAvatarClass(guard) {
-        const idx = Math.abs(Number(guard.avatarColor) || 0) % AVATAR_GRADIENTS.length;
-        return AVATAR_GRADIENTS[idx];
-      }
-
-      function renderAvatarInner(guard) {
-        if (guard && guard.avatarUrl) {
-          return `<img src="${esc(guard.avatarUrl)}" alt="${esc(guard.name)}" class="w-full h-full object-cover" />`;
-        }
-        return esc(getInitials(guard ? guard.name : ''));
-      }
-
-      function getMonthLabel(id) {
-        const found = MONTHS.find(m => m.id === id);
-        return found ? found.label : id;
-      }
-
-      function getGuardStats(guard, monthId = currentMonth) {
-        const r = (guard.ratings && guard.ratings[monthId]) || {};
-        const cleanliness = Number(r.cleanliness) || 0;
-        const security = Number(r.security) || 0;
-        const responsiveness = Number(r.responsiveness) || 0;
-        const manners = Number(r.manners) || 0;
-        const sum = cleanliness + security + responsiveness + manners;
-        const hasRating = sum > 0;
-        return {
-          cleanliness,
-          security,
-          responsiveness,
-          manners,
-          avg: hasRating ? sum / 4 : 0,
-          hasRating
-        };
-      }
-
-      function getRankedGuards() {
-        return guards
-          .map(g => ({ ...g, stats: getGuardStats(g, currentMonth) }))
-          .sort((a, b) => b.stats.avg - a.stats.avg);
-      }
-
-      // ==================== IMAGE COMPRESSION VIA CANVAS ====================
-      function compressImageFile(file, maxDim, quality, callback) {
+    function compressImage(file, maxW = 600, quality = 0.65) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onerror = function () {
-          showToast('تعذر قراءة ملف الصورة');
-        };
-        reader.onload = function (e) {
-          const rawUrl = e.target.result;
+        reader.onload = (e) => {
           const img = new Image();
-          img.onerror = function () {
-            callback(rawUrl);
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
-          img.onload = function () {
-            try {
-              const canvas = document.createElement('canvas');
-              let w = img.width;
-              let h = img.height;
-              if (w > maxDim || h > maxDim) {
-                if (w >= h) {
-                  h = Math.round((h * maxDim) / w);
-                  w = maxDim;
-                } else {
-                  w = Math.round((w * maxDim) / h);
-                  h = maxDim;
-                }
-              }
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              const compressed = canvas.toDataURL('image/jpeg', quality);
-              callback(compressed);
-            } catch (err) {
-              console.warn('Compression fallback:', err);
-              callback(rawUrl);
-            }
-          };
-          img.src = rawUrl;
+          img.src = e.target.result;
         };
         reader.readAsDataURL(file);
+      });
+    }
+
+    $("gAvatarFile").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      currentAvatar = await compressImage(f, 360, 0.7);
+      $("gAvatarPreview").src = currentAvatar;
+      $("gAvatarPreview").classList.remove("hidden");
+    });
+
+    $("gIdFiles").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 2);
+      currentIdImages = [];
+      $("gIdPreview").innerHTML = "";
+      for (const f of files) {
+        const data = await compressImage(f, 700, 0.55);
+        currentIdImages.push(data);
+        const im = document.createElement("img");
+        im.src = data;
+        $("gIdPreview").appendChild(im);
       }
+    });
 
-      // ==================== NAVIGATION ====================
-      function switchTab(tab) {
-        currentTab = tab;
-        ['home', 'leaderboard', 'admin'].forEach(t => {
-          const view = document.getElementById(`view-${t}`);
-          const btn = document.getElementById(`nav-${t}`);
-          const iconWrap = btn.querySelector('.nav-icon-wrap');
-          if (t === tab) {
-            view.classList.remove('hidden');
-            btn.classList.add('text-emerald-700');
-            btn.classList.remove('text-slate-400');
-            iconWrap.classList.add('bg-emerald-100', 'text-emerald-700');
-          } else {
-            view.classList.add('hidden');
-            btn.classList.remove('text-emerald-700');
-            btn.classList.add('text-slate-400');
-            iconWrap.classList.remove('bg-emerald-100', 'text-emerald-700');
-          }
-        });
-        renderCurrentTab();
+    function resetForm() {
+      $("guardForm").reset();
+      $("guardId").value = "";
+      currentAvatar = "";
+      currentIdImages = [];
+      $("gAvatarPreview").classList.add("hidden");
+      $("gIdPreview").innerHTML = "";
+      $("formTitle").textContent = "إضافة حارس جديد";
+      $("cancelEditBtn").classList.add("hidden");
+    }
+    $("cancelEditBtn").addEventListener("click", resetForm);
+
+    async function recomputeGuardStats(guardId) {
+      const approved = Object.values(reviews || {}).filter(
+        (r) => r.guardId === guardId && r.status === "approved"
+      );
+      const count = approved.length;
+      const avg = count
+        ? Number((approved.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2))
+        : 0;
+      if (publicGuards[guardId]) {
+        await db.ref(`public_guards/${guardId}`).update({ avgRating: avg, approvedCount: count });
       }
+    }
 
-      function renderCurrentTab() {
-        if (currentTab === 'home') renderHome();
-        else if (currentTab === 'leaderboard') renderLeaderboard();
-        else if (currentTab === 'admin') renderAdmin();
-        refreshIcons();
+    $("guardForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = $("guardId").value || ("g_" + Date.now());
+      const existingPub = publicGuards[id] || {};
+      const existingPriv = privateGuards[id] || {};
+
+      const pubData = {
+        id,
+        name: $("gName").value.trim(),
+        building: $("gBuilding").value.trim(),
+        startDate: $("gStartDate").value || "",
+        dayOff: $("gDayOff").value.trim(),
+        perks: $("gPerks").value.trim(),
+        avatar: currentAvatar || existingPub.avatar || "",
+        avgRating: existingPub.avgRating || 0,
+        approvedCount: existingPub.approvedCount || 0,
+        updatedAt: Date.now()
+      };
+
+      const privData = {
+        nationalId: $("gNationalId").value.trim(),
+        phone: $("gPhone").value.trim(),
+        idImages: currentIdImages.length ? currentIdImages : (existingPriv.idImages || []),
+        updatedAt: Date.now()
+      };
+
+      await Promise.all([
+        db.ref(`public_guards/${id}`).set(pubData),
+        db.ref(`private_guards/${id}`).set(privData)
+      ]);
+      toast("تم حفظ الحارس ومزامنته");
+      resetForm();
+    });
+
+    window.editGuard = (id) => {
+      const pub = publicGuards[id] || {};
+      const priv = privateGuards[id] || {};
+      $("guardId").value = id;
+      $("gName").value = pub.name || "";
+      $("gBuilding").value = pub.building || "";
+      $("gStartDate").value = pub.startDate || "";
+      $("gDayOff").value = pub.dayOff || "";
+      $("gPerks").value = pub.perks || "";
+      $("gNationalId").value = priv.nationalId || "";
+      $("gPhone").value = priv.phone || "";
+      currentAvatar = pub.avatar || "";
+      currentIdImages = priv.idImages || [];
+      if (currentAvatar) {
+        $("gAvatarPreview").src = currentAvatar;
+        $("gAvatarPreview").classList.remove("hidden");
       }
+      $("gIdPreview").innerHTML = currentIdImages
+        .map((src) => `<img src="${src}" alt="id" />`)
+        .join("");
+      $("formTitle").textContent = "تعديل بيانات الحارس";
+      $("cancelEditBtn").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 
-      // ==================== TAB 1: HOME (OWNERS VIEW) ====================
-      function renderHome() {
-        const ranked = getRankedGuards();
-        const top = ranked.find(g => g.stats.hasRating);
-        const hero = document.getElementById('hero-star-content');
+    window.deleteGuard = async (id) => {
+      if (!confirm("حذف الحارس وملفه السري نهائياً؟")) return;
+      await Promise.all([
+        db.ref(`public_guards/${id}`).remove(),
+        db.ref(`private_guards/${id}`).remove()
+      ]);
+      toast("تم حذف الحارس");
+    };
 
-        if (top) {
-          hero.innerHTML = `
-            <div class="flex items-center justify-between mb-3">
-              <span class="glass-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-amber-300">
-                <i data-lucide="crown" class="w-3.5 h-3.5 fill-amber-300"></i>
-                نجم الشهر — ${esc(getMonthLabel(currentMonth))}
-              </span>
-              <button type="button" data-action="view-public" data-id="${esc(top.id)}"
-                class="glass-chip text-[11px] font-bold px-3 py-1 rounded-full text-white hover:bg-white/20 transition">
-                عرض الملف
-              </button>
-            </div>
-            <div class="flex items-center gap-3.5">
-              <div class="relative shrink-0">
-                <div class="w-18 h-18 w-[72px] h-[72px] rounded-full bg-gradient-to-br from-amber-300 to-amber-500 p-[3px] shadow-lg shadow-amber-500/30">
-                  <div class="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-white text-xl font-black overflow-hidden">
-                    ${renderAvatarInner(top)}
-                  </div>
-                </div>
-                <div class="crown-float absolute -top-2.5 -right-1 w-7 h-7 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center shadow-md border-2 border-emerald-950">
-                  <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
-                </div>
-              </div>
-              <div class="flex-1 min-w-0">
-                <h2 class="text-lg font-black text-white truncate">${esc(top.name)}</h2>
-                <p class="text-xs font-semibold text-emerald-200 flex items-center gap-1 mt-0.5">
-                  <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                  ${esc(top.building)} — عمارات ميدو
-                </p>
-                <div class="mt-2 flex items-center gap-2">
-                  <span class="inline-flex items-center gap-1 bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full text-xs font-black shrink-0">
-                    <i data-lucide="star" class="w-3.5 h-3.5 fill-slate-950"></i>
-                    ${top.stats.avg.toFixed(1)}
-                  </span>
-                  <span class="text-[11px] text-emerald-100/90 font-medium truncate">
-                    ${top.traits && top.traits[0] ? esc(top.traits[0]) : 'أداء متميز طوال الشهر'}
-                  </span>
-                </div>
-              </div>
-            </div>
-          `;
-        } else {
-          hero.innerHTML = `<p class="text-sm font-bold text-center py-4">لا توجد تقييمات مسجلة لهذا الشهر بعد.</p>`;
-        }
+    window.approveReview = async (reviewId, guardId) => {
+      await db.ref(`reviews/${reviewId}`).update({ status: "approved", approvedAt: Date.now() });
+      await recomputeGuardStats(guardId);
+      toast("تم اعتماد التقييم ونشره للسكان");
+    };
 
-        // Quick stats
-        document.getElementById('stat-total-guards').textContent = String(guards.length);
-        const rated = ranked.filter(g => g.stats.hasRating);
-        const overallAvg = rated.length ? rated.reduce((sum, g) => sum + g.stats.avg, 0) / rated.length : 0;
-        document.getElementById('stat-avg-rating').textContent = overallAvg.toFixed(1);
-        const totalTraits = guards.reduce((sum, g) => sum + (Array.isArray(g.traits) ? g.traits.length : 0), 0);
-        document.getElementById('stat-total-traits').textContent = String(totalTraits);
+    window.rejectReview = async (reviewId, guardId) => {
+      await db.ref(`reviews/${reviewId}`).remove();
+      await recomputeGuardStats(guardId);
+      toast("تم رفض وحذف التقييم");
+    };
 
-        renderHomeGuards();
+    window.copyResidentLink = async () => {
+      await navigator.clipboard.writeText("https://mk771717-rgb.github.io/horasmido/residents.html");
+      toast("تم نسخ رابط بوابة السكان");
+    };
+
+    function renderGuards() {
+      const list = Object.values(publicGuards || {});
+      if (!list.length) {
+        $("guardsList").innerHTML = `<p class="sub">لا يوجد حراس مسجلين بعد.</p>`;
+        return;
       }
-
-      function renderHomeGuards() {
-        const searchInput = document.getElementById('home-search');
-        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        const ranked = getRankedGuards();
-        const topId = ranked[0] && ranked[0].stats.hasRating ? ranked[0].id : null;
-
-        const filtered = ranked.filter(g =>
-          !query ||
-          g.name.toLowerCase().includes(query) ||
-          g.building.toLowerCase().includes(query)
-        );
-
-        const list = document.getElementById('home-guards-list');
-        if (filtered.length === 0) {
-          list.innerHTML = `
-            <div class="bg-white rounded-3xl p-8 text-center border border-slate-100">
-              <i data-lucide="search-x" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i>
-              <p class="text-sm font-bold text-slate-600">لا يوجد حارس مطابق للبحث</p>
-            </div>`;
-          refreshIcons();
-          return;
-        }
-
-        list.innerHTML = filtered.map(g => {
-          const isTop = g.id === topId;
-          const previewTrait = (g.traits && g.traits[0]) ? g.traits[0] : '';
-          return `
-            <div data-action="view-public" data-id="${esc(g.id)}"
-              class="bg-white rounded-[22px] p-3.5 shadow-card border ${isTop ? 'border-amber-300/80 ring-1 ring-amber-200/70' : 'border-slate-100'} cursor-pointer active:scale-[0.98] transition hover:shadow-md space-y-2.5">
-              <div class="flex items-center gap-3">
-                <div class="relative shrink-0">
-                  <div class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-br ${getAvatarClass(g)} text-white flex items-center justify-center font-black text-base shadow-sm overflow-hidden">
-                    ${renderAvatarInner(g)}
-                  </div>
-                  ${isTop ? `<div class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center border-2 border-white"><i data-lucide="crown" class="w-3 h-3 fill-slate-950"></i></div>` : ''}
-                </div>
-
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-sm font-extrabold text-slate-900 truncate">${esc(g.name)}</h3>
-                  <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold">
-                      <i data-lucide="building-2" class="w-3 h-3"></i>
-                      ${esc(g.building)}
-                    </span>
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10px] font-semibold">
-                      إجازة: ${esc(g.dayOff)}
-                    </span>
-                  </div>
-                </div>
-
-                <div class="flex flex-col items-end gap-1.5 shrink-0">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full ${g.stats.hasRating ? 'bg-amber-50 text-amber-700 border border-amber-200/80' : 'bg-slate-100 text-slate-400'} text-xs font-black">
-                    <i data-lucide="star" class="w-3.5 h-3.5 ${g.stats.hasRating ? 'fill-amber-400 text-amber-400' : ''}"></i>
-                    ${g.stats.hasRating ? g.stats.avg.toFixed(1) : '-'}
-                  </span>
-                </div>
-              </div>
-              ${previewTrait ? `
-                <div class="flex items-center gap-1.5 bg-emerald-50/70 text-emerald-900 px-3 py-1.5 rounded-xl text-[11px] font-semibold">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
-                  <span class="truncate">${esc(previewTrait)}</span>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }).join('');
-        refreshIcons();
-      }
-
-      // ==================== TAB 2: LEADERBOARD ====================
-      function renderLeaderboard() {
-        document.getElementById('leaderboard-subtitle').textContent = `حسب التقييم الرسمي لشهر ${getMonthLabel(currentMonth)}`;
-        const ranked = getRankedGuards();
-        const podium = document.getElementById('leaderboard-podium');
-
-        const first = ranked[0];
-        const second = ranked[1];
-        const third = ranked[2];
-
-        const makePodiumItem = (g, rank, hClass, ringClass, badgeBg) => {
-          if (!g) return '<div class="flex-1"></div>';
-          const shortName = g.name.split(/\s+/).slice(0, 2).join(' ');
-          return `
-            <div data-action="view-public" data-id="${esc(g.id)}" class="flex-1 flex flex-col items-center cursor-pointer active:scale-95 transition">
-              <div class="relative mb-2">
-                <div class="${rank === 1 ? 'w-16 h-16' : 'w-12 h-12'} rounded-full bg-gradient-to-br ${getAvatarClass(g)} text-white flex items-center justify-center font-black ${rank === 1 ? 'text-xl' : 'text-sm'} ring-4 ${ringClass} shadow-md overflow-hidden">
-                  ${renderAvatarInner(g)}
-                </div>
-                <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full ${badgeBg} text-xs font-black flex items-center justify-center shadow-sm border-2 border-white">
-                  ${rank}
-                </div>
-              </div>
-              <p class="text-[11px] font-extrabold text-slate-800 text-center line-clamp-1 mt-1.5">${esc(shortName)}</p>
-              <p class="text-[10px] font-semibold text-slate-500 mb-1.5">${esc(g.building)}</p>
-              <div class="w-full ${hClass} rounded-t-2xl flex flex-col items-center justify-start pt-2.5 shadow-inner ${rank === 1 ? 'bg-gradient-to-b from-amber-400 to-amber-500 text-slate-950' : rank === 2 ? 'bg-gradient-to-b from-slate-200 to-slate-300 text-slate-800' : 'bg-gradient-to-b from-orange-200 to-orange-300 text-orange-950'}">
-                <span class="text-sm font-black">${g.stats.avg.toFixed(1)}</span>
-                <span class="text-[9px] font-bold opacity-80">نجمة</span>
+      $("guardsList").innerHTML = list.map((g) => {
+        const priv = privateGuards[g.id] || {};
+        return `
+          <div class="guard-item">
+            <div class="row">
+              <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
+              <div>
+                <div><strong>${g.name}</strong> <span class="sub">(${g.building || "-"})</span></div>
+                <div class="sub">التقييم: ★ ${g.avgRating || 0} (${g.approvedCount || 0} معتمد) • قومي: ${priv.nationalId || "—"}</div>
               </div>
             </div>
-          `;
-        };
-
-        podium.innerHTML =
-          makePodiumItem(second, 2, 'h-20', 'ring-slate-300', 'bg-slate-600 text-white') +
-          makePodiumItem(first, 1, 'h-28', 'ring-amber-400', 'bg-amber-400 text-slate-950') +
-          makePodiumItem(third, 3, 'h-16', 'ring-orange-300', 'bg-orange-500 text-white');
-
-        document.getElementById('leaderboard-list').innerHTML = ranked.map((g, idx) => {
-          const pct = Math.max(0, Math.min(100, (g.stats.avg / 5) * 100));
-          return `
-            <div data-action="view-public" data-id="${esc(g.id)}" class="bg-white rounded-2xl p-3.5 shadow-card border border-slate-100 cursor-pointer active:scale-[0.98] transition space-y-2">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-xl ${idx === 0 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'} font-black text-sm flex items-center justify-center shrink-0">
-                  #${idx + 1}
-                </div>
-                <div class="w-10 h-10 rounded-full bg-gradient-to-br ${getAvatarClass(g)} text-white flex items-center justify-center font-extrabold text-xs shrink-0 overflow-hidden">
-                  ${renderAvatarInner(g)}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <h4 class="text-sm font-extrabold text-slate-900 truncate">${esc(g.name)}</h4>
-                  <p class="text-[11px] font-semibold text-emerald-700">${esc(g.building)}</p>
-                </div>
-                <div class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-700 text-xs font-black shrink-0">
-                  <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i>
-                  ${g.stats.avg.toFixed(1)}
-                </div>
-              </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full ${idx === 0 ? 'bg-amber-400' : 'bg-emerald-500'}" style="width:${pct}%"></div>
-              </div>
+            <div class="row">
+              <button class="secondary small" onclick="editGuard('${g.id}')">تعديل</button>
+              <button class="danger small" onclick="deleteGuard('${g.id}')">حذف</button>
             </div>
-          `;
-        }).join('');
-        refreshIcons();
-      }
-
-      // ==================== TAB 3: ADMIN PANEL ====================
-      function renderAdmin() {
-        document.getElementById('admin-count-badge').textContent = `${guards.length} حراس`;
-        const container = document.getElementById('admin-guards-list');
-
-        if (guards.length === 0) {
-          container.innerHTML = `
-            <div class="bg-white rounded-3xl p-8 text-center border border-slate-100">
-              <p class="text-sm font-bold text-slate-500">لا يوجد حراس حالياً. اضغط "+ إضافة حارس جديد".</p>
-            </div>`;
-          refreshIcons();
-          return;
-        }
-
-        container.innerHTML = guards.map(g => {
-          const s = getGuardStats(g, currentMonth);
-          const hasDocs = Boolean(g.nationalId || g.idFrontUrl || g.idBackUrl);
-          return `
-            <div class="bg-white rounded-2xl p-3.5 shadow-card border border-slate-100 space-y-3">
-              <div data-action="view-admin" data-id="${esc(g.id)}" class="flex items-center gap-3 cursor-pointer">
-                <div class="w-12 h-12 rounded-full bg-gradient-to-br ${getAvatarClass(g)} text-white flex items-center justify-center font-black text-sm shrink-0 overflow-hidden">
-                  ${renderAvatarInner(g)}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <h4 class="text-sm font-extrabold text-slate-900 truncate">${esc(g.name)}</h4>
-                    ${hasDocs ? `<span class="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0" title="يحتوي على ملف رسمي"><i data-lucide="file-check-2" class="w-3 h-3"></i></span>` : ''}
-                  </div>
-                  <p class="text-[11px] font-semibold text-slate-500">${esc(g.building)} • ${s.hasRating ? '★ ' + s.avg.toFixed(1) : 'غير مُقيّم'}</p>
-                </div>
-                <i data-lucide="chevron-left" class="w-4 h-4 text-slate-400 shrink-0"></i>
-              </div>
-
-              <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-                <button type="button" data-action="evaluate" data-id="${esc(g.id)}"
-                  class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
-                  <i data-lucide="star" class="w-3.5 h-3.5"></i>
-                  تقييم شهري
-                </button>
-                <button type="button" data-action="edit" data-id="${esc(g.id)}"
-                  class="flex-1 py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold flex items-center justify-center gap-1 transition shadow-sm">
-                  <i data-lucide="file-pen-line" class="w-3.5 h-3.5"></i>
-                  تعديل البيانات
-                </button>
-                <button type="button" data-action="delete" data-id="${esc(g.id)}"
-                  class="w-9 h-9 rounded-xl bg-red-50 hover:bg-red-100 active:scale-95 text-red-600 flex items-center justify-center transition shrink-0" title="حذف">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-        refreshIcons();
-      }
-
-      // ==================== PROFILE BOTTOM SHEET ====================
-      function openProfileSheet(guardId, showConfidential) {
-        const g = guards.find(x => x.id === guardId);
-        if (!g) return;
-        const s = getGuardStats(g, currentMonth);
-
-        document.getElementById('profile-sheet-subtitle').textContent = showConfidential
-          ? 'عرض الإدارة الكامل (يتضمن الملف الرسمي السري)'
-          : `التقييم الرسمي لشهر ${getMonthLabel(currentMonth)}`;
-
-        const confidentialHtml = showConfidential ? `
-          <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-3 border border-slate-700 shadow-lg">
-            <div class="flex items-center justify-between gap-2">
-              <h4 class="text-xs font-extrabold text-amber-300 flex items-center gap-1.5">
-                <i data-lucide="shield-alert" class="w-4 h-4"></i>
-                الملف الرسمي (سري للإدارة فقط)
-              </h4>
-              <button type="button" data-action="edit-from-profile" data-id="${esc(g.id)}"
-                class="text-[11px] font-bold bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg text-emerald-300 transition">
-                تعديل
-              </button>
-            </div>
-
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center justify-between bg-slate-800/80 px-3 py-2 rounded-xl">
-                <span class="text-slate-400">الرقم القومي</span>
-                <span class="font-bold tracking-wider" dir="ltr">${g.nationalId ? esc(g.nationalId) : 'غير مسجل'}</span>
-              </div>
-              <div class="flex items-center justify-between gap-2 bg-slate-800/80 px-3 py-2 rounded-xl">
-                <span class="text-slate-400 shrink-0">العنوان الأصلي</span>
-                <span class="font-bold text-left">${g.address ? esc(g.address) : 'غير مسجل'}</span>
-              </div>
-              <div class="flex items-center justify-between bg-slate-800/80 px-3 py-2 rounded-xl">
-                <span class="text-slate-400">رقم الطوارئ</span>
-                ${g.emergencyPhone
-                  ? `<a href="tel:${esc(g.emergencyPhone)}" class="font-bold text-emerald-400 hover:underline" dir="ltr">${esc(g.emergencyPhone)}</a>`
-                  : `<span class="font-bold text-slate-400">غير مسجل</span>`}
-              </div>
-            </div>
-
-            <div class="pt-1 space-y-2">
-              <div class="text-[11px] font-bold text-slate-300">صور البطاقة الشخصية (اضغط للتكبير)</div>
-              <div class="grid grid-cols-2 gap-2.5">
-                ${g.idFrontUrl ? `
-                  <button type="button" data-action="lightbox" data-src="${esc(g.idFrontUrl)}" data-caption="البطاقة الشخصية (أمام) - ${esc(g.name)}"
-                    class="relative group rounded-xl overflow-hidden border border-slate-600 h-24 bg-slate-800">
-                    <img src="${esc(g.idFrontUrl)}" alt="صورة البطاقة أمام" class="w-full h-full object-cover" />
-                    <span class="absolute bottom-1 right-1 bg-slate-950/75 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">أمام</span>
-                  </button>
-                ` : `
-                  <div class="rounded-xl border border-dashed border-slate-600 h-24 bg-slate-800/60 flex flex-col items-center justify-center text-slate-500 text-[10px] font-bold">
-                    <i data-lucide="image-off" class="w-5 h-5 mb-1 opacity-60"></i>
-                    الأمامي غير مرفوع
-                  </div>
-                `}
-
-                ${g.idBackUrl ? `
-                  <button type="button" data-action="lightbox" data-src="${esc(g.idBackUrl)}" data-caption="البطاقة الشخصية (خلف) - ${esc(g.name)}"
-                    class="relative group rounded-xl overflow-hidden border border-slate-600 h-24 bg-slate-800">
-                    <img src="${esc(g.idBackUrl)}" alt="صورة البطاقة خلف" class="w-full h-full object-cover" />
-                    <span class="absolute bottom-1 right-1 bg-slate-950/75 text-white text-[9px] font-bold px-2 py-0.5 rounded-md">خلف</span>
-                  </button>
-                ` : `
-                  <div class="rounded-xl border border-dashed border-slate-600 h-24 bg-slate-800/60 flex flex-col items-center justify-center text-slate-500 text-[10px] font-bold">
-                    <i data-lucide="image-off" class="w-5 h-5 mb-1 opacity-60"></i>
-                    الخلفي غير مرفوع
-                  </div>
-                `}
-              </div>
-            </div>
-          </div>
-        ` : '';
-
-        const traitsHtml = (Array.isArray(g.traits) && g.traits.length > 0)
-          ? g.traits.map(t => `
-              <div class="flex items-start gap-2 bg-emerald-50/80 border border-emerald-100 rounded-xl p-2.5 text-xs font-bold text-emerald-950">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
-                <span>${esc(t)}</span>
-              </div>
-            `).join('')
-          : `<p class="text-xs text-slate-400">لا توجد مميزات مسجلة حالياً.</p>`;
-
-        const breakdownHtml = CRITERIA.map(c => {
-          const val = s[c.key] || 0;
-          const pct = (val / 5) * 100;
-          return `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-700 flex items-center gap-1.5">
-                  <i data-lucide="${c.icon}" class="w-3.5 h-3.5 text-emerald-600"></i>
-                  ${c.label}
-                </span>
-                <span class="font-black text-slate-900">${val.toFixed(1)} / 5</span>
-              </div>
-              <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full ${c.barColor}" style="width:${pct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        document.getElementById('profile-sheet-body').innerHTML = `
-          <div class="flex flex-col items-center text-center pt-1">
-            <div ${g.avatarUrl ? `data-action="lightbox" data-src="${esc(g.avatarUrl)}" data-caption="${esc(g.name)}"` : ''}
-              class="w-20 h-20 rounded-full bg-gradient-to-br ${getAvatarClass(g)} text-white flex items-center justify-center font-black text-2xl shadow-lg mb-2.5 overflow-hidden ${g.avatarUrl ? 'cursor-pointer ring-4 ring-emerald-100' : ''}">
-              ${renderAvatarInner(g)}
-            </div>
-            <h3 class="text-lg font-black text-slate-900">${esc(g.name)}</h3>
-            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-bold mt-1">
-              <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-              ${esc(g.building)} — عمارات ميدو
-            </span>
-
-            <div class="grid grid-cols-2 gap-2 mt-3.5 w-full">
-              <a href="tel:${esc(g.phone)}" class="py-2.5 px-3 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm">
-                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
-                <span dir="ltr">${esc(g.phone)}</span>
-              </a>
-              <div class="py-2.5 px-3 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center">
-                الإجازة: ${esc(g.dayOff)}
-              </div>
-            </div>
-            <p class="text-[11px] font-semibold text-slate-400 mt-2">تاريخ استلام العمل: ${esc(g.startDate || 'غير محدد')}</p>
-          </div>
-
-          ${confidentialHtml}
-
-          <!-- Official Monthly Ratings Breakdown -->
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-xs font-extrabold text-slate-800">تفاصيل التقييم الرسمي</h4>
-              <span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full text-xs font-black">
-                <i data-lucide="star" class="w-3 h-3 fill-amber-500 text-amber-500"></i>
-                ${s.hasRating ? s.avg.toFixed(1) : '0.0'}
-              </span>
-            </div>
-            <div class="space-y-2.5">${breakdownHtml}</div>
-          </div>
-
-          <!-- Praises / Traits -->
-          <div class="space-y-2 pb-2">
-            <h4 class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
-              <i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i>
-              مميزات وإشادات الحارس
-            </h4>
-            <div class="space-y-1.5">${traitsHtml}</div>
           </div>
         `;
+      }).join("");
+    }
 
-        openSheet('profile-sheet');
-        refreshIcons();
+    function renderReviews() {
+      const entries = Object.entries(reviews || {})
+        .map(([id, r]) => ({ id, ...r }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      const pendingCount = entries.filter((r) => r.status === "pending").length;
+      $("pendingBadge").textContent = pendingCount;
+      $("pendingBadge").classList.toggle("hidden", pendingCount === 0);
+
+      if (!entries.length) {
+        $("reviewsList").innerHTML = `<p class="sub">لا توجد تقييمات حتى الآن.</p>`;
+        return;
       }
 
-      // ==================== EVALUATION BOTTOM SHEET ====================
-      function openEvalSheet(guardId) {
-        const g = guards.find(x => x.id === guardId);
-        if (!g) return;
-        editingGuardId = guardId;
-        const s = getGuardStats(g, currentMonth);
-        draftEval = {
-          cleanliness: s.cleanliness || 4,
-          security: s.security || 4,
-          responsiveness: s.responsiveness || 4,
-          manners: s.manners || 4
-        };
-        draftTraits = Array.isArray(g.traits) ? [...g.traits] : [];
-
-        document.getElementById('eval-sheet-title').textContent = `تقييم: ${g.name}`;
-        document.getElementById('eval-sheet-subtitle').textContent = `${g.building} • ${getMonthLabel(currentMonth)}`;
-        document.getElementById('eval-new-trait').value = '';
-
-        renderEvalCriteria();
-        renderEvalTraits();
-        openSheet('eval-sheet');
-      }
-
-      function renderEvalCriteria() {
-        const container = document.getElementById('eval-criteria-container');
-        container.innerHTML = CRITERIA.map(c => {
-          const val = draftEval[c.key] || 0;
-          return `
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 text-xs font-extrabold text-slate-800 min-w-0">
-                <i data-lucide="${c.icon}" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                <span class="truncate">${c.label}</span>
-              </div>
-              <div class="flex items-center gap-0.5 shrink-0">
-                ${[1, 2, 3, 4, 5].map(st => `
-                  <button type="button" data-action="set-star" data-key="${c.key}" data-val="${st}" class="star-tap p-0.5">
-                    <i data-lucide="star" class="w-6 h-6 ${st <= val ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}"></i>
-                  </button>
-                `).join('')}
-              </div>
+      $("reviewsList").innerHTML = entries.map((r) => {
+        const gName = (publicGuards[r.guardId] && publicGuards[r.guardId].name) || "حارس";
+        const badge = r.status === "approved"
+          ? `<span class="badge-approved">معتمد</span>`
+          : `<span class="badge-pending">قيد المراجعة</span>`;
+        return `
+          <div class="review-card">
+            <div class="row" style="justify-content:space-between;">
+              <div><strong>${r.residentName || "ساكن"}</strong> <span class="sub">(${r.unit || ""})</span></div>
+              ${badge}
             </div>
-          `;
-        }).join('');
+            <div class="sub" style="margin-top:4px;">الحارس: <strong>${gName}</strong> • المتوسط: ★ ${r.overall}</div>
+            ${r.note ? `<p style="margin:8px 0; font-size:13px;">"${r.note}"</p>` : ""}
+            <div class="row" style="margin-top:8px;">
+              ${r.status !== "approved" ? `<button class="small" onclick="approveReview('${r.id}','${r.guardId}')">اعتماد ونشر</button>` : ""}
+              <button class="danger small" onclick="rejectReview('${r.id}','${r.guardId}')">رفض / حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-        const avg = (draftEval.cleanliness + draftEval.security + draftEval.responsiveness + draftEval.manners) / 4;
-        document.getElementById('eval-live-avg').textContent = avg.toFixed(1);
-        refreshIcons();
-      }
-
-      function renderEvalTraits() {
-        const container = document.getElementById('eval-traits-container');
-        if (draftTraits.length === 0) {
-          container.innerHTML = `<span class="text-xs text-slate-400">لا توجد مميزات مسجلة. أضف ميزة بالأعلى.</span>`;
-          return;
-        }
-        container.innerHTML = draftTraits.map((t, idx) => `
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
-            <span>${esc(t)}</span>
-            <button type="button" data-action="remove-trait" data-index="${idx}" class="text-emerald-600 hover:text-red-600">
-              <i data-lucide="x" class="w-3.5 h-3.5"></i>
-            </button>
-          </span>
-        `).join('');
-        refreshIcons();
-      }
-
-      function addTraitFromInput() {
-        const input = document.getElementById('eval-new-trait');
-        const val = input.value.trim();
-        if (!val) return;
-        draftTraits.push(val);
-        input.value = '';
-        renderEvalTraits();
-      }
-
-      function saveEvaluation() {
-        const g = guards.find(x => x.id === editingGuardId);
-        if (!g) return;
-        if (!g.ratings) g.ratings = {};
-        g.ratings[currentMonth] = { ...draftEval };
-        g.traits = [...draftTraits];
-        saveData();
-        closeSheet('eval-sheet');
-        renderCurrentTab();
-        showToast(`تم حفظ تقييم "${g.name}" بنجاح`);
-      }
-
-      // ==================== ADD / EDIT GUARD SHEET ====================
-      function renderDraftPreviews() {
-        const avWrap = document.getElementById('avatar-preview-wrap');
-        const avBtn = document.getElementById('btn-remove-avatar');
-        if (draftImages.avatar) {
-          avWrap.innerHTML = `<img src="${esc(draftImages.avatar)}" class="w-full h-full object-cover" />`;
-          avWrap.classList.remove('border-dashed');
-          avBtn.classList.remove('hidden');
-        } else {
-          avWrap.innerHTML = `<i data-lucide="camera" class="w-7 h-7 text-emerald-600"></i><span class="text-[10px] font-bold text-slate-500 mt-1">صورة الحارس</span>`;
-          avWrap.classList.add('border-dashed');
-          avBtn.classList.add('hidden');
-        }
-
-        const fWrap = document.getElementById('id-front-preview-wrap');
-        const fBtn = document.getElementById('btn-remove-id-front');
-        if (draftImages.idFront) {
-          fWrap.innerHTML = `<img src="${esc(draftImages.idFront)}" class="w-full h-full object-cover" />`;
-          fBtn.classList.remove('hidden');
-        } else {
-          fWrap.innerHTML = `<i data-lucide="id-card" class="w-6 h-6 text-emerald-400 mb-1"></i><span class="text-[10px] font-bold text-slate-300">صورة البطاقة أمام</span>`;
-          fBtn.classList.add('hidden');
-        }
-
-        const bWrap = document.getElementById('id-back-preview-wrap');
-        const bBtn = document.getElementById('btn-remove-id-back');
-        if (draftImages.idBack) {
-          bWrap.innerHTML = `<img src="${esc(draftImages.idBack)}" class="w-full h-full object-cover" />`;
-          bBtn.classList.remove('hidden');
-        } else {
-          bWrap.innerHTML = `<i data-lucide="credit-card" class="w-6 h-6 text-emerald-400 mb-1"></i><span class="text-[10px] font-bold text-slate-300">صورة البطاقة خلف</span>`;
-          bBtn.classList.add('hidden');
-        }
-        refreshIcons();
-      }
-
-      function clearDraftImage(key) {
-        draftImages[key] = '';
-        if (key === 'avatar') document.getElementById('input-avatar').value = '';
-        if (key === 'idFront') document.getElementById('input-id-front').value = '';
-        if (key === 'idBack') document.getElementById('input-id-back').value = '';
-        renderDraftPreviews();
-      }
-
-      function openAddGuardSheet() {
-        document.getElementById('add-guard-form').reset();
-        document.getElementById('edit-guard-id').value = '';
-        document.getElementById('add-sheet-title').textContent = 'إضافة حارس جديد';
-        document.getElementById('add-submit-btn').textContent = 'حفظ وإضافة الحارس للنظام';
-        document.getElementById('add-trait-wrap').classList.remove('hidden');
-        document.getElementById('add-startdate').value = new Date().toISOString().split('T')[0];
-        draftImages = { avatar: '', idFront: '', idBack: '' };
-        renderDraftPreviews();
-        openSheet('add-sheet');
-      }
-
-      function openEditGuardSheet(guardId) {
-        const g = guards.find(x => x.id === guardId);
-        if (!g) return;
-        document.getElementById('add-guard-form').reset();
-        document.getElementById('edit-guard-id').value = g.id;
-        document.getElementById('add-sheet-title').textContent = `تعديل: ${g.name}`;
-        document.getElementById('add-submit-btn').textContent = 'حفظ التعديلات والملف الرسمي';
-        document.getElementById('add-trait-wrap').classList.add('hidden');
-
-        document.getElementById('add-name').value = g.name || '';
-        document.getElementById('add-building').value = g.building || '';
-        document.getElementById('add-phone').value = g.phone || '';
-        document.getElementById('add-dayoff').value = g.dayOff || 'الجمعة';
-        document.getElementById('add-startdate').value = g.startDate || '';
-        document.getElementById('add-national-id').value = g.nationalId || '';
-        document.getElementById('add-address').value = g.address || '';
-        document.getElementById('add-emergency-phone').value = g.emergencyPhone || '';
-
-        draftImages = {
-          avatar: g.avatarUrl || '',
-          idFront: g.idFrontUrl || '',
-          idBack: g.idBackUrl || ''
-        };
-        renderDraftPreviews();
-        openSheet('add-sheet');
-      }
-
-      function handleGuardFormSubmit(e) {
-        e.preventDefault();
-        const editId = document.getElementById('edit-guard-id').value;
-        const name = document.getElementById('add-name').value.trim();
-        const building = document.getElementById('add-building').value.trim();
-        const phone = document.getElementById('add-phone').value.trim();
-        const dayOff = document.getElementById('add-dayoff').value;
-        const startDate = document.getElementById('add-startdate').value;
-        const nationalId = document.getElementById('add-national-id').value.trim();
-        const address = document.getElementById('add-address').value.trim();
-        const emergencyPhone = document.getElementById('add-emergency-phone').value.trim();
-        const trait = document.getElementById('add-trait').value.trim();
-
-        if (!name || !building || !phone) {
-          showToast('يرجى استكمال الاسم والعمارة ورقم الموبايل');
-          return;
-        }
-
-        if (editId) {
-          const g = guards.find(x => x.id === editId);
-          if (g) {
-            g.name = name;
-            g.building = building;
-            g.phone = phone;
-            g.dayOff = dayOff;
-            g.startDate = startDate;
-            g.nationalId = nationalId;
-            g.address = address;
-            g.emergencyPhone = emergencyPhone;
-            g.avatarUrl = draftImages.avatar;
-            g.idFrontUrl = draftImages.idFront;
-            g.idBackUrl = draftImages.idBack;
-            saveData();
-            closeSheet('add-sheet');
-            renderCurrentTab();
-            showToast(`تم تحديث بيانات "${name}" بنجاح`);
-          }
-        } else {
-          guards.push({
-            id: 'g_' + Date.now(),
-            name,
-            building,
-            phone,
-            dayOff,
-            startDate,
-            nationalId,
-            address,
-            emergencyPhone,
-            avatarColor: guards.length % AVATAR_GRADIENTS.length,
-            avatarUrl: draftImages.avatar,
-            idFrontUrl: draftImages.idFront,
-            idBackUrl: draftImages.idBack,
-            traits: trait ? [trait] : [],
-            ratings: {
-              [currentMonth]: { cleanliness: 4, security: 4, responsiveness: 4, manners: 4 }
-            }
-          });
-          saveData();
-          closeSheet('add-sheet');
-          renderCurrentTab();
-          showToast(`تمت إضافة "${name}" بنجاح`);
-        }
-      }
-
-      function deleteGuard(id) {
-        const g = guards.find(x => x.id === id);
-        if (!g) return;
-        guards = guards.filter(x => x.id !== id);
-        saveData();
-        renderCurrentTab();
-        showToast(`تم حذف "${g.name}"`);
-      }
-
-      // ==================== SHEET, LIGHTBOX & TOAST ====================
-      function openSheet(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('active');
-      }
-
-      function closeSheet(id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.remove('active');
-      }
-
-      function openLightbox(src, caption) {
-        if (!src) return;
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox-caption').textContent = caption || '';
-        document.getElementById('lightbox-modal').classList.remove('hidden');
-        refreshIcons();
-      }
-
-      function closeLightbox() {
-        document.getElementById('lightbox-modal').classList.add('hidden');
-        document.getElementById('lightbox-img').src = '';
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('app-toast');
-        document.getElementById('app-toast-text').textContent = msg;
-        el.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-      }
-
-      // ==================== EVENT BINDING (DELEGATED & DIRECT) ====================
-      function bindEvents() {
-        // Month Selector
-        document.getElementById('global-month-select').addEventListener('change', function () {
-          currentMonth = this.value;
-          renderCurrentTab();
+    document.querySelectorAll(".nav button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["guards", "reviews", "share"].forEach((t) => {
+          $("tab-" + t).classList.toggle("hidden", t !== tab);
         });
+      });
+    });
 
-        // Search Bar
-        document.getElementById('home-search').addEventListener('input', function () {
-          renderHomeGuards();
-        });
-
-        // Bottom Navigation Tabs
-        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-          btn.addEventListener('click', function () {
-            switchTab(this.getAttribute('data-tab'));
-          });
-        });
-
-        // Add Guard Button
-        document.getElementById('btn-open-add-guard').addEventListener('click', openAddGuardSheet);
-
-        // Add/Edit Guard Form Submit
-        document.getElementById('add-guard-form').addEventListener('submit', handleGuardFormSubmit);
-
-        // Evaluation Save & Add Trait
-        document.getElementById('btn-add-trait').addEventListener('click', addTraitFromInput);
-        document.getElementById('eval-new-trait').addEventListener('keydown', function (e) {
-          if (e.key === 'Enter') {
-            e.preventDefault();
-            addTraitFromInput();
-          }
-        });
-        document.getElementById('btn-save-eval').addEventListener('click', saveEvaluation);
-
-        // Image Uploads (with Canvas Compression)
-        const bindFileInput = (inputId, draftKey, maxDim) => {
-          document.getElementById(inputId).addEventListener('change', function (e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            compressImageFile(file, maxDim, 0.72, function (dataUrl) {
-              draftImages[draftKey] = dataUrl;
-              renderDraftPreviews();
-            });
-          });
-        };
-        bindFileInput('input-avatar', 'avatar', 400);
-        bindFileInput('input-id-front', 'idFront', 900);
-        bindFileInput('input-id-back', 'idBack', 900);
-
-        // Clear Draft Images
-        document.getElementById('btn-remove-avatar').addEventListener('click', () => clearDraftImage('avatar'));
-        document.getElementById('btn-remove-id-front').addEventListener('click', () => clearDraftImage('idFront'));
-        document.getElementById('btn-remove-id-back').addEventListener('click', () => clearDraftImage('idBack'));
-
-        // Sheet Close Triggers
-        document.querySelectorAll('.sheet-close-trigger').forEach(el => {
-          el.addEventListener('click', function () {
-            closeSheet(this.getAttribute('data-sheet'));
-          });
-        });
-
-        // Sheet Backdrop Click to Close
-        ['profile-sheet', 'eval-sheet', 'add-sheet'].forEach(sheetId => {
-          document.getElementById(sheetId).addEventListener('click', function (e) {
-            if (e.target === this) closeSheet(sheetId);
-          });
-        });
-
-        // Lightbox Close
-        document.getElementById('btn-close-lightbox').addEventListener('click', closeLightbox);
-        document.getElementById('lightbox-modal').addEventListener('click', function (e) {
-          if (e.target === this) closeLightbox();
-        });
-
-        // Delegated Actions for Dynamic Elements
-        document.body.addEventListener('click', function (e) {
-          const target = e.target.closest('[data-action]');
-          if (!target) return;
-          const action = target.getAttribute('data-action');
-          const id = target.getAttribute('data-id');
-
-          if (action === 'view-public') {
-            openProfileSheet(id, false);
-          } else if (action === 'view-admin') {
-            openProfileSheet(id, true);
-          } else if (action === 'evaluate') {
-            openEvalSheet(id);
-          } else if (action === 'edit') {
-            openEditGuardSheet(id);
-          } else if (action === 'edit-from-profile') {
-            closeSheet('profile-sheet');
-            openEditGuardSheet(id);
-          } else if (action === 'delete') {
-            deleteGuard(id);
-          } else if (action === 'set-star') {
-            const key = target.getAttribute('data-key');
-            const val = Number(target.getAttribute('data-val')) || 1;
-            draftEval[key] = val;
-            renderEvalCriteria();
-          } else if (action === 'remove-trait') {
-            const idx = Number(target.getAttribute('data-index'));
-            draftTraits.splice(idx, 1);
-            renderEvalTraits();
-          } else if (action === 'lightbox') {
-            openLightbox(target.getAttribute('data-src'), target.getAttribute('data-caption'));
-          }
-        });
-      }
-
-      // ==================== INIT ====================
-      function init() {
-        loadData();
-        const sel = document.getElementById('global-month-select');
-        sel.innerHTML = MONTHS.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
-        sel.value = currentMonth;
-        bindEvents();
-        switchTab('home');
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-    })();
+    db.ref(".info/connected").on("value", (snap) => {
+      $("syncStatus").textContent = snap.val() ? "متصل لايف" : "غير متصل";
+    });
+    db.ref("public_guards").on("value", (snap) => { publicGuards = snap.val() || {}; renderGuards(); renderReviews(); });
+    db.ref("private_guards").on("value", (snap) => { privateGuards = snap.val() || {}; renderGuards(); });
+    db.ref("reviews").on("value", (snap) => { reviews = snap.val() || {}; renderReviews(); });
   </script>
 </body>
 </html>
