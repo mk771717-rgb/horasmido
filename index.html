@@ -18,6 +18,7 @@
       --emerald-2: #129b76;
       --mint: #e3f5ee;
       --gold: #d99b16;
+      --gold-off: #d6dfd9;
       --warn-bg: #fff4db;
       --warn-ink: #9c6200;
       --danger: #cf3b3b;
@@ -117,14 +118,15 @@
       width: 56px; height: 56px; border-radius: 18px; object-fit: cover;
       background: var(--mint); border: 2px solid #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); flex-shrink: 0;
     }
-    .g-name { font-weight: 900; font-size: 15px; }
+    .g-name { font-weight: 900; font-size: 14.5px; line-height: 1.3; }
+    .g-nick { color: var(--emerald); font-weight: 800; font-size: 13px; }
     .g-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .rate-chip {
-      margin-right: auto; background: #fff8e6; color: #9a6700;
-      border: 1px solid rgba(217,155,22,0.28); border-radius: 12px;
-      padding: 4px 9px; font-size: 12px; font-weight: 900; white-space: nowrap;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
+
+    .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
+    .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
+    .star-ico.on { color: var(--gold); }
+    .stars-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
+
     .status-banner {
       border-radius: 13px; padding: 8px 11px; font-size: 12px; font-weight: 800;
       display: flex; align-items: flex-start; gap: 7px;
@@ -227,6 +229,7 @@
     <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
     <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -247,9 +250,9 @@
       <div class="hero">
         <div class="hero-grid">
           <div>
-            <div class="hero-tag"><svg class="ico"><use href="#i-shield"/></svg> إدارة تنفيذية ومباشرة</div>
+            <div class="hero-tag"><svg class="ico"><use href="#i-lock"/></svg> محمية بكلمة مرور للإدارة</div>
             <h2>ملفات الحراس والاعتماد</h2>
-            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية، مع تصنيف تلقائي للتحذيرات وبلاك ليست بقرار الإدارة.</p>
+            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية، والإضافة أو الحذف بكلمة مرور رئيس الاتحاد.</p>
           </div>
           <button class="btn-white" type="button" onclick="openDrawer()"><svg class="ico"><use href="#i-plus"/></svg> إضافة حارس</button>
         </div>
@@ -306,6 +309,7 @@
       <form id="guardForm" class="form-grid">
         <input type="hidden" id="gId" />
         <div><label>الاسم الكامل</label><input id="gName" required placeholder="إبراهيم فتحي حسن" /></div>
+        <div><label>اسم الشهرة (اختياري)</label><input id="gNickname" placeholder="مثال: أبو كريم / هيما" /></div>
         <div><label>العمارة / البرج</label><input id="gBuilding" required placeholder="عمارة 3" /></div>
         <div>
           <label>حالة الحارس</label>
@@ -318,7 +322,7 @@
         <div><label>الرقم القومي (سري)</label><input id="gNationalId" placeholder="14 رقم" /></div>
         <div><label>الهاتف / الطوارئ (سري)</label><input id="gPhone" placeholder="01xxxxxxxxx" /></div>
         <div><label>تاريخ الاستلام</label><input type="date" id="gStart" /></div>
-        <div><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
+        <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
         <div style="grid-column:1/-1;">
           <label>سبب الإدراج في البلاك ليست (يظهر لأهل المنطقة بشكل مهني)</label>
           <input id="gBlackReason" placeholder="مثال: إنهاء الخدمة لمخالفة جسيمة لمعايير الأمانة" />
@@ -351,6 +355,9 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
+    // غيّر كلمة المرور من هنا كما تحب:
+    const ADMIN_PASS = "1234";
+
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
@@ -362,6 +369,28 @@
       const el = $("toast"); el.textContent = m; el.classList.remove("hidden");
       clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add("hidden"), 2500);
     };
+
+    function checkAdminPass() {
+      if (sessionStorage.getItem("mido_admin_ok") === "1") return true;
+      const entered = prompt("أدخل باسورد رئيس اتحاد الملاك للمتابعة:");
+      if (entered === null) return false;
+      if (entered.trim() === ADMIN_PASS) {
+        sessionStorage.setItem("mido_admin_ok", "1");
+        return true;
+      }
+      toast("الباسورد غير صحيح!");
+      return false;
+    }
+
+    function renderStars(score) {
+      const rounded = Math.round(Number(score || 0));
+      let html = `<span class="stars-row" title="${score || 0} من 5">`;
+      for (let i = 1; i <= 5; i++) {
+        html += `<svg class="star-ico ${i <= rounded ? "on" : ""}"><use href="#i-star"/></svg>`;
+      }
+      html += `</span>`;
+      return html;
+    }
 
     window.setFilter = (f) => {
       filterMode = f;
@@ -402,12 +431,13 @@
     });
 
     window.openDrawer = (id = "") => {
+      if (!checkAdminPass()) return;
       $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = [];
       $("gAvatarPrev").classList.add("hidden"); $("gIdPrev").innerHTML = "";
       $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
-        $("gId").value = id; $("gName").value = p.name || ""; $("gBuilding").value = p.building || "";
+        $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || "";
         $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || "";
         $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gPerks").value = p.perks || "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
@@ -429,12 +459,13 @@
 
     $("guardForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!checkAdminPass()) return;
       const id = $("gId").value || ("g_" + Date.now());
       const ep = pubGuards[id] || {}, er = privGuards[id] || {};
       const status = $("gStatus").value;
       await Promise.all([
         db.ref(`public_guards/${id}`).set({
-          id, name: $("gName").value.trim(), building: $("gBuilding").value.trim(),
+          id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(),
           status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "",
           startDate: $("gStart").value || "", dayOff: $("gOff").value.trim(), perks: $("gPerks").value.trim(),
           avatar: avatarB64 || ep.avatar || "", avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0,
@@ -449,12 +480,17 @@
     });
 
     window.delGuard = async (id) => {
+      if (!checkAdminPass()) return;
       if (!confirm("حذف الحارس وملفه السري؟")) return;
       await Promise.all([db.ref(`public_guards/${id}`).remove(), db.ref(`private_guards/${id}`).remove()]);
       toast("تم الحذف");
     };
-    window.approveRev = async (rid, gid) => { await db.ref(`reviews/${rid}`).update({ status: "approved" }); await recompute(gid); toast("تم الاعتماد والنشر"); };
+    window.approveRev = async (rid, gid) => {
+      if (!checkAdminPass()) return;
+      await db.ref(`reviews/${rid}`).update({ status: "approved" }); await recompute(gid); toast("تم الاعتماد والنشر");
+    };
     window.rejectRev = async (rid, gid) => {
+      if (!checkAdminPass()) return;
       await Promise.all([db.ref(`reviews/${rid}`).remove(), db.ref(`reviews_private/${rid}`).remove()]);
       await recompute(gid); toast("تم الحذف");
     };
@@ -492,6 +528,7 @@
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
         const pr = privGuards[g.id] || {};
         const { isBlack, isWarn } = classify(g);
+        const nickTxt = g.nickname ? ` <span class="g-nick">(${g.nickname})</span>` : "";
         const banner = isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + g.blackReason : ""}</span></div>`
           : isWarn
@@ -502,10 +539,13 @@
             <div class="g-top">
               <img class="g-avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
               <div>
-                <div class="g-name">${g.name}</div>
+                <div class="g-name">${g.name}${nickTxt}</div>
                 <div class="g-meta">${g.building || "-"} • إجازة: ${g.dayOff || "—"}</div>
               </div>
-              <div class="rate-chip"><svg class="ico" style="width:13px;height:13px;"><use href="#i-star"/></svg> ${g.avgRating || 0}</div>
+            </div>
+            <div class="stars-box">
+              ${renderStars(g.avgRating)}
+              <span class="g-meta">${g.approvedCount || 0} تقييم</span>
             </div>
             ${banner}
             <div class="secret-strip">
@@ -521,7 +561,9 @@
       }).join("") : `<div class="empty"><strong>لا يوجد حراس في هذا التصنيف</strong><div class="g-meta" style="margin:6px 0 14px;">يمكنك إضافة حارس جديد أو تغيير الفلتر</div><button class="btn btn-primary" style="max-width:200px;margin:0 auto;" onclick="openDrawer()"><svg class="ico"><use href="#i-plus"/></svg> إضافة حارس</button></div>`;
 
       $("reviewsBox").innerHTML = revs.length ? revs.map((r) => {
-        const gName = (pubGuards[r.guardId] && pubGuards[r.guardId].name) || "حارس";
+        const gObj = pubGuards[r.guardId] || {};
+        const gName = gObj.name || "حارس";
+        const gNick = gObj.nickname ? ` (${gObj.nickname})` : "";
         const pr = privReviews[r.id] || {};
         const displayName = pr.residentName || r.residentName || "ساكن";
         const locTxt = [pr.tower || r.tower, pr.unit || r.unit].filter(Boolean).join(" • ");
@@ -532,7 +574,10 @@
               <div><strong>${displayName}</strong> <span class="g-meta">${locTxt}</span></div>
               <span class="${r.status === "approved" ? "pill-ok" : "pill-pending"}">${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</span>
             </div>
-            <div class="g-meta" style="margin-top:4px;">لـ: <strong>${gName}</strong> • ★ ${r.overall}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;flex-wrap:wrap;">
+              <span class="g-meta">لـ: <strong>${gName}${gNick}</strong></span>
+              ${renderStars(r.overall)}
+            </div>
             ${r.note ? `<div class="quote">"${r.note}"</div>` : ""}
             <div class="g-actions">
               ${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')"><svg class="ico"><use href="#i-check"/></svg> اعتماد ونشر</button>` : ""}
