@@ -6,16 +6,16 @@
   <title>إدارة حراس عمارات ميدو — رئيس الاتحاد</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --card-2: #162033;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #10b981;
-      --accent-dark: #059669;
-      --danger: #ef4444;
-      --warn: #f59e0b;
-      --border: rgba(255,255,255,0.09);
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --card-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0f766e;
+      --accent-2: #10b981;
+      --danger: #dc2626;
+      --warn: #d97706;
+      --border: #e2e8f0;
     }
     * { box-sizing: border-box; }
     body {
@@ -23,91 +23,107 @@
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 84px;
+      padding-bottom: 86px;
     }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 13px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .title { font-weight: 800; font-size: 16px; }
+    .title { font-weight: 800; font-size: 16px; color: var(--text); }
     .sub { font-size: 12px; color: var(--muted); }
     .pill {
-      font-size: 11px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.35);
-      white-space: nowrap;
+      font-size: 11px; padding: 5px 11px; border-radius: 999px; font-weight: 700;
+      background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap;
     }
     main { max-width: 780px; margin: 0 auto; padding: 14px; display: grid; gap: 14px; }
+    .banner {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #fff; border-radius: 18px; padding: 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px;
+      border-radius: 18px; padding: 16px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
     }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 5px; }
     input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid #cbd5e1; background: var(--card-soft); color: var(--text);
       font-size: 14px;
     }
+    input[type="date"] { direction: ltr; text-align: right; }
     textarea { min-height: 76px; resize: vertical; }
     button {
-      border: 0; border-radius: 10px; padding: 10px 14px;
+      border: 0; border-radius: 12px; padding: 10px 15px;
       font-weight: 700; cursor: pointer; font-size: 13px; color: #fff;
       background: var(--accent);
     }
-    button:hover { background: var(--accent-dark); }
-    button.secondary { background: #334155; }
+    button:hover { filter: brightness(0.95); }
+    button.secondary { background: #e2e8f0; color: #0f172a; }
     button.danger { background: var(--danger); }
-    button.small { padding: 7px 11px; font-size: 12px; }
+    button.small { padding: 7px 12px; font-size: 12px; }
     .guard-item {
       display: flex; gap: 12px; align-items: center; justify-content: space-between;
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-top: 10px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 15px; padding: 12px; margin-top: 10px;
     }
     .avatar {
-      width: 52px; height: 52px; border-radius: 12px; object-fit: cover;
-      background: #0f172a; border: 1px solid var(--border); flex-shrink: 0;
+      width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
+      background: #e2e8f0; border: 1px solid var(--border); flex-shrink: 0;
     }
     .review-card {
-      background: var(--card-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-top: 10px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      border-radius: 15px; padding: 14px; margin-top: 10px;
     }
-    .badge-pending { background: rgba(245,158,11,0.18); color: #fbbf24; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
-    .badge-approved { background: rgba(16,185,129,0.18); color: #34d399; padding: 3px 9px; border-radius: 999px; font-size: 11px; }
+    .badge-pending {
+      background: #fef3c7; color: #b45309; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .badge-approved {
+      background: #d1fae5; color: #047857; padding: 4px 10px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .quote {
+      background: #f0fdf4; border-right: 3px solid var(--accent-2);
+      padding: 10px 12px; border-radius: 10px; margin: 8px 0; font-size: 13px; color: #1e293b;
+    }
     .nav {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
-      background: rgba(15, 23, 42, 0.96); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px;
+      background: #ffffff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 10px; gap: 6px;
     }
     .nav button {
-      background: transparent; color: var(--muted); display: flex; flex-direction: column;
-      align-items: center; gap: 3px; padding: 8px; position: relative;
+      background: transparent; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 8px; border-radius: 12px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
     }
-    .nav button.active { color: #34d399; background: rgba(16,185,129,0.12); }
+    .nav button.active { color: var(--accent); background: #f0fdfa; }
     .count-dot {
-      position: absolute; top: 3px; left: 22%;
-      background: var(--warn); color: #0f172a; font-size: 10px; font-weight: 800;
-      padding: 1px 6px; border-radius: 999px;
+      background: var(--warn); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 1px 7px; border-radius: 999px; line-height: 1.3;
     }
     .hidden { display: none !important; }
     .imgs-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .imgs-preview img { width: 92px; height: 62px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
     .toast {
       position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
-      background: #065f46; color: #ecfdf5; padding: 10px 16px; border-radius: 12px;
-      font-size: 13px; font-weight: 700; z-index: 50; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+      background: #0f766e; color: #fff; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; z-index: 50; box-shadow: 0 10px 25px rgba(0,0,0,0.18);
     }
   </style>
 </head>
 <body>
   <header>
     <div>
-      <div class="title">لوحة رئيس اتحاد الملاك — عمارات ميدو</div>
-      <div class="sub">إدارة الحراس • الملف السري • اعتماد تقييمات السكان</div>
+      <div class="title">اتحاد ملاك عمارات ميدو</div>
+      <div class="sub">لوحة رئيس الاتحاد — الحراس والملف السري والاعتماد</div>
     </div>
     <span class="pill" id="syncStatus">جاري الربط...</span>
   </header>
@@ -115,10 +131,17 @@
   <div class="toast hidden" id="toast"></div>
 
   <main>
-    <!-- تبويب 1: الحراس -->
     <section id="tab-guards">
-      <div class="card">
-        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+      <div class="banner">
+        <div>
+          <div style="font-size:12px; opacity:0.9;">صلاحية رئيس اتحاد الملاك</div>
+          <div style="font-size:17px; font-weight:800; margin-top:2px;">إدارة الحراس والبيانات السرية</div>
+        </div>
+        <div style="text-align:left; font-size:12px; opacity:0.95;">البطاقة والرقم القومي لا يظهران للسكان</div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="row" style="justify-content:space-between; margin-bottom:12px;">
           <strong id="formTitle">إضافة حارس جديد</strong>
           <button class="secondary small hidden" id="cancelEditBtn" type="button">إلغاء التعديل</button>
         </div>
@@ -129,11 +152,11 @@
             <input id="gName" required placeholder="مثال: إبراهيم فتحي حسن" />
           </div>
           <div>
-            <label>رقم/اسم العمارة</label>
+            <label>رقم / اسم العمارة</label>
             <input id="gBuilding" required placeholder="مثال: عمارة 3" />
           </div>
           <div>
-            <label>الرقم القومي (سري — لا يظهر للسكان)</label>
+            <label>الرقم القومي (سري)</label>
             <input id="gNationalId" placeholder="14 رقم" />
           </div>
           <div>
@@ -174,23 +197,21 @@
       </div>
     </section>
 
-    <!-- تبويب 2: مراجعة التقييمات -->
     <section id="tab-reviews" class="hidden">
       <div class="card">
-        <strong>تقييمات السكان (قيد المراجعة والمعتمدة)</strong>
-        <div class="sub" style="margin-top:4px;">أي تقييم يرسله الساكن يظهر هنا أولاً، ولن يدخل في ترتيب السكان أو نجم الشهر إلا بعد «اعتماد ونشر».</div>
+        <strong>مراجعة واعتماد تقييمات السكان</strong>
+        <div class="sub" style="margin-top:4px;">لا يظهر أي تقييم للسكان أو في الترتيب إلا بعد الضغط على «اعتماد ونشر».</div>
         <div id="reviewsList"></div>
       </div>
     </section>
 
-    <!-- تبويب 3: روابط ومشاركة -->
     <section id="tab-share" class="hidden">
       <div class="card">
-        <strong>روابط النظام</strong>
-        <p class="sub">انسخ رابط بوابة السكان وأرسله في جروب عمارات ميدو:</p>
+        <strong>رابط بوابة السكان</strong>
+        <p class="sub">أرسل هذا الرابط في جروب عمارات ميدو لتقييم الحراس فقط:</p>
         <input readonly value="https://mk771717-rgb.github.io/horasmido/residents.html" onclick="this.select()" />
         <div class="row" style="margin-top:10px;">
-          <button type="button" onclick="copyResidentLink()">نسخ رابط السكان</button>
+          <button type="button" onclick="copyResidentLink()">نسخ الرابط</button>
         </div>
       </div>
     </section>
@@ -199,8 +220,8 @@
   <nav class="nav">
     <button class="active" data-tab="guards"><span>الحراس</span></button>
     <button data-tab="reviews">
+      <span>المراجعة</span>
       <span class="count-dot hidden" id="pendingBadge">0</span>
-      <span>مراجعة التقييمات</span>
     </button>
     <button data-tab="share"><span>الروابط</span></button>
   </nav>
@@ -224,7 +245,7 @@
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window._t);
-      window._t = setTimeout(() => el.classList.add("hidden"), 2600);
+      window._t = setTimeout(() => el.classList.add("hidden"), 2500);
     };
 
     function compressImage(file, maxW = 600, quality = 0.65) {
@@ -343,9 +364,7 @@
         $("gAvatarPreview").src = currentAvatar;
         $("gAvatarPreview").classList.remove("hidden");
       }
-      $("gIdPreview").innerHTML = currentIdImages
-        .map((src) => `<img src="${src}" alt="id" />`)
-        .join("");
+      $("gIdPreview").innerHTML = currentIdImages.map((src) => `<img src="${src}" alt="id" />`).join("");
       $("formTitle").textContent = "تعديل بيانات الحارس";
       $("cancelEditBtn").classList.remove("hidden");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -363,7 +382,7 @@
     window.approveReview = async (reviewId, guardId) => {
       await db.ref(`reviews/${reviewId}`).update({ status: "approved", approvedAt: Date.now() });
       await recomputeGuardStats(guardId);
-      toast("تم اعتماد التقييم ونشره للسكان");
+      toast("تم اعتماد التقييم ونشره");
     };
 
     window.rejectReview = async (reviewId, guardId) => {
@@ -374,7 +393,7 @@
 
     window.copyResidentLink = async () => {
       await navigator.clipboard.writeText("https://mk771717-rgb.github.io/horasmido/residents.html");
-      toast("تم نسخ رابط بوابة السكان");
+      toast("تم نسخ الرابط");
     };
 
     function renderGuards() {
@@ -391,7 +410,7 @@
               <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
               <div>
                 <div><strong>${g.name}</strong> <span class="sub">(${g.building || "-"})</span></div>
-                <div class="sub">التقييم: ★ ${g.avgRating || 0} (${g.approvedCount || 0} معتمد) • قومي: ${priv.nationalId || "—"}</div>
+                <div class="sub">★ ${g.avgRating || 0} (${g.approvedCount || 0} معتمد) • قومي: ${priv.nationalId || "—"}</div>
               </div>
             </div>
             <div class="row">
@@ -425,11 +444,11 @@
         return `
           <div class="review-card">
             <div class="row" style="justify-content:space-between;">
-              <div><strong>${r.residentName || "ساكن"}</strong> <span class="sub">(${r.unit || ""})</span></div>
+              <div><strong>${r.residentName || "ساكن"}</strong> <span class="sub">${r.unit || ""}</span></div>
               ${badge}
             </div>
-            <div class="sub" style="margin-top:4px;">الحارس: <strong>${gName}</strong> • المتوسط: ★ ${r.overall}</div>
-            ${r.note ? `<p style="margin:8px 0; font-size:13px;">"${r.note}"</p>` : ""}
+            <div class="sub" style="margin-top:4px;">تقييم لـ: <strong>${gName}</strong> • المتوسط: ★ ${r.overall}</div>
+            ${r.note ? `<div class="quote">"${r.note}"</div>` : ""}
             <div class="row" style="margin-top:8px;">
               ${r.status !== "approved" ? `<button class="small" onclick="approveReview('${r.id}','${r.guardId}')">اعتماد ونشر</button>` : ""}
               <button class="danger small" onclick="rejectReview('${r.id}','${r.guardId}')">رفض / حذف</button>
