@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ميدو — لوحة رئيس الاتحاد</title>
+  <title>اتحاد ابراج ميدو — لوحة رئيس الاتحاد</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -187,6 +187,59 @@
     .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .thumbs img { width: 96px; height: 64px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 
+    .id-vault {
+      grid-column: 1 / -1;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .id-vault-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .id-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .id-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+    .id-item img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: zoom-in;
+      border: 1px solid var(--line);
+    }
+    .id-item-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 800;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 10px; flex: 0; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(5, 14, 11, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px; gap: 12px;
+    }
+    .lightbox img {
+      max-width: min(92vw, 900px);
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 16px;
+      background: #fff;
+    }
+    .lightbox-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+
     .dock {
       position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
       width: min(520px, calc(100% - 24px));
@@ -246,7 +299,7 @@
     <div class="brand">
       <div class="logo"><svg class="ico-lg"><use href="#i-shield"/></svg></div>
       <div>
-        <h1>عمارات ميدو</h1>
+        <h1>اتحاد ابراج ميدو</h1>
         <p>لوحة رئيس الاتحاد</p>
       </div>
     </div>
@@ -262,7 +315,7 @@
           <div>
             <div class="hero-tag"><svg class="ico"><use href="#i-lock"/></svg> محمية بكلمة مرور للإدارة</div>
             <h2>ملفات الحراس والاعتماد</h2>
-            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية، مع إمكانية أخذ باك أب Excel كامل في أي وقت.</p>
+            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية، مع إمكانية عرض وتحميل صور البطاقة (وش وضهر) وأخذ باك أب Excel.</p>
           </div>
           <div class="hero-actions">
             <button class="btn-ghost-white" type="button" onclick="exportExcelBackup()"><svg class="ico"><use href="#i-download"/></svg> باك أب Excel</button>
@@ -346,15 +399,32 @@
           <div class="thumbs"><img id="gAvatarPrev" class="hidden" alt="" /></div>
         </div>
         <div>
-          <label>صور البطاقة (سري)</label>
+          <label>رفع / تحديث صور البطاقة (وش وضهر - سري)</label>
           <input type="file" id="gIdImgs" accept="image/*" multiple />
-          <div class="thumbs" id="gIdPrev"></div>
+          <div class="g-meta" style="margin-top:4px;">لو سيبتها فاضية وقت التعديل، البطاقات المحفوظة بتفضل زي ما هي.</div>
         </div>
+
+        <div class="id-vault" id="idVaultBox">
+          <div class="id-vault-head">
+            <strong style="font-size:13px;"><svg class="ico"><use href="#i-lock"/></svg> صور البطاقة المحفوظة (وش وضهر)</strong>
+            <span class="g-meta" id="idVaultCount">لا توجد صور محفوظة</span>
+          </div>
+          <div class="id-cards" id="idVaultCards"></div>
+        </div>
+
         <div style="grid-column:1/-1; display:flex; gap:10px; margin-top:6px;">
           <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-check"/></svg> حفظ ومزامنة</button>
           <button class="btn btn-soft" type="button" onclick="closeDrawer()">إلغاء</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <img id="lbImg" src="" alt="معاينة البطاقة" />
+    <div class="lightbox-bar">
+      <button class="btn btn-primary" type="button" id="lbDownloadBtn"><svg class="ico"><use href="#i-download"/></svg> تحميل الصورة</button>
+      <button class="btn btn-soft" type="button" onclick="closeLightbox()">إغلاق</button>
     </div>
   </div>
 
@@ -374,7 +444,8 @@
     const db = firebase.database();
 
     let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {};
-    let avatarB64 = "", idImgsB64 = [], filterMode = "all";
+    let avatarB64 = "", idImgsB64 = [], existingIdImgs = [], filterMode = "all";
+    let currentLightbox = { src: "", filename: "id-card.jpg" };
     const $ = (id) => document.getElementById(id);
 
     const toast = (m) => {
@@ -383,6 +454,7 @@
     };
 
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const safeFilePart = (s) => (String(s || "guard").trim().replace(/[\\/:*?"<>|]+/g, "_") || "guard");
 
     function formatDate(d) {
       if (!d) return "—";
@@ -410,6 +482,65 @@
       }
       html += `</span>`;
       return html;
+    }
+
+    function downloadDataUrl(src, filename) {
+      if (!src) return;
+      const a = document.createElement("a");
+      a.href = src;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast("جاري تحميل الصورة");
+    }
+
+    window.openLightbox = (idx) => {
+      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
+      const src = imgs[idx];
+      if (!src) return;
+      const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة-${idx + 1}`;
+      const guardLabel = safeFilePart($("gName").value || $("gNickname").value || "حارس");
+      currentLightbox = { src, filename: `بطاقة-${guardLabel}-${side}.jpg` };
+      $("lbImg").src = src;
+      $("lightbox").classList.remove("hidden");
+    };
+    window.closeLightbox = () => $("lightbox").classList.add("hidden");
+    $("lbDownloadBtn").addEventListener("click", () => downloadDataUrl(currentLightbox.src, currentLightbox.filename));
+
+    window.downloadIdAt = (idx) => {
+      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
+      const src = imgs[idx];
+      if (!src) return;
+      const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة-${idx + 1}`;
+      const guardLabel = safeFilePart($("gName").value || $("gNickname").value || "حارس");
+      downloadDataUrl(src, `بطاقة-${guardLabel}-${side}.jpg`);
+    };
+
+    function renderIdVault() {
+      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
+      if (!imgs.length) {
+        $("idVaultCount").textContent = "لا توجد صور محفوظة";
+        $("idVaultCards").innerHTML = `<div class="g-meta">ارفع صورة الوجه والظهر من الحقل بالأعلى.</div>`;
+        return;
+      }
+      const sourceLabel = idImgsB64.length ? "جديدة (لم تُحفظ بعد)" : "محفوظة في الملف السري";
+      $("idVaultCount").textContent = `${imgs.length} صورة • ${sourceLabel}`;
+      $("idVaultCards").innerHTML = imgs.map((src, idx) => {
+        const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة ${idx + 1}`;
+        return `
+          <div class="id-item">
+            <img src="${src}" alt="${side}" onclick="openLightbox(${idx})" />
+            <div class="id-item-bar">
+              <span>${side}</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-soft btn-sm" onclick="openLightbox(${idx})">عرض</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="downloadIdAt(${idx})"><svg class="ico" style="width:13px;height:13px;"><use href="#i-download"/></svg> تحميل</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     window.exportExcelBackup = () => {
@@ -470,7 +601,7 @@
           </style>
         </head>
         <body dir="rtl">
-          <h3>باك أب ملفات الحراس (عمارات ميدو)</h3>
+          <h3>باك أب ملفات الحراس (اتحاد ابراج ميدو)</h3>
           <table>
             <thead>
               <tr>
@@ -501,7 +632,7 @@
       const a = document.createElement("a");
       const today = new Date().toISOString().slice(0, 10);
       a.href = url;
-      a.download = `mido-backup-${today}.xls`;
+      a.download = `ettehad-abraj-mido-backup-${today}.xls`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -515,7 +646,7 @@
       render();
     };
 
-    function compress(file, maxW = 600, q = 0.62) {
+    function compress(file, maxW = 900, q = 0.72) {
       return new Promise((res) => {
         const r = new FileReader();
         r.onload = (e) => {
@@ -540,17 +671,18 @@
     });
     $("gIdImgs").addEventListener("change", async (e) => {
       const files = Array.from(e.target.files || []).slice(0, 2);
-      idImgsB64 = []; $("gIdPrev").innerHTML = "";
+      idImgsB64 = [];
       for (const f of files) {
-        const d = await compress(f, 700, 0.55); idImgsB64.push(d);
-        const im = document.createElement("img"); im.src = d; $("gIdPrev").appendChild(im);
+        const d = await compress(f, 1100, 0.78);
+        idImgsB64.push(d);
       }
+      renderIdVault();
     });
 
     window.openDrawer = (id = "") => {
       if (!checkAdminPass()) return;
-      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = [];
-      $("gAvatarPrev").classList.add("hidden"); $("gIdPrev").innerHTML = "";
+      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = []; existingIdImgs = [];
+      $("gAvatarPrev").classList.add("hidden");
       $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
@@ -558,11 +690,11 @@
         $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || "";
         $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gPerks").value = p.perks || "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
-        avatarB64 = p.avatar || ""; idImgsB64 = pr.idImages || [];
+        avatarB64 = p.avatar || ""; existingIdImgs = Array.isArray(pr.idImages) ? pr.idImages : [];
         if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); }
-        $("gIdPrev").innerHTML = idImgsB64.map((x) => `<img src="${x}" alt="" />`).join("");
         $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
       }
+      renderIdVault();
       $("drawerBackdrop").classList.remove("hidden");
     };
     window.closeDrawer = () => $("drawerBackdrop").classList.add("hidden");
@@ -580,6 +712,7 @@
       const id = $("gId").value || ("g_" + Date.now());
       const ep = pubGuards[id] || {}, er = privGuards[id] || {};
       const status = $("gStatus").value;
+      const finalIdImgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
       await Promise.all([
         db.ref(`public_guards/${id}`).set({
           id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(),
@@ -590,7 +723,7 @@
         }),
         db.ref(`private_guards/${id}`).set({
           nationalId: $("gNationalId").value.trim(), phone: $("gPhone").value.trim(),
-          idImages: idImgsB64.length ? idImgsB64 : (er.idImages || []), updatedAt: Date.now()
+          idImages: finalIdImgs.length ? finalIdImgs : (er.idImages || []), updatedAt: Date.now()
         })
       ]);
       closeDrawer(); toast("تم الحفظ والمزامنة");
@@ -644,6 +777,7 @@
 
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
         const pr = privGuards[g.id] || {};
+        const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
         const { isBlack, isWarn } = classify(g);
         const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
         const banner = isBlack
@@ -662,6 +796,7 @@
             </div>
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
+              <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
             <div class="stars-box">
               ${renderStars(g.avgRating)}
