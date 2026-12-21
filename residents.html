@@ -247,19 +247,36 @@
     window.closeSheet = () => $("sheetBg").classList.add("hidden");
 
     function ranked() {
-      return Object.values(guards || {}).map((g) => {
+      const base = Object.values(guards || {}).map((g) => {
         const list = Object.values(approved || {}).filter((r) => r.guardId === g.id);
         const count = list.length;
-        const avg = count ? Number((list.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2)) : Number(g.avgRating || 0);
+        const avg = count
+          ? Number((list.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2))
+          : Number(g.avgRating || 0);
         const isBlack = g.status === "blacklisted";
         const isWarn = !isBlack && count > 0 && avg <= 3;
         return { ...g, nick: getNick(g), avg, count, isBlack, isWarn };
-      }).sort((a, b) => (b.avg - a.avg) || (b.count - a.count));
+      });
+
+      const ratedPool = base.filter((g) => !g.isBlack && g.count > 0);
+      const totalVotes = ratedPool.reduce((s, g) => s + g.count, 0);
+      const C = totalVotes
+        ? ratedPool.reduce((s, g) => s + g.avg * g.count, 0) / totalVotes
+        : 4;
+      const m = 3;
+
+      return base
+        .map((g) => {
+          const v = g.count;
+          const score = v > 0 ? (v * g.avg + m * C) / (v + m) : 0;
+          return { ...g, score };
+        })
+        .sort((a, b) => (b.score - a.score) || (b.count - a.count) || (b.avg - a.avg));
     }
 
     function render() {
       const r = ranked();
-      const top = r.find((x) => !x.isBlack && x.count > 0) || r.find((x) => !x.isBlack) || r[0];
+      const top = r.find((x) => !x.isBlack) || r[0];
       $("starBox").innerHTML = top
         ? `<div><div class="muted" style="color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:5px;"><svg class="ico"><use href="#i-star"/></svg> نجم الشهر</div><div style="font-size:19px;font-weight:900;">${top.name}${top.nick ? ` (${top.nick})` : ""} — ${top.building || ""}</div></div><div style="background:rgba(255,255,255,0.18);padding:8px 12px;border-radius:16px;">${renderStars(top.avg)}</div>`
         : `<div><div style="font-size:16px;font-weight:800;">لا توجد تقييمات معتمدة بعد</div></div>`;
