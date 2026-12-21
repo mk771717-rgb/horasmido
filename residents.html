@@ -54,7 +54,8 @@
     .nick { color: var(--emerald); font-weight: 800; font-size: 13px; }
     .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
     .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; line-height: 1.4; }
+    .tenure-badge { background: var(--mint); color: var(--emerald); border-color: rgba(11,110,86,0.16); font-weight: 800; }
 
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
     .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
@@ -167,10 +168,48 @@
 
     const getNick = (g) => (g.nickname || g.nickName || g.alias || g.knownAs || "").trim();
 
+    function parseStartDate(d) {
+      if (!d) return null;
+      const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      const dt = new Date(d);
+      return Number.isNaN(dt.getTime()) ? null : new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
+    }
+
     function formatDate(d) {
-      if (!d) return "—";
-      const parts = String(d).split("-");
-      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : d;
+      const dt = parseStartDate(d);
+      if (!dt) return "—";
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      return `${dd}/${mm}/${dt.getFullYear()}`;
+    }
+
+    function formatTenure(d) {
+      const start = parseStartDate(d);
+      if (!start) return "";
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (start > today) return "تعيين قادم";
+
+      let years = today.getFullYear() - start.getFullYear();
+      let months = today.getMonth() - start.getMonth();
+      let days = today.getDate() - start.getDate();
+
+      if (days < 0) {
+        const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months -= 1;
+      }
+      if (months < 0) {
+        months += 12;
+        years -= 1;
+      }
+
+      const parts = [];
+      if (years > 0) parts.push(years === 1 ? "سنة" : years === 2 ? "سنتان" : `${years} سنوات`);
+      if (months > 0) parts.push(months === 1 ? "شهر" : months === 2 ? "شهران" : `${months} شهور`);
+      if (days > 0) parts.push(days === 1 ? "يوم" : days === 2 ? "يومان" : `${days} أيام`);
+      return parts.length ? parts.join(" و ") : "اليوم";
     }
 
     function renderStars(score) {
@@ -236,6 +275,7 @@
 
       $("cards").innerHTML = items.map((g) => {
         const nickTxt = g.nick ? ` <span class="nick">(${g.nick})</span>` : "";
+        const tenure = formatTenure(g.startDate);
         const banner = g.isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>قائمة سوداء${g.blackReason ? " — " + g.blackReason : ""}</span></div>`
           : g.isWarn
@@ -248,7 +288,8 @@
               <div><div style="font-weight:900;">${g.name}${nickTxt}</div><div class="muted">${g.building || "-"}</div></div>
             </div>
             <div class="meta-pills">
-              <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تاريخ التعيين: ${formatDate(g.startDate)}</span>
+              <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
+              ${tenure ? `<span class="meta-pill tenure-badge">مدة الخدمة: ${tenure}</span>` : ""}
             </div>
             <div class="stars-box">
               ${renderStars(g.avg)}
@@ -261,12 +302,15 @@
         `;
       }).join("");
 
-      $("rankList").innerHTML = r.filter((g) => !g.isBlack).map((g, i) => `
-        <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <div><strong>#${i+1} ${g.name}</strong>${g.nick ? ` <span class="nick">(${g.nick})</span>` : ""} <span class="muted">(${g.building || "-"} • تعيين ${formatDate(g.startDate)})</span></div>
-          <div style="display:flex;align-items:center;gap:6px;">${renderStars(g.avg)}<span class="muted">(${g.count})</span></div>
-        </div>
-      `).join("");
+      $("rankList").innerHTML = r.filter((g) => !g.isBlack).map((g, i) => {
+        const tenure = formatTenure(g.startDate);
+        return `
+          <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div><strong>#${i+1} ${g.name}</strong>${g.nick ? ` <span class="nick">(${g.nick})</span>` : ""} <span class="muted">(${g.building || "-"}${tenure ? " • " + tenure : ""})</span></div>
+            <div style="display:flex;align-items:center;gap:6px;">${renderStars(g.avg)}<span class="muted">(${g.count})</span></div>
+          </div>
+        `;
+      }).join("");
     }
 
     $("revForm").addEventListener("submit", async (e) => {
