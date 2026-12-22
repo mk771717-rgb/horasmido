@@ -30,27 +30,15 @@
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 820px; margin: 0 auto; padding: 16px; }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      position: sticky;
-      top: 10px;
-      z-index: 20;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px 16px; position: sticky; top: 10px; z-index: 20;
       box-shadow: 0 6px 20px rgba(15, 41, 48, 0.05);
     }
 
@@ -72,12 +60,9 @@
     .star-card {
       margin-top: 14px;
       background: linear-gradient(135deg, #0b6e56 0%, #073d33 100%);
-      color: #fff;
-      border-radius: 22px;
-      padding: 18px;
+      color: #fff; border-radius: 22px; padding: 18px;
       box-shadow: 0 12px 28px rgba(11, 110, 86, 0.18);
     }
-
     .star-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .star-badge {
       background: rgba(255, 255, 255, 0.16);
@@ -87,8 +72,7 @@
       margin-top: 12px;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 16px; padding: 14px;
       display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .star-score { font-size: 24px; font-weight: 900; color: #ffd76a; text-align: end; }
@@ -114,7 +98,6 @@
       padding: 18px; margin-bottom: 14px;
       box-shadow: 0 4px 16px rgba(15, 41, 48, 0.04);
     }
-
     .card-head {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       margin-bottom: 12px;
@@ -128,7 +111,7 @@
     }
     .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
-    .guards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .guards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 12px; }
     .guard-card {
       border: 1px solid var(--border); border-radius: 16px; padding: 14px; background: #fcfefd;
       display: flex; flex-direction: column; gap: 6px;
@@ -187,15 +170,11 @@
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
       width: min(94%, 520px);
       background: rgba(255, 255, 255, 0.96);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 6px;
+      border: 1px solid var(--border); border-radius: 20px; padding: 6px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       box-shadow: 0 12px 30px rgba(15, 41, 48, 0.14);
-      backdrop-filter: blur(10px);
-      z-index: 30;
+      backdrop-filter: blur(10px); z-index: 30;
     }
-
     .nav-btn {
       border: 0; background: transparent; color: var(--muted);
       border-radius: 14px; padding: 9px 6px; font-family: inherit;
@@ -292,17 +271,6 @@
             </div>
           </div>
 
-          <div class="grid-2">
-            <div class="field">
-              <label for="nickname-input">الشهرة (اختياري)</label>
-              <input id="nickname-input" type="text" placeholder="مثال: علاء" />
-            </div>
-            <div class="field">
-              <label for="children-input">عدد الأطفال (اختياري)</label>
-              <input id="children-input" type="number" min="0" max="20" placeholder="مثال: 2" />
-            </div>
-          </div>
-
           <div class="star-rating-row"><span>النظافة</span><div class="star-picker" data-criterion="cleanliness"></div></div>
           <div class="star-rating-row"><span>الأمان</span><div class="star-picker" data-criterion="security"></div></div>
           <div class="star-rating-row"><span>الاستجابة</span><div class="star-picker" data-criterion="response"></div></div>
@@ -331,11 +299,10 @@
   <script>
     (function () {
       const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app";
-      const STORAGE_KEY = "mido_residents_fb_v1";
-
       const scores = { cleanliness: 5, security: 5, response: 5, behavior: 5 };
       let currentFilter = "all";
-      let state = { guards: [], ratings: [], blacklist: [] };
+      let guardsList = [];
+      let reviewsList = [];
 
       function starsText(avg) {
         const rounded = Math.max(0, Math.min(5, Math.round(avg)));
@@ -374,64 +341,31 @@
         });
       });
 
-      function toList(val) {
-        if (!val) return [];
-        if (Array.isArray(val)) return val.filter(Boolean);
-        if (typeof val === "object") return Object.entries(val).map(([id, v]) => (typeof v === "object" ? { id, ...v } : { id, name: v }));
-        return [];
+      function normalizeMap(raw) {
+        if (!raw || typeof raw !== "object") return [];
+        if (Array.isArray(raw)) return raw.map((v, i) => ({ id: String(i), ...(v || {}) }));
+        return Object.entries(raw).map(([id, v]) => ({ id, ...(v || {}) }));
       }
 
-      async function fetchJson(path) {
+      async function fetchPath(path) {
         const res = await fetch(`${DB_URL}/${path}.json`);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.json();
       }
 
-      async function loadFromFirebase() {
-        const pill = document.getElementById("sync-pill");
-        try {
-          const root = await fetchJson("");
-          if (root && typeof root === "object") {
-            const guardsRaw = root.guards || root.staff || root.employees || {};
-            const ratingsRaw = root.ratings || root.reviews || {};
-            const blacklistRaw = root.blacklist || root.banned || {};
+      function extractRatingValue(r) {
+        const parts = [r.cleanliness, r.security, r.response, r.behavior, r.stars, r.rating, r.score]
+          .map(Number).filter((n) => Number.isFinite(n) && n > 0);
+        if (parts.length) return parts.reduce((a, b) => a + b, 0) / parts.length;
+        return 0;
+      }
 
-            const guards = toList(guardsRaw).map((g) => ({
-              id: g.id || g.name,
-              name: String(g.name || g.fullName || g.guardName || g.id || "").trim(),
-              nickname: String(g.nickname || g.alias || g.nick || "").trim(),
-              childrenCount: g.childrenCount ?? g.children ?? g.kids ?? "—",
-              shift: String(g.shift || g.tower || g.site || "فريق الحراسة").trim(),
-              avg: Number(g.avg || g.rating || 0),
-              count: Number(g.ratingsCount || g.count || 0),
-              banned: Boolean(g.banned || g.blacklisted)
-            })).filter((g) => g.name);
-
-            const ratings = toList(ratingsRaw);
-            const blacklist = toList(blacklistRaw);
-
-            for (const g of guards) {
-              if (g.banned && !blacklist.some((b) => String(b.name || b).trim() === g.name)) {
-                blacklist.push({ name: g.name, reason: g.banReason || "مستبعد بقرار الإدارة" });
-              }
-            }
-
-            state = { guards, ratings, blacklist };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            pill.textContent = "مباشر • Firebase";
-            render();
-            return;
-          }
-        } catch (err) {
-          console.warn("Firebase read fallback:", err);
-        }
-
-        try {
-          const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (cached) state = cached;
-        } catch (_) {}
-        pill.textContent = "محلي / تحقق من Rules";
-        render();
+      function isGuardBanned(g) {
+        const statusText = String(g.status || g.state || g.role || "").toLowerCase();
+        return Boolean(
+          g.banned || g.blacklisted || g.isBlacklisted ||
+          statusText.includes("black") || statusText.includes("ban") || statusText.includes("بلاك")
+        );
       }
 
       function formatTitle(name, nick) {
@@ -441,18 +375,44 @@
         return n.includes(k) ? n : `${n} (${k})`;
       }
 
+      async function loadData() {
+        const pill = document.getElementById("sync-pill");
+        try {
+          const [publicGuardsRaw, reviewsRaw] = await Promise.all([
+            fetchPath("public_guards"),
+            fetchPath("reviews")
+          ]);
+          guardsList = normalizeMap(publicGuardsRaw);
+          reviewsList = normalizeMap(reviewsRaw);
+          pill.textContent = "مباشر • Firebase";
+        } catch (err) {
+          console.error(err);
+          pill.textContent = "خطأ في الاتصال";
+        }
+        render();
+      }
+
       function render() {
-        const map = new Map();
-        for (const g of state.guards) {
-          map.set(g.name, {
-            name: g.name,
-            nickname: g.nickname || "—",
-            childrenCount: g.childrenCount ?? "—",
-            shift: g.shift || "فريق الحراسة",
-            sum: g.avg && g.count ? g.avg * g.count : 0,
-            count: g.count || 0,
+        const guardMap = new Map();
+
+        for (const g of guardsList) {
+          const name = String(g.name || g.fullName || g.guardName || g.id).trim();
+          if (!name) continue;
+          const nick = String(g.nickname || g.alias || g.nick || "").trim();
+          const children = g.childrenCount ?? g.children ?? g.kids ?? g.sons ?? "—";
+          const shift = String(g.shift || g.tower || g.building || g.site || "فريق الحراسة").trim();
+          guardMap.set(g.id, {
+            id: g.id,
+            name,
+            nickname: nick,
+            childrenCount: children,
+            shift,
+            sum: 0,
+            count: 0,
             lastTower: "—",
-            lastDate: ""
+            lastDate: "",
+            banned: isGuardBanned(g),
+            banReason: String(g.banReason || g.blacklistReason || g.reason || "مستبعد بقرار الإدارة").trim()
           });
         }
 
@@ -460,57 +420,80 @@
         let overallCount = 0;
         let latestDate = "";
 
-        for (const r of state.ratings) {
-          const name = String(r.guard || r.guardName || r.name || "").trim();
-          if (!name) continue;
-          const parts = [r.cleanliness, r.security, r.response, r.behavior, r.rating, r.score]
-            .map(Number).filter((n) => Number.isFinite(n) && n > 0);
-          const avg = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 5;
-          overallSum += avg;
-          overallCount += 1;
+        for (const r of reviewsList) {
+          const val = extractRatingValue(r);
+          const targetId = r.guardId || r.guard_id || r.guardKey;
+          const targetName = String(r.guardName || r.guard || r.name || "").trim();
 
-          const cur = map.get(name) || {
-            name, nickname: "—", childrenCount: "—", shift: "فريق الحراسة", sum: 0, count: 0, lastTower: "—", lastDate: ""
-          };
-          if (r.nickname) cur.nickname = String(r.nickname).trim();
-          if (r.childrenCount !== undefined && r.childrenCount !== "") cur.childrenCount = String(r.childrenCount);
-          if (r.tower || r.building) cur.lastTower = String(r.tower || r.building).trim();
-          const dt = r.createdAt || r.date || "";
-          if (dt) {
-            cur.lastDate = dt;
-            if (!latestDate || dt > latestDate) latestDate = dt;
+          let entry = targetId ? guardMap.get(targetId) : null;
+          if (!entry && targetName) {
+            entry = Array.from(guardMap.values()).find(
+              (item) => item.name === targetName || item.name.includes(targetName)
+            );
           }
-          cur.sum += avg;
-          cur.count += 1;
-          map.set(name, cur);
+          if (!entry && targetName) {
+            entry = {
+              id: targetId || targetName,
+              name: targetName,
+              nickname: String(r.nickname || "").trim(),
+              childrenCount: r.childrenCount ?? "—",
+              shift: "فريق الحراسة",
+              sum: 0,
+              count: 0,
+              lastTower: "—",
+              lastDate: "",
+              banned: false,
+              banReason: ""
+            };
+            guardMap.set(entry.id, entry);
+          }
+
+          if (val > 0) {
+            overallSum += val;
+            overallCount += 1;
+            if (entry) {
+              entry.sum += val;
+              entry.count += 1;
+            }
+          }
+
+          if (entry) {
+            if (r.nickname && !entry.nickname) entry.nickname = String(r.nickname).trim();
+            if ((entry.childrenCount === "—" || entry.childrenCount === "") && r.childrenCount !== undefined) {
+              entry.childrenCount = r.childrenCount;
+            }
+            const tower = r.tower || r.building || r.block;
+            if (tower) entry.lastTower = String(tower).trim();
+            const dt = r.createdAt || r.date || r.timestamp || "";
+            if (dt) {
+              entry.lastDate = String(dt);
+              if (!latestDate || String(dt) > latestDate) latestDate = String(dt);
+            }
+          }
         }
 
-        const blNames = new Set(
-          state.blacklist.map((b) => String(typeof b === "string" ? b : (b.name || "")).trim().toLowerCase())
-        );
-
-        const guards = Array.from(map.values()).map((g) => ({
+        const guards = Array.from(guardMap.values()).map((g) => ({
           ...g,
-          avg: g.count ? g.sum / g.count : 0,
-          isBlacklisted: blNames.has(g.name.toLowerCase())
+          avg: g.count ? g.sum / g.count : 0
         }));
 
         // تعبئة قائمة اختيار الحارس في الفورم
         const selectEl = document.getElementById("guard-select");
         const prevVal = selectEl.value;
-        const options = guards.length ? guards.map((g) => g.name) : ["لطفي أمين عبد المولى علي", "محمود ضاحي أحمد خلف"];
-        selectEl.innerHTML = options.map((n) => `<option value="${n}">${n}</option>`).join("");
-        if (prevVal && options.includes(prevVal)) selectEl.value = prevVal;
+        selectEl.innerHTML = guards.map((g) => `<option value="${g.id}">${formatTitle(g.name, g.nickname)}</option>`).join("");
+        if (prevVal && guards.some((g) => g.id === prevVal)) selectEl.value = prevVal;
 
-        const warningsCount = guards.filter((g) => g.count > 0 && g.avg < 3).length;
+        const blacklisted = guards.filter((g) => g.banned);
+        const warnings = guards.filter((g) => !g.banned && g.count > 0 && g.avg < 3);
+
         document.getElementById("stat-avg").textContent = overallCount ? (overallSum / overallCount).toFixed(1) : "—";
         document.getElementById("stat-guards").textContent = guards.length;
-        document.getElementById("stat-warnings").textContent = warningsCount;
-        document.getElementById("stat-blacklist").textContent = state.blacklist.length;
+        document.getElementById("stat-warnings").textContent = warnings.length;
+        document.getElementById("stat-blacklist").textContent = blacklisted.length;
         document.getElementById("total-ratings-lbl").textContent = `${overallCount} تقييم`;
 
         const star = guards
-          .filter((g) => g.count > 0 && !g.isBlacklisted)
+          .filter((g) => !g.banned && g.count > 0)
           .sort((a, b) => (b.avg - a.avg) || (b.count - a.count))[0];
 
         if (star) {
@@ -523,12 +506,12 @@
         }
 
         let filtered = guards;
-        if (currentFilter === "warnings") filtered = guards.filter((g) => g.count > 0 && g.avg < 3);
-        if (currentFilter === "blacklist") filtered = guards.filter((g) => g.isBlacklisted);
+        if (currentFilter === "warnings") filtered = warnings;
+        if (currentFilter === "blacklist") filtered = blacklisted;
 
         document.getElementById("guards-grid").innerHTML = filtered.length
           ? filtered.map((g) => {
-              const tag = g.isBlacklisted
+              const tag = g.banned
                 ? '<span class="tag-ban">بلاك ليست</span>'
                 : (g.count > 0 && g.avg < 3 ? '<span class="tag-warn">تحذير</span>' : '');
               return `
@@ -549,15 +532,21 @@
                 </article>
               `;
             }).join("")
-          : '<div class="guard-meta">لا توجد بيانات حراس في هذا الفلتر.</div>';
+          : '<div class="guard-meta">لا توجد بطاقات مطابقة للفلتر الحالي.</div>';
 
-        document.getElementById("bl-updated").textContent = `آخر تحديث: ${latestDate ? new Date(latestDate).toLocaleDateString("ar-EG") : "—"}`;
-        document.getElementById("blacklist-list").innerHTML = state.blacklist.length
-          ? state.blacklist.map((b) => {
-              const name = typeof b === "string" ? b : (b.name || "اسم مستبعد");
-              const reason = typeof b === "object" && b.reason ? b.reason : "مستبعد بقرار الإدارة";
-              return `<div class="bl-item"><span class="bl-name">${name}</span><span class="bl-reason">${reason}</span></div>`;
-            }).join("")
+        const parsedDate = latestDate ? new Date(latestDate) : null;
+        document.getElementById("bl-updated").textContent =
+          parsedDate && !Number.isNaN(parsedDate.getTime())
+            ? `آخر تحديث: ${parsedDate.toLocaleDateString("ar-EG")}`
+            : "آخر تحديث: —";
+
+        document.getElementById("blacklist-list").innerHTML = blacklisted.length
+          ? blacklisted.map((g) => `
+              <div class="bl-item">
+                <span class="bl-name">${formatTitle(g.name, g.nickname)}</span>
+                <span class="bl-reason">${g.banReason}</span>
+              </div>
+            `).join("")
           : '<div class="guard-meta">لا توجد أسماء في القائمة السوداء حالياً.</div>';
       }
 
@@ -572,43 +561,43 @@
 
       document.getElementById("rating-form").addEventListener("submit", async function (e) {
         e.preventDefault();
-        const childrenRaw = document.getElementById("children-input").value.trim();
-        const entry = {
-          guard: document.getElementById("guard-select").value.trim(),
-          nickname: document.getElementById("nickname-input").value.trim(),
-          childrenCount: childrenRaw === "" ? "" : Number(childrenRaw),
+        const guardId = document.getElementById("guard-select").value;
+        const guardObj = guardsList.find((g) => g.id === guardId);
+        const guardName = guardObj ? (guardObj.name || guardObj.fullName || guardObj.id) : guardId;
+
+        const payload = {
+          guardId,
+          guardName,
           tower: document.getElementById("tower-input").value.trim(),
           cleanliness: scores.cleanliness,
           security: scores.security,
           response: scores.response,
           behavior: scores.behavior,
+          stars: (scores.cleanliness + scores.security + scores.response + scores.behavior) / 4,
           notes: document.getElementById("notes").value.trim(),
           createdAt: new Date().toISOString()
         };
 
         try {
-          const res = await fetch(`${DB_URL}/ratings.json`, {
+          const res = await fetch(`${DB_URL}/reviews.json`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(entry)
+            body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error("Write failed");
-          document.getElementById("form-status").textContent = "تم إرسال التقييم وحفظه في Firebase.";
-          await loadFromFirebase();
-        } catch (_) {
-          state.ratings.push(entry);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          document.getElementById("form-status").textContent = "تم الحفظ محلياً (تحقق من صلاحيات الكتابة في Firebase Rules).";
-          render();
+          document.getElementById("form-status").textContent = "تم إرسال التقييم وحفظه في reviews.";
+          this.reset();
+          scores.cleanliness = 5; scores.security = 5; scores.response = 5; scores.behavior = 5;
+          paintPickers();
+          await loadData();
+        } catch (err) {
+          console.error(err);
+          document.getElementById("form-status").textContent = "تعذر الحفظ في Firebase (راجع صلاحيات الكتابة لـ reviews).";
         }
-
-        this.reset();
-        scores.cleanliness = 5; scores.security = 5; scores.response = 5; scores.behavior = 5;
-        paintPickers();
       });
 
       initStarPickers();
-      loadFromFirebase();
+      loadData();
     })();
   </script>
 </body>
