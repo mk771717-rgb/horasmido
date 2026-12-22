@@ -113,6 +113,12 @@
     .guard-name { margin: 0; font-size: 15.5px; font-weight: 800; }
     .guard-nick { font-size: 12.5px; color: var(--emerald); font-weight: 700; }
     .guard-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .guard-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+    .info-pill {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      padding: 3px 9px; font-size: 11.5px; font-weight: 700; color: var(--ink);
+    }
+    .info-pill strong { color: var(--emerald); font-weight: 800; }
     .guard-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
@@ -214,7 +220,7 @@
         <div>
           <div class="hero-tag">⭐ نجم الشهر • <span id="som-badge">بانتظار التقييمات</span></div>
           <h2 id="som-name">لا توجد تقييمات بعد</h2>
-          <p id="som-meta">الشهرة: — • الأبناء: — • آخر متابعة: —</p>
+          <p id="som-meta">البرج: — • التعيين: — • المدة: —</p>
         </div>
         <div class="hero-score">
           <div id="som-stars" class="hero-stars">☆☆☆☆☆</div>
@@ -392,12 +398,39 @@
 
       function parseDateValue(dt) {
         if (dt === undefined || dt === null || dt === "") return null;
-        if (typeof dt === "number" || /^\d+$/.test(String(dt))) {
-          const d = new Date(Number(dt));
+        if (typeof dt === "number" || /^\d+$/.test(String(dt).trim())) {
+          let n = Number(String(dt).trim());
+          if (n > 0 && n < 1e12) n *= 1000;
+          const d = new Date(n);
           return Number.isNaN(d.getTime()) ? null : d;
         }
-        const d = new Date(String(dt));
+        const raw = String(dt).trim();
+        const slashMatch = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (slashMatch) {
+          const d = new Date(Number(slashMatch[3]), Number(slashMatch[2]) - 1, Number(slashMatch[1]));
+          return Number.isNaN(d.getTime()) ? null : d;
+        }
+        const d = new Date(raw);
         return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      function formatTenure(dateObj) {
+        if (!dateObj) return "—";
+        const now = new Date();
+        const diffMs = now.getTime() - dateObj.getTime();
+        if (diffMs <= 0) return "اليوم";
+        const totalDays = Math.floor(diffMs / 86400000);
+        const years = Math.floor(totalDays / 365);
+        const remAfterYears = totalDays % 365;
+        const months = Math.floor(remAfterYears / 30);
+        const days = remAfterYears % 30;
+        const parts = [];
+        if (years > 0) parts.push(years === 1 ? "سنة" : years === 2 ? "سنتان" : `${years} سنوات`);
+        if (months > 0) parts.push(months === 1 ? "شهر" : months === 2 ? "شهران" : `${months} أشهر`);
+        if (parts.length === 0) {
+          parts.push(days === 0 ? "أقل من يوم" : days === 1 ? "يوم واحد" : `${days} أيام`);
+        }
+        return parts.join(" و ");
       }
 
       function currentMonthKey() {
@@ -458,15 +491,20 @@
         for (const g of guardsRaw) {
           const name = String(g.name || g.fullName || g.guardName || g.id).trim();
           if (!name) continue;
+          const hireDateObj = parseDateValue(
+            g.hireDate || g.hiredAt || g.startDate || g.joinedAt || g.appointmentDate || g.date || g.createdAt
+          );
+          const tower = String(g.tower || g.building || g.site || g.shift || "").trim();
           const entry = {
             id: String(g.id).trim(),
             name,
             nickname: String(g.nickname || g.alias || g.nick || "").trim(),
             childrenCount: g.childrenCount ?? g.children ?? g.kids ?? 0,
-            shift: String(g.shift || g.tower || g.site || "فريق الحراسة").trim(),
+            tower,
+            hireDateObj,
             sum: 0,
             count: 0,
-            lastTower: "—",
+            lastTower: "",
             banned: isBanned(g),
             reason: String(g.banReason || g.reason || "مستبعد بقرار الإدارة").trim()
           };
@@ -494,10 +532,11 @@
               name: tname || tid,
               nickname: "",
               childrenCount: 0,
-              shift: "فريق الحراسة",
+              tower: "",
+              hireDateObj: null,
               sum: 0,
               count: 0,
-              lastTower: "—",
+              lastTower: "",
               banned: false,
               reason: ""
             };
@@ -516,7 +555,12 @@
           }
         }
 
-        const guards = Array.from(map.values()).map((g) => ({ ...g, avg: g.count ? g.sum / g.count : 0 }));
+        const guards = Array.from(map.values()).map((g) => {
+          const activeTower = g.tower || g.lastTower || "غير محدد";
+          const hireLabel = g.hireDateObj ? g.hireDateObj.toLocaleDateString("ar-EG") : "غير مسجل";
+          const tenureLabel = formatTenure(g.hireDateObj);
+          return { ...g, avg: g.count ? g.sum / g.count : 0, activeTower, hireLabel, tenureLabel };
+        });
         const banned = guards.filter((g) => g.banned);
         const warnings = guards.filter((g) => !g.banned && g.count > 0 && g.avg < 3);
 
@@ -531,7 +575,7 @@
         if (star) {
           document.getElementById("som-badge").textContent = "الأعلى تقييماً";
           document.getElementById("som-name").textContent = formatGuard(star.name, star.nickname);
-          document.getElementById("som-meta").textContent = `الشهرة: ${star.nickname || "—"} • الأبناء: ${star.childrenCount} • آخر متابعة: ${star.lastTower}`;
+          document.getElementById("som-meta").textContent = `البرج: ${star.activeTower} • التعيين: ${star.hireLabel} • المدة: ${star.tenureLabel}`;
           document.getElementById("som-stars").textContent = starsStr(star.avg);
           document.getElementById("som-count").textContent = `${star.avg.toFixed(1)} / 5 (${star.count} تقييم)`;
         }
@@ -554,8 +598,11 @@
                     </div>
                     ${badge}
                   </div>
-                  <div class="guard-meta">الأبناء: ${g.childrenCount} • ${g.shift}</div>
-                  <div class="guard-meta">آخر متابعة: ${g.lastTower}</div>
+                  <div class="guard-tags">
+                    <span class="info-pill">🏢 البرج: <strong>${g.activeTower}</strong></span>
+                    <span class="info-pill">📅 التعيين: <strong>${g.hireLabel}</strong></span>
+                    <span class="info-pill">⏳ المدة: <strong>${g.tenureLabel}</strong></span>
+                  </div>
                   <div class="guard-foot">
                     <span class="stars">${g.count ? starsStr(g.avg) : "☆☆☆☆☆"}</span>
                     <span>${g.count ? `${g.avg.toFixed(1)} (${g.count})` : "لا يوجد"}</span>
