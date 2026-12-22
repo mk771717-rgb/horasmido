@@ -1,18 +1,8 @@
-{
-  "name": "بوابة السكان — اتحاد ابراج ميدو",
-  "short_name": "سكان ميدو",
-  "description": "بوابة تقييم الحراس ومتابعة شؤون السكان باتحاد ابراج ميدو",
-  "start_url": "./residents.html",
-  "display": "standalone",
-  "background_color": "#072936",
-  "theme_color": "#0b6e56",
-  "orientation": "portrait",
-  "scope": "./",
   "icons": [
     {
-      "src": "./icon-residents.png",
+      "src": "./icon-residents.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
