@@ -3,213 +3,290 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة السكان — اتحاد أبراج ميدو</title>
+  <title>اتحاد أبراج ميدو — بوابة السكان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef7f4;
-      --card: #ffffff;
-      --ink: #0f2930;
-      --muted: #526970;
-      --primary: #0b6e56;
-      --dark: #072936;
-      --accent: #ffd166;
-      --danger: #9f1d2c;
-      --danger-bg: #fdecef;
-      --border: #d5e5e0;
+      --bg: #eef4f1;
+      --surface: #ffffff;
+      --surface-2: #f6faf8;
+      --ink: #0d231d;
+      --muted: #5d736c;
+      --emerald: #0b6e56;
+      --emerald-2: #129b76;
+      --mint: #e3f5ee;
+      --gold: #d99b16;
+      --gold-off: #d6dfd9;
+      --warn-bg: #fff4db;
+      --warn-ink: #9c6200;
+      --danger: #cf3b3b;
+      --danger-bg: #fdecec;
+      --line: rgba(13, 35, 29, 0.08);
+      --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
+      --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
+      font-family: "Cairo", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 90% 0%, rgba(18, 155, 118, 0.13), transparent 42%),
+        radial-gradient(circle at 10% 18%, rgba(11, 110, 86, 0.09), transparent 36%),
+        var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      padding-bottom: 104px;
     }
-
-    .container { max-width: 780px; margin: 0 auto; padding: 16px 16px 48px; }
-
     .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px 16px; margin-bottom: 14px;
     }
-
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-logo {
-      width: 48px; height: 48px; border-radius: 12px;
-      background: linear-gradient(135deg, var(--dark), var(--primary));
-      color: var(--accent); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 15px;
+      background: linear-gradient(145deg, #084c3c, #14b88a);
+      color: #fff; display: grid; place-items: center;
+      box-shadow: 0 10px 20px rgba(11, 110, 86, 0.25);
+      font-size: 20px;
     }
-    .brand h1 { margin: 0; font-size: 18px; }
-    .brand p { margin: 0; font-size: 13px; color: var(--muted); }
-
-    .live-pill {
-      background: #e3f6ef; color: var(--primary); font-weight: 700;
-      font-size: 12px; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 900; }
+    .brand p { margin: 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--mint); color: var(--emerald);
+      border: 1px solid rgba(11, 110, 86, 0.18);
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      white-space: nowrap;
     }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 4px rgba(20,184,138,0.22); }
 
-    .star-card {
-      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
-      color: #fff; border-radius: 18px; padding: 18px; margin: 14px 0;
-      box-shadow: 0 10px 24px rgba(7, 41, 54, 0.14);
+    .wrap { max-width: 860px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
+      color: #fff; border-radius: 26px; padding: 22px; box-shadow: var(--shadow-md);
     }
-    .star-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-    .star-head h2 { margin: 4px 0 0; font-size: 20px; }
-    .star-badge { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-    .star-body {
-      margin-top: 14px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    .hero::after {
+      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none;
     }
-    .star-score { font-size: 22px; font-weight: 800; color: var(--accent); text-align: end; letter-spacing: 1px; }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
-    .stat-box strong { display: block; font-size: 20px; color: var(--primary); }
-    .stat-box span { font-size: 12px; color: var(--muted); }
-
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-top: 14px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .card h3 { margin: 0; font-size: 18px; }
-
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tab-btn {
-      border: 1px solid var(--border); background: #f4f9f7; color: var(--ink);
-      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    .hero-grid { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .hero-tag { font-size: 12px; opacity: 0.88; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+    .hero h2 { margin: 4px 0 4px; font-size: 21px; font-weight: 900; }
+    .hero p { margin: 0; font-size: 13px; opacity: 0.92; }
+    .hero-score {
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 18px; padding: 12px 16px; text-align: end; min-width: 148px;
     }
-    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .hero-stars { color: #ffd76a; font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
 
-    .guards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 12px; }
-    .guard-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fbfdfc; }
-    .guard-card h4 { margin: 0 0 4px; font-size: 16px; }
-    .guard-sub { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
-    .guard-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .guard-avg { font-size: 14px; font-weight: 700; color: var(--dark); display: flex; justify-content: space-between; align-items: center; }
-    .stars-gold { color: #e5a916; letter-spacing: 1px; }
-
-    .blacklist-card { border-color: #f3c6cc; background: #fff9fa; }
-    .blacklist-item {
-      background: var(--danger-bg); color: var(--danger); border: 1px solid #f3c6cc;
-      border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 14px;
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 14px 10px; text-align: center; box-shadow: var(--shadow-sm);
     }
+    .kpi strong { display: block; font-size: 24px; font-weight: 900; color: var(--emerald); line-height: 1.2; }
+    .kpi strong.gold { color: var(--gold); }
+    .kpi strong.danger { color: var(--danger); }
+    .kpi span { font-size: 12px; color: var(--muted); font-weight: 700; }
 
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 14px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      padding: 18px; box-shadow: var(--shadow-sm);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h3 { margin: 0; font-size: 17px; font-weight: 800; }
+
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .chip.active { background: var(--emerald); border-color: var(--emerald); color: #fff; }
+
+    .guards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .guard-card {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 18px; padding: 15px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .guard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .guard-name { margin: 0; font-size: 15.5px; font-weight: 800; }
+    .guard-nick { font-size: 12.5px; color: var(--emerald); font-weight: 700; }
+    .guard-meta { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .guard-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
+    }
+    .stars { color: var(--gold); letter-spacing: 1px; }
+
+    .tag-warn { background: var(--warn-bg); color: var(--warn-ink); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .tag-ban { background: var(--danger-bg); color: var(--danger); padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+
+    .bl-item {
+      background: var(--danger-bg); border: 1px solid rgba(207, 59, 59, 0.22);
+      border-radius: 16px; padding: 13px 15px; margin-top: 10px;
+      display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .bl-name { font-weight: 800; color: var(--danger); }
+    .bl-reason { font-size: 13px; color: #7e2222; font-weight: 600; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } }
     .field { margin-bottom: 12px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    label { display: block; font-size: 13px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
     select, input, textarea {
-      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 12px;
-      font-size: 15px; font-family: inherit; background: #fff; color: var(--ink);
+      width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 14px;
+      font-family: inherit; font-size: 14.5px; background: var(--surface-2); color: var(--ink);
     }
-
     .star-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: #f5faf8; border: 1px solid var(--border); border-radius: 12px;
-      padding: 9px 12px; margin-bottom: 8px;
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 15px;
+      padding: 10px 14px; margin-bottom: 9px; font-weight: 700; font-size: 14px;
     }
-    .star-picker { display: flex; gap: 3px; direction: ltr; }
+    .star-picker { display: flex; gap: 4px; direction: ltr; }
     .star-btn {
-      border: 0; background: transparent; font-size: 24px; line-height: 1;
-      cursor: pointer; color: #c8d8d3; padding: 0 2px;
+      border: 0; background: transparent; font-size: 25px; line-height: 1;
+      cursor: pointer; color: var(--gold-off); padding: 0 2px;
     }
-    .star-btn.active { color: #e5a916; }
-
-    .btn {
-      width: 100%; padding: 13px; border: 0; border-radius: 12px;
-      background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
+    .star-btn.active { color: var(--gold); }
+    .btn-primary {
+      width: 100%; padding: 13px; border: 0; border-radius: 15px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-2));
+      color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(11, 110, 86, 0.22);
     }
-    .btn:hover { background: #085945; }
-    .status { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--primary); min-height: 22px; }
+    .status { margin-top: 10px; font-size: 13.5px; font-weight: 800; color: var(--emerald); min-height: 22px; }
 
-    .hidden { display: none; }
-
-    @media (max-width: 600px) {
-      .stats-grid { grid-template-columns: 1fr; }
+    .bottom-nav {
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+      width: min(94%, 500px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 22px; padding: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      box-shadow: var(--shadow-md); z-index: 30;
     }
+    .nav-btn {
+      border: 0; background: transparent; color: var(--muted);
+      border-radius: 16px; padding: 8px 6px; font-family: inherit;
+      font-size: 12.5px; font-weight: 800; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .nav-btn.active { background: var(--mint); color: var(--emerald); }
+    .credit { text-align: center; font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <main class="container">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">🏢</div>
-        <div>
-          <h1>بوابة السكان</h1>
-          <p>اتحاد أبراج ميدو • بدون أرقام شقق</p>
-        </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🛡️</div>
+      <div>
+        <h1>اتحاد أبراج ميدو</h1>
+        <p>بوابة السكان • خصوصية كاملة بدون أرقام شقق</p>
       </div>
-      <span id="sync-pill" class="live-pill">جاري المزامنة...</span>
-    </header>
+    </div>
+    <span id="sync-pill" class="live-badge"><span class="dot-live"></span><span>مباشر</span></span>
+  </header>
 
-    <section class="star-card" aria-label="نجم الشهر">
-      <div class="star-head">
+  <main class="wrap">
+    <section class="hero" aria-label="نجم الشهر">
+      <div class="hero-grid">
         <div>
-          <div style="font-size: 12px; opacity: 0.85;">تكريم فريق الحراسة</div>
-          <h2>⭐ نجم الشهر — اتحاد أبراج ميدو</h2>
+          <div class="hero-tag">⭐ نجم الشهر • <span id="som-badge">بانتظار التقييمات</span></div>
+          <h2 id="som-name">لا توجد تقييمات بعد</h2>
+          <p id="som-meta">الشهرة: — • الأبناء: — • آخر متابعة: —</p>
         </div>
-        <span id="som-badge" class="star-badge">بانتظار التقييمات</span>
-      </div>
-      <div class="star-body">
-        <div>
-          <div id="som-guard-name" style="font-size: 18px; font-weight: 700;">لا توجد تقييمات بعد</div>
-          <div id="som-nickname" style="font-size: 13px; color: var(--accent); font-weight: 600;">الشهرة: —</div>
-          <div id="som-meta" style="font-size: 13px; opacity: 0.9;">عدد الأطفال: — • آخر متابعة: —</div>
-        </div>
-        <div>
-          <div id="som-score" class="star-score">☆☆☆☆☆</div>
-          <div id="som-count" style="font-size: 12px; opacity: 0.9; text-align: end;">0 تقييم</div>
+        <div class="hero-score">
+          <div id="som-stars" class="hero-stars">☆☆☆☆☆</div>
+          <div id="som-count" style="font-size: 12px; opacity: 0.92;">0 تقييم</div>
         </div>
       </div>
     </section>
 
-    <section class="stats-grid" aria-label="ملخص البيانات">
-      <div class="stat-box"><strong id="stat-total">0</strong><span>إجمالي التقييمات</span></div>
-      <div class="stat-box"><strong id="stat-avg">—</strong><span>المتوسط العام</span></div>
-      <div class="stat-box"><strong id="stat-updated">—</strong><span>آخر تحديث</span></div>
+    <section class="kpis" aria-label="إحصائيات">
+      <div class="kpi"><strong id="kpi-guards">0</strong><span>الحراس</span></div>
+      <div class="kpi"><strong id="kpi-avg" class="gold">—</strong><span>المتوسط</span></div>
+      <div class="kpi"><strong id="kpi-warn" class="gold">0</strong><span>تحذيرات</span></div>
+      <div class="kpi"><strong id="kpi-ban" class="danger">0</strong><span>بلاك ليست</span></div>
     </section>
 
-    <section class="card">
-      <div class="card-head">
-        <h3 id="section-title">بطاقات فريق الحراسة</h3>
-        <div class="tabs" role="tablist">
-          <button class="tab-btn active" data-view="guards" type="button">الحراس</button>
-          <button class="tab-btn" data-view="blacklist" type="button">البلاك ليست</button>
+    <section id="tab-guards" class="tab-panel active">
+      <div class="card">
+        <div class="card-head">
+          <h3>فريق الحراسة</h3>
+          <div class="filters">
+            <button class="chip active" data-filter="all" type="button">الكل</button>
+            <button class="chip" data-filter="warnings" type="button">تحذيرات (&lt;3)</button>
+            <button class="chip" data-filter="blacklist" type="button">بلاك ليست</button>
+          </div>
         </div>
+        <div id="guards-grid" class="guards-grid"></div>
       </div>
-      <div id="guards-cards" class="guards-grid"></div>
-      <div id="blacklist-panel" class="blacklist-card hidden">
+    </section>
+
+    <section id="tab-blacklist" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h3>🚫 القائمة السوداء (Blacklist)</h3>
+          <span id="bl-updated" class="guard-meta">آخر تحديث: —</span>
+        </div>
         <div id="blacklist-list"></div>
       </div>
     </section>
 
-    <section class="card">
-      <h3>إرسال تقييم جديد</h3>
-      <form id="rating-form">
-        <div class="field">
-          <label for="guard-select">اختر الحارس</label>
-          <select id="guard-select" required></select>
+    <section id="tab-rate" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h3>⭐ إرسال تقييم بالنجوم</h3>
+          <span id="total-reviews" class="guard-meta">0 تقييم</span>
         </div>
-        <div class="field">
-          <label for="tower-input">البرج / العمارة (بدون رقم الشقة)</label>
-          <input id="tower-input" type="text" placeholder="مثال: برج الروضة" required />
-        </div>
-        <div class="star-row"><span>النظافة</span><div class="star-picker" data-k="cleanliness"></div></div>
-        <div class="star-row"><span>الأمان</span><div class="star-picker" data-k="security"></div></div>
-        <div class="star-row"><span>الاستجابة</span><div class="star-picker" data-k="response"></div></div>
-        <div class="star-row"><span>التعامل</span><div class="star-picker" data-k="behavior"></div></div>
-        <div class="field">
-          <label for="notes">ملاحظات عامة (اختياري)</label>
-          <textarea id="notes" rows="2" placeholder="اكتب ملاحظتك باختصار..."></textarea>
-        </div>
-        <button type="submit" class="btn">إرسال التقييم</button>
-        <div id="form-status" class="status"></div>
-      </form>
+        <form id="rating-form">
+          <div class="grid-2">
+            <div class="field">
+              <label for="guard-select">اختر الحارس</label>
+              <select id="guard-select" required></select>
+            </div>
+            <div class="field">
+              <label for="tower-input">البرج / العمارة (بدون رقم الشقة)</label>
+              <input id="tower-input" type="text" placeholder="مثال: برج الكوثر" required />
+            </div>
+          </div>
+          <div class="star-row"><span>النظافة</span><div class="star-picker" data-k="cleanliness"></div></div>
+          <div class="star-row"><span>الأمان</span><div class="star-picker" data-k="security"></div></div>
+          <div class="star-row"><span>الاستجابة</span><div class="star-picker" data-k="response"></div></div>
+          <div class="star-row"><span>التعامل</span><div class="star-picker" data-k="behavior"></div></div>
+          <div class="field">
+            <label for="notes">ملاحظات عامة (اختياري)</label>
+            <textarea id="notes" rows="2" placeholder="اكتب ملاحظتك باختصار..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">إرسال التقييم</button>
+          <div id="form-status" class="status"></div>
+        </form>
+      </div>
     </section>
+
+    <div class="credit">فكرة وتنفيذ م/ محمد خالد</div>
   </main>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button class="nav-btn active" data-tab="tab-guards" type="button"><span>👥</span><span>الحراس</span></button>
+    <button class="nav-btn" data-tab="tab-blacklist" type="button"><span>🚫</span><span>البلاك ليست</span></button>
+    <button class="nav-btn" data-tab="tab-rate" type="button"><span>⭐</span><span>التقييم</span></button>
+  </nav>
 
   <script>
     (function () {
       const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app";
       const rates = { cleanliness: 5, security: 5, response: 5, behavior: 5 };
+      let filter = "all";
       let guardsRaw = [];
       let reviewsRaw = [];
 
@@ -237,18 +314,15 @@
       function paintStars() {
         document.querySelectorAll(".star-picker").forEach((picker) => {
           const k = picker.dataset.k;
-          picker.querySelectorAll(".star-btn").forEach((b, idx) => b.classList.toggle("active", idx < rates[k]));
+          picker.querySelectorAll(".star-btn").forEach((b, i) => b.classList.toggle("active", i < rates[k]));
         });
       }
 
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const view = btn.dataset.view;
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-          document.getElementById("guards-cards").classList.toggle("hidden", view !== "guards");
-          document.getElementById("blacklist-panel").classList.toggle("hidden", view !== "blacklist");
-          document.getElementById("section-title").textContent =
-            view === "guards" ? "بطاقات فريق الحراسة" : "القائمة السوداء (Blacklist)";
+          const t = btn.dataset.tab;
+          document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === t));
         });
       });
 
@@ -264,10 +338,18 @@
         return res.json();
       }
 
-      function ratingAvg(r) {
+      function ratingValue(r) {
+        const overall = Number(r.overall);
+        if (Number.isFinite(overall) && overall > 0) return overall;
         const nums = [r.cleanliness, r.security, r.response, r.behavior, r.stars, r.rating, r.score]
           .map(Number).filter((n) => Number.isFinite(n) && n > 0);
         return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 0;
+      }
+
+      function isApprovedReview(r) {
+        if (!r || !r.status) return true;
+        const s = String(r.status).toLowerCase().trim();
+        return s === "approved" || s === "active" || s === "published" || s === "معتمد";
       }
 
       function isBanned(g) {
@@ -275,11 +357,22 @@
         return Boolean(g.banned || g.blacklisted || s.includes("black") || s.includes("ban") || s.includes("بلاك"));
       }
 
-      function guardTitle(name, nick) {
+      function formatGuard(name, nick) {
         const n = String(name || "").trim();
         const k = String(nick || "").trim();
         if (!k || k === "—") return n;
         return n.includes(k) ? n : `${n} (${k})`;
+      }
+
+      function parseDateValue(dt) {
+        if (dt === undefined || dt === null || dt === "") return null;
+        if (typeof dt === "number" || /^\d+$/.test(String(dt))) {
+          const n = Number(dt);
+          const d = new Date(n);
+          return Number.isNaN(d.getTime()) ? null : d;
+        }
+        const d = new Date(String(dt));
+        return Number.isNaN(d.getTime()) ? null : d;
       }
 
       async function loadData() {
@@ -287,10 +380,10 @@
         try {
           const [gData, rData] = await Promise.all([fetchPath("public_guards"), fetchPath("reviews")]);
           guardsRaw = toList(gData);
-          reviewsRaw = toList(rData);
-          pill.textContent = "مباشر • Firebase";
+          reviewsRaw = toList(rData).filter(isApprovedReview);
+          pill.innerHTML = '<span class="dot-live"></span><span>مباشر</span>';
         } catch (_) {
-          pill.textContent = "تعذر الاتصال";
+          pill.innerHTML = '<span class="dot-live"></span><span>تعذر الاتصال</span>';
         }
         render();
       }
@@ -300,101 +393,151 @@
         for (const g of guardsRaw) {
           const name = String(g.name || g.fullName || g.guardName || g.id).trim();
           if (!name) continue;
-          map.set(g.id, {
-            id: g.id,
+          const entry = {
+            id: String(g.id).trim(),
             name,
             nickname: String(g.nickname || g.alias || g.nick || "").trim(),
-            childrenCount: g.childrenCount ?? g.children ?? g.kids ?? "—",
+            childrenCount: g.childrenCount ?? g.children ?? g.kids ?? 0,
             shift: String(g.shift || g.tower || g.site || "فريق الحراسة").trim(),
             sum: 0,
             count: 0,
             lastTower: "—",
             banned: isBanned(g),
             reason: String(g.banReason || g.reason || "مستبعد بقرار الإدارة").trim()
-          });
+          };
+          map.set(entry.id, entry);
         }
 
         let totalSum = 0;
         let totalCount = 0;
-        let lastDate = "";
+        let latestTs = 0;
 
         for (const r of reviewsRaw) {
-          const val = ratingAvg(r);
-          const tid = r.guardId || r.guard_id;
+          const val = ratingValue(r);
+          const tid = String(r.guardId || r.guard_id || "").trim();
           const tname = String(r.guardName || r.guard || r.name || "").trim();
+
           let entry = tid ? map.get(tid) : null;
+          if (!entry && tid) {
+            entry = Array.from(map.values()).find((x) => x.id === tid || x.id.replace(/^g_/, "") === tid.replace(/^g_/, ""));
+          }
           if (!entry && tname) {
             entry = Array.from(map.values()).find((x) => x.name === tname || x.name.includes(tname));
           }
+          if (!entry && (tid || tname)) {
+            entry = {
+              id: tid || tname,
+              name: tname || tid,
+              nickname: "",
+              childrenCount: 0,
+              shift: "فريق الحراسة",
+              sum: 0,
+              count: 0,
+              lastTower: "—",
+              banned: false,
+              reason: ""
+            };
+            map.set(entry.id, entry);
+          }
+
           if (val > 0) {
             totalSum += val;
             totalCount += 1;
             if (entry) { entry.sum += val; entry.count += 1; }
           }
           if (entry) {
-            if (r.tower || r.building) entry.lastTower = String(r.tower || r.building).trim();
-            const dt = r.createdAt || r.date || "";
-            if (dt && (!lastDate || dt > lastDate)) lastDate = String(dt);
+            const tower = String(r.tower || r.building || "").trim();
+            if (tower) entry.lastTower = tower;
+            const d = parseDateValue(r.createdAt || r.date);
+            if (d && d.getTime() > latestTs) latestTs = d.getTime();
           }
         }
 
         const guards = Array.from(map.values()).map((g) => ({ ...g, avg: g.count ? g.sum / g.count : 0 }));
+        const banned = guards.filter((g) => g.banned);
+        const warnings = guards.filter((g) => !g.banned && g.count > 0 && g.avg < 3);
 
         const sel = document.getElementById("guard-select");
         const prev = sel.value;
-        sel.innerHTML = guards.map((g) => `<option value="${g.id}">${guardTitle(g.name, g.nickname)}</option>`).join("");
+        sel.innerHTML = guards.map((g) => `<option value="${g.id}">${formatGuard(g.name, g.nickname)}</option>`).join("");
         if (prev && guards.some((g) => g.id === prev)) sel.value = prev;
 
-        document.getElementById("stat-total").textContent = totalCount;
-        document.getElementById("stat-avg").textContent = totalCount ? (totalSum / totalCount).toFixed(1) : "—";
-        const d = lastDate ? new Date(lastDate) : null;
-        document.getElementById("stat-updated").textContent = d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("ar-EG") : "—";
+        document.getElementById("kpi-guards").textContent = guards.length;
+        document.getElementById("kpi-avg").textContent = totalCount ? (totalSum / totalCount).toFixed(1) : "—";
+        document.getElementById("kpi-warn").textContent = warnings.length;
+        document.getElementById("kpi-ban").textContent = banned.length;
+        document.getElementById("total-reviews").textContent = `${totalCount} تقييم`;
 
-        const top = guards.filter((g) => !g.banned && g.count > 0).sort((a, b) => (b.avg - a.avg) || (b.count - a.count))[0];
-        if (top) {
+        const star = guards.filter((g) => !g.banned && g.count > 0).sort((a, b) => (b.avg - a.avg) || (b.count - a.count))[0];
+        if (star) {
           document.getElementById("som-badge").textContent = "الأعلى تقييماً";
-          document.getElementById("som-guard-name").textContent = guardTitle(top.name, top.nickname);
-          document.getElementById("som-nickname").textContent = `الشهرة: ${top.nickname || "—"}`;
-          document.getElementById("som-meta").textContent = `عدد الأطفال: ${top.childrenCount} • ${top.shift} • آخر متابعة: ${top.lastTower}`;
-          document.getElementById("som-score").textContent = starsStr(top.avg);
-          document.getElementById("som-count").textContent = `${top.avg.toFixed(1)} / 5 (${top.count} تقييم)`;
+          document.getElementById("som-name").textContent = formatGuard(star.name, star.nickname);
+          document.getElementById("som-meta").textContent = `الشهرة: ${star.nickname || "—"} • الأبناء: ${star.childrenCount} • آخر متابعة: ${star.lastTower}`;
+          document.getElementById("som-stars").textContent = starsStr(star.avg);
+          document.getElementById("som-count").textContent = `${star.avg.toFixed(1)} / 5 (${star.count} تقييم)`;
         }
 
-        document.getElementById("guards-cards").innerHTML = guards.length
-          ? guards.map((g) => `
-              <div class="guard-card">
-                <h4>${guardTitle(g.name, g.nickname)}</h4>
-                <div class="guard-sub">الشهرة: ${g.nickname || "—"} • عدد الأطفال: ${g.childrenCount}</div>
-                <div class="guard-meta">${g.shift} • آخر برج: ${g.lastTower}</div>
-                <div class="guard-avg">
-                  <span class="stars-gold">${g.count ? starsStr(g.avg) : "☆☆☆☆☆"}</span>
-                  <span>${g.count ? `${g.avg.toFixed(1)} (${g.count})` : "لا يوجد"}</span>
-                </div>
-              </div>
-            `).join("")
-          : '<div class="guard-meta">لا توجد بيانات حراس مسجلة حالياً.</div>';
+        let list = guards;
+        if (filter === "warnings") list = warnings;
+        if (filter === "blacklist") list = banned;
 
-        const banned = guards.filter((g) => g.banned);
+        document.getElementById("guards-grid").innerHTML = list.length
+          ? list.map((g) => {
+              const badge = g.banned
+                ? '<span class="tag-ban">بلاك ليست</span>'
+                : (g.count > 0 && g.avg < 3 ? '<span class="tag-warn">تحذير</span>' : '');
+              return `
+                <article class="guard-card">
+                  <div class="guard-top">
+                    <div>
+                      <h4 class="guard-name">${formatGuard(g.name, g.nickname)}</h4>
+                      <div class="guard-nick">الشهرة: ${g.nickname || "—"}</div>
+                    </div>
+                    ${badge}
+                  </div>
+                  <div class="guard-meta">الأبناء: ${g.childrenCount} • ${g.shift}</div>
+                  <div class="guard-meta">آخر متابعة: ${g.lastTower}</div>
+                  <div class="guard-foot">
+                    <span class="stars">${g.count ? starsStr(g.avg) : "☆☆☆☆☆"}</span>
+                    <span>${g.count ? `${g.avg.toFixed(1)} (${g.count})` : "لا يوجد"}</span>
+                  </div>
+                </article>
+              `;
+            }).join("")
+          : '<div class="guard-meta">لا توجد بيانات مطابقة للفلتر.</div>';
+
+        const lastDateStr = latestTs ? new Date(latestTs).toLocaleDateString("ar-EG") : "—";
+        document.getElementById("bl-updated").textContent = `آخر تحديث: ${lastDateStr}`;
+
         document.getElementById("blacklist-list").innerHTML = banned.length
-          ? banned.map((g) => `<div class="blacklist-item"><strong>${guardTitle(g.name, g.nickname)}</strong> — ${g.reason}</div>`).join("")
+          ? banned.map((g) => `<div class="bl-item"><span class="bl-name">${formatGuard(g.name, g.nickname)}</span><span class="bl-reason">${g.reason}</span></div>`).join("")
           : '<div class="guard-meta">لا توجد أسماء مدرجة في القائمة السوداء حالياً.</div>';
       }
+
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          document.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          filter = c.dataset.filter;
+          render();
+        });
+      });
 
       document.getElementById("rating-form").addEventListener("submit", async function (e) {
         e.preventDefault();
         const guardId = document.getElementById("guard-select").value;
-        const gObj = guardsRaw.find((g) => g.id === guardId);
+        const overall = Number(((rates.cleanliness + rates.security + rates.response + rates.behavior) / 4).toFixed(1));
         const payload = {
           guardId,
-          guardName: gObj ? (gObj.name || gObj.id) : guardId,
           tower: document.getElementById("tower-input").value.trim(),
           cleanliness: rates.cleanliness,
           security: rates.security,
           response: rates.response,
           behavior: rates.behavior,
-          stars: (rates.cleanliness + rates.security + rates.response + rates.behavior) / 4,
-          notes: document.getElementById("notes").value.trim(),
-          createdAt: new Date().toISOString()
+          overall,
+          status: "approved",
+          note: document.getElementById("notes").value.trim(),
+          createdAt: Date.now()
         };
         try {
           const res = await fetch(`${DB_URL}/reviews.json`, {
@@ -403,7 +546,7 @@
             body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error();
-          document.getElementById("form-status").textContent = "تم حفظ التقييم وتحديث اللوحة.";
+          document.getElementById("form-status").textContent = "تم إرسال التقييم وتحديث اللوحة.";
           this.reset();
           rates.cleanliness = 5; rates.security = 5; rates.response = 5; rates.behavior = 5;
           paintStars();
