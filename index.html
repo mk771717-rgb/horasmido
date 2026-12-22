@@ -358,7 +358,7 @@
     <section id="view-reviews" class="hidden">
       <div class="section-head">
         <h3><svg class="ico"><use href="#i-check"/></svg> مراجعة تقييمات السكان</h3>
-        <span class="g-meta">البرج يظهر كـ «ساكن برج ...» والهاتف هنا فقط</span>
+        <span class="g-meta">الخصوصية مفعّلة: «ساكن برج ...» بدون رقم الشقة، والهاتف هنا فقط</span>
       </div>
       <div id="reviewsBox"></div>
     </section>
@@ -480,7 +480,7 @@
         ? (/^(برج|عمارة)/i.test(rawTower) ? rawTower : `برج ${rawTower}`)
         : "";
       const displayName = towerLabel ? `ساكن ${towerLabel}` : "مقيم بأبراج ميدو";
-      const locTxt = [rawTower, (pr && pr.unit) || (r && r.unit)].filter(Boolean).join(" • ") || "اتحاد ابراج ميدو";
+      const locTxt = "اتحاد ابراج ميدو";
       return { displayName, locTxt };
     }
 
@@ -605,7 +605,7 @@
             <td>${esc(displayName)}</td>
             <td>${esc(pr.phone || "")}</td>
             <td>${esc(pr.tower || r.tower || "")}</td>
-            <td>${esc(pr.unit || r.unit || "")}</td>
+            <td>مخفي للخصوصية</td>
             <td>${Number(r.overall || 0)}</td>
             <td>${esc(c.c1 ?? "")}</td>
             <td>${esc(c.c2 ?? "")}</td>
@@ -866,7 +866,7 @@
           ? `<div class="crit-grid">${critList.map(([lbl, val]) =>
               `<div class="crit-item"><span>${lbl}</span><span class="crit-val">${Number(val)} / 5</span></div>`
             ).join("")}</div>`
-          : "";
+          : `<div class="g-meta" style="margin-top:6px;">تقييم قديم — تفاصيل البنود غير مسجلة</div>`;
         return `
           <div class="rev-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -875,7 +875,7 @@
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:8px;flex-wrap:wrap;">
               <span class="g-meta">لـ: <strong>${esc(gName + gNick)}</strong></span>
-              ${renderStars(r.overall)}
+              <span style="display:inline-flex;align-items:center;gap:6px;">${renderStars(r.overall)}<strong style="font-size:12px;">${Number(r.overall || 0)}/5</strong></span>
             </div>
             ${critHtml}
             ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
@@ -903,4 +903,4 @@
     db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
   </script>
 </body>
-</html>او
+</html>
