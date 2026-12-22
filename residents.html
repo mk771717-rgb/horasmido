@@ -129,7 +129,7 @@
       </div>
       <form id="revForm" style="display:grid;gap:10px;">
         <input type="hidden" id="rGuardId" />
-        <div class="privacy-note"><svg class="ico"><use href="#i-lock"/></svg> اسمك ورقم تليفونك سريان — يظهران لرئيس اتحاد الملاك فقط.</div>
+        <div class="privacy-note"><svg class="ico"><use href="#i-lock"/></svg> بياناتك محفوظة بسرية، وفي لوحة المراجعة يظهر البرج كـ «ساكن برج ...».</div>
         <div class="grid2">
           <div><label>الاسم الكامل</label><input id="rName" required placeholder="م. خالد فؤاد" /></div>
           <div><label>رقم التليفون (اختياري)</label><input id="rPhone" type="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right;" /></div>
@@ -307,6 +307,7 @@
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
               ${tenure ? `<span class="meta-pill tenure-badge">مدة الخدمة: ${tenure}</span>` : ""}
+              <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
             </div>
             <div class="stars-box">
               ${renderStars(g.avg)}
@@ -323,7 +324,7 @@
         const tenure = formatTenure(g.startDate);
         return `
           <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div><strong>#${i+1} ${g.name}</strong>${g.nick ? ` <span class="nick">(${g.nick})</span>` : ""} <span class="muted">(${g.building || "-"}${tenure ? " • " + tenure : ""})</span></div>
+            <div><strong>#${i+1} ${g.name}</strong>${g.nick ? ` <span class="nick">(${g.nick})</span>` : ""} <span class="muted">(${g.building || "-"}${tenure ? " • " + tenure : ""} • الأبناء: ${Number(g.children ?? 0)})</span></div>
             <div style="display:flex;align-items:center;gap:6px;">${renderStars(g.avg)}<span class="muted">(${g.count})</span></div>
           </div>
         `;
@@ -332,12 +333,27 @@
 
     $("revForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const criteria = { c1: scores.c1, c2: scores.c2, c3: scores.c3, c4: scores.c4 };
       const overall = Number(((scores.c1 + scores.c2 + scores.c3 + scores.c4) / 4).toFixed(2));
       const ref = db.ref("reviews").push();
       const rid = ref.key;
       await Promise.all([
-        ref.set({ guardId: $("rGuardId").value, tower: $("rTower").value.trim(), overall, note: $("rNote").value.trim(), status: "pending", createdAt: Date.now() }),
-        db.ref(`reviews_private/${rid}`).set({ residentName: $("rName").value.trim(), phone: $("rPhone").value.trim(), tower: $("rTower").value.trim(), unit: $("rUnit").value.trim(), createdAt: Date.now() })
+        ref.set({
+          guardId: $("rGuardId").value,
+          tower: $("rTower").value.trim(),
+          overall,
+          criteria,
+          note: $("rNote").value.trim(),
+          status: "pending",
+          createdAt: Date.now()
+        }),
+        db.ref(`reviews_private/${rid}`).set({
+          residentName: $("rName").value.trim(),
+          phone: $("rPhone").value.trim(),
+          tower: $("rTower").value.trim(),
+          unit: $("rUnit").value.trim(),
+          createdAt: Date.now()
+        })
       ]);
       $("revForm").reset(); closeSheet(); toast("تم إرسال التقييم بسرية — بانتظار اعتماد رئيس الاتحاد");
     });
