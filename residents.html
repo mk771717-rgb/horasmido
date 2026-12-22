@@ -65,36 +65,27 @@
     }
     .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 4px rgba(20,184,138,0.22); }
 
-    .wrap { max-width: 860px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 14px 16px; display: grid; gap: 14px; }
+
+    /* كارت نجم الشهر المدمج */
     .hero {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
-      color: #fff; border-radius: 26px; padding: 22px; box-shadow: var(--shadow-md);
+      color: #fff; border-radius: 20px; padding: 14px 16px; box-shadow: var(--shadow-md);
     }
     .hero::after {
-      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none;
+      content: ""; position: absolute; width: 170px; height: 170px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); top: -65px; left: -55px; pointer-events: none;
     }
-    .hero-grid { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
-    .hero-tag { font-size: 12px; opacity: 0.88; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .hero h2 { margin: 4px 0 4px; font-size: 21px; font-weight: 900; }
-    .hero p { margin: 0; font-size: 13px; opacity: 0.92; }
+    .hero-grid { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; position: relative; z-index: 1; }
+    .hero-tag { font-size: 11px; opacity: 0.9; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+    .hero h2 { margin: 2px 0 3px; font-size: 16.5px; font-weight: 900; line-height: 1.3; }
+    .hero p { margin: 0; font-size: 11.5px; opacity: 0.92; line-height: 1.45; }
     .hero-score {
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
-      border-radius: 18px; padding: 12px 16px; text-align: end; min-width: 148px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 14px; padding: 8px 12px; text-align: end; min-width: 118px;
     }
-    .hero-stars { color: #ffd76a; font-size: 20px; letter-spacing: 2px; line-height: 1.2; }
-
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-    .kpi {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 14px 10px; text-align: center; box-shadow: var(--shadow-sm);
-    }
-    .kpi strong { display: block; font-size: 24px; font-weight: 900; color: var(--emerald); line-height: 1.2; }
-    .kpi strong.gold { color: var(--gold); }
-    .kpi strong.danger { color: var(--danger); }
-    .kpi span { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .hero-stars { color: #ffd76a; font-size: 16px; letter-spacing: 1.5px; line-height: 1.15; }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: grid; gap: 14px; }
@@ -146,6 +137,21 @@
     select, input, textarea {
       width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 14px;
       font-family: inherit; font-size: 14.5px; background: var(--surface-2); color: var(--ink);
+    }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-left: 42px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 14px center;
+      background-size: 18px 18px;
+      cursor: pointer;
+    }
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(11, 110, 86, 0.14);
     }
     .hint-box {
       background: var(--mint); color: var(--emerald); border: 1px solid rgba(11, 110, 86, 0.16);
@@ -212,16 +218,9 @@
         </div>
         <div class="hero-score">
           <div id="som-stars" class="hero-stars">☆☆☆☆☆</div>
-          <div id="som-count" style="font-size: 12px; opacity: 0.92;">0 تقييم</div>
+          <div id="som-count" style="font-size: 11px; opacity: 0.92;">0 تقييم</div>
         </div>
       </div>
-    </section>
-
-    <section class="kpis" aria-label="إحصائيات">
-      <div class="kpi"><strong id="kpi-guards">0</strong><span>الحراس</span></div>
-      <div class="kpi"><strong id="kpi-avg" class="gold">—</strong><span>المتوسط</span></div>
-      <div class="kpi"><strong id="kpi-warn" class="gold">0</strong><span>تحذيرات</span></div>
-      <div class="kpi"><strong id="kpi-ban" class="danger">0</strong><span>بلاك ليست</span></div>
     </section>
 
     <section id="tab-guards" class="tab-panel active">
@@ -474,7 +473,6 @@
           map.set(entry.id, entry);
         }
 
-        let totalSum = 0;
         let totalCount = 0;
         let latestTs = 0;
 
@@ -507,7 +505,6 @@
           }
 
           if (val > 0) {
-            totalSum += val;
             totalCount += 1;
             if (entry) { entry.sum += val; entry.count += 1; }
           }
@@ -528,10 +525,6 @@
         sel.innerHTML = guards.map((g) => `<option value="${g.id}">${formatGuard(g.name, g.nickname)}</option>`).join("");
         if (prev && guards.some((g) => g.id === prev)) sel.value = prev;
 
-        document.getElementById("kpi-guards").textContent = guards.length;
-        document.getElementById("kpi-avg").textContent = totalCount ? (totalSum / totalCount).toFixed(1) : "—";
-        document.getElementById("kpi-warn").textContent = warnings.length;
-        document.getElementById("kpi-ban").textContent = banned.length;
         document.getElementById("total-reviews").textContent = `${totalCount} تقييم`;
 
         const star = guards.filter((g) => !g.banned && g.count > 0).sort((a, b) => (b.avg - a.avg) || (b.count - a.count))[0];
