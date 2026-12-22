@@ -3,373 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اتحاد ابراج ميدو — بوابة السكان</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <title>بوابة السكان — اتحاد أبراج ميدو</title>
   <style>
     :root {
-      --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8;
-      --ink: #0d231d; --muted: #5d736c; --emerald: #0b6e56; --mint: #e3f5ee;
-      --gold: #d99b16; --gold-off: #d6dfd9;
-      --warn-bg: #fff4db; --warn-ink: #9c6200;
-      --danger: #cf3b3b; --danger-bg: #fdecec;
-      --line: rgba(13, 35, 29, 0.08);
-      --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
-      --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
+      --bg: #eef7f4;
+      --card: #ffffff;
+      --ink: #0f2930;
+      --muted: #526970;
+      --primary: #0b6e56;
+      --dark: #072936;
+      --accent: #ffd166;
+      --border: #d5e5e0;
     }
+
     * { box-sizing: border-box; }
+
     body {
-      margin: 0; font-family: "Cairo", system-ui, sans-serif; color: var(--ink);
-      background: radial-gradient(circle at 90% 0%, rgba(18,155,118,0.13), transparent 42%), var(--bg);
-      padding-bottom: 100px;
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
     }
-    .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92);
-      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
-      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 42px; height: 42px; border-radius: 14px; background: linear-gradient(145deg,#084c3c,#14b88a); color: #fff; display: grid; place-items: center; }
-    .wrap { max-width: 840px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .star-hero {
-      background: linear-gradient(135deg, #073f32, #0b6e56 60%, #14a87e);
-      color: #fff; border-radius: 26px; padding: 20px; box-shadow: var(--shadow-md);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .search { width: 100%; padding: 12px 15px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); font-family: inherit; font-size: 14px; box-shadow: var(--shadow-sm); }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip-btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      border-radius: 999px; padding: 7px 13px; font-family: inherit; font-size: 12px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--dark), var(--primary));
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      flex-shrink: 0;
     }
-    .chip-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 15px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 11px; }
-    .card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
-    .top { display: flex; gap: 11px; align-items: center; }
-    .avatar { width: 56px; height: 56px; border-radius: 18px; object-fit: cover; background: var(--mint); flex-shrink: 0; }
-    .nick { color: var(--emerald); font-weight: 800; font-size: 13px; }
-    .muted { color: var(--muted); font-size: 12px; font-weight: 600; }
-    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-    .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 5px 9px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; line-height: 1.4; }
-    .tenure-badge { background: var(--mint); color: var(--emerald); border-color: rgba(11,110,86,0.16); font-weight: 800; }
 
-    .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
-    .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
-    .star-ico.on { color: var(--gold); }
-    .stars-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 0; font-size: 13px; color: var(--muted); }
 
-    .rate-picker { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 8px 12px; }
-    .star-btn { background: none; border: 0; padding: 2px; cursor: pointer; color: var(--gold-off); display: inline-flex; }
-    .star-btn svg { width: 22px; height: 22px; }
-    .star-btn.on { color: var(--gold); }
+    .live-pill {
+      background: #e3f6ef;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
-    .status-banner { border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
-    .st-black { background: var(--danger-bg); color: var(--danger); }
-    .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
-    .btn { border: 0; border-radius: 13px; padding: 10px 14px; font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; background: var(--emerald); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
-    .sheet-bg { position: fixed; inset: 0; z-index: 40; background: rgba(9,24,19,0.55); display: flex; align-items: flex-end; justify-content: center; }
-    .sheet { width: 100%; max-width: 620px; max-height: 92vh; overflow: auto; background: var(--surface); border-top-left-radius: 28px; border-top-right-radius: 28px; padding: 20px; }
-    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
-    input, textarea { width: 100%; padding: 10px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 13.5px; }
-    .privacy-note { background: var(--mint); color: var(--emerald); border-radius: 12px; padding: 9px 12px; font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
-    .dock { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); width: min(380px, calc(100% - 24px)); background: rgba(255,255,255,0.95); border: 1px solid var(--line); border-radius: 22px; padding: 6px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; box-shadow: 0 14px 32px rgba(13,35,29,0.16); }
-    .dock button { border: 0; background: transparent; border-radius: 16px; padding: 10px; font-family: inherit; font-weight: 800; color: var(--muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-    .dock button.active { background: var(--mint); color: var(--emerald); }
-    .app-footer { text-align: center; padding: 16px 12px 10px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
-    .hidden { display: none !important; }
-    .toast { position: fixed; top: 74px; left: 50%; transform: translateX(-50%); z-index: 60; background: #073f32; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 { margin: 0 0 6px; font-size: 20px; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
+
+    .star-card {
+      background: linear-gradient(135deg, #072936 0%, #0b6e56 100%);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 14px 0;
+      box-shadow: 0 10px 24px rgba(7, 41, 54, 0.14);
+    }
+
+    .star-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .star-head h2 { margin: 4px 0 0; font-size: 20px; }
+
+    .star-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .star-body {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .star-score {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: end;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .card h3 { margin: 0 0 14px; font-size: 18px; }
+    .field { margin-bottom: 12px; }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: #085945; }
+
+    .status {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      min-height: 22px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
-    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></symbol>
-    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></symbol>
-    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
-    <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="brand"><div class="logo"><svg class="ico" style="width:20px;height:20px;"><use href="#i-building"/></svg></div><div><strong style="font-size:15px;">اتحاد ابراج ميدو</strong><div class="muted">بوابة السكان</div></div></div>
-    <span class="muted" id="liveTxt">...</span>
-  </header>
-  <div class="toast hidden" id="toast"></div>
-
-  <main class="wrap">
-    <section id="tab-home">
-      <div class="star-hero" id="starBox">
-        <div><div class="muted" style="color:rgba(255,255,255,0.8)">نجم الشهر</div><div style="font-size:20px;font-weight:900;">جاري التحميل...</div></div>
+  <main class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">🏢</div>
+        <div>
+          <h1>بوابة السكان</h1>
+          <p>اتحاد أبراج ميدو</p>
+        </div>
       </div>
-      <div style="margin:12px 0 10px;"><input class="search" id="q" placeholder="ابحث باسم الحارس، اسم الشهرة، أو رقم العمارة..." /></div>
-      <div class="filters" style="margin-bottom:12px;">
-        <button class="chip-btn active" data-f="all" onclick="setFilter('all')">الكل</button>
-        <button class="chip-btn" data-f="warning" onclick="setFilter('warning')"><svg class="ico"><use href="#i-warn"/></svg> قائمة التحذيرات (≤3)</button>
-        <button class="chip-btn" data-f="blacklist" onclick="setFilter('blacklist')"><svg class="ico"><use href="#i-ban"/></svg> البلاك ليست</button>
-      </div>
-      <div class="grid" id="cards"></div>
+      <span class="live-pill">مباشر</span>
+    </header>
+
+    <section class="hero">
+      <h2>متابعة وتقييم فريق الحراسة</h2>
+      <p>الخصوصية مفعّلة بالكامل: لا يتم عرض أرقام الشقق أو أي بيانات سرية في البوابة.</p>
     </section>
-    <section id="tab-rank" class="hidden"><div id="rankList" style="display:grid;gap:10px;"></div></section>
-    <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد</footer>
+
+    <section id="star-of-month-card" class="star-card" aria-label="نجم الشهر">
+      <div class="star-head">
+        <div>
+          <div style="font-size: 12px; opacity: 0.85;">تكريم فريق الحراسة</div>
+          <h2>⭐ نجم الشهر — اتحاد أبراج ميدو</h2>
+        </div>
+        <span id="som-badge" class="star-badge">بانتظار التقييمات</span>
+      </div>
+
+      <div class="star-body">
+        <div>
+          <div id="som-guard-name" style="font-size: 18px; font-weight: 700;">لا توجد تقييمات بعد</div>
+          <div id="som-meta" style="font-size: 13px; opacity: 0.88;">أول تقييم يعتمد النجم تلقائياً بدون عرض أرقام شقق</div>
+        </div>
+        <div>
+          <div id="som-score" class="star-score">— / 5</div>
+          <div id="som-count" style="font-size: 12px; opacity: 0.88; text-align: end;">0 تقييم</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>إرسال تقييم جديد</h3>
+      <form id="rating-form">
+        <div class="field">
+          <label for="guard-select">اختر الحارس</label>
+          <select id="guard-select" required>
+            <option value="لطفي أمين عبد المولى علي (علاء)">لطفي أمين عبد المولى علي (علاء)</option>
+            <option value="فرد الحراسة — وردية صباحية">فرد الحراسة — وردية صباحية</option>
+            <option value="فرد الحراسة — وردية مسائية">فرد الحراسة — وردية مسائية</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="tower-input">البرج / العمارة (بدون رقم الشقة)</label>
+          <input id="tower-input" type="text" placeholder="مثال: برج 3" required />
+        </div>
+
+        <div class="field">
+          <label for="cleanliness">النظافة (1-5)</label>
+          <select id="cleanliness">
+            <option value="5" selected>5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="security">الأمان (1-5)</label>
+          <select id="security">
+            <option value="5" selected>5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="response">الاستجابة (1-5)</label>
+          <select id="response">
+            <option value="5" selected>5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="behavior">التعامل (1-5)</label>
+          <select id="behavior">
+            <option value="5" selected>5</option>
+            <option value="4">4</option>
+            <option value="3">3</option>
+            <option value="2">2</option>
+            <option value="1">1</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notes">ملاحظات عامة (اختياري)</label>
+          <textarea id="notes" rows="2" placeholder="اكتب ملاحظتك باختصار..."></textarea>
+        </div>
+
+        <button type="submit" class="btn">إرسال التقييم</button>
+        <div id="form-status" class="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>ترتيب الحراس هذا الشهر</h3>
+      <div id="leaderboard-list"></div>
+    </section>
   </main>
 
-  <div class="sheet-bg hidden" id="sheetBg">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <strong id="sheetTitle">تقييم الحارس</strong>
-        <button class="btn btn-soft" type="button" onclick="closeSheet()">إغلاق</button>
-      </div>
-      <form id="revForm" style="display:grid;gap:10px;">
-        <input type="hidden" id="rGuardId" />
-        <div class="privacy-note"><svg class="ico"><use href="#i-lock"/></svg> بياناتك محفوظة بسرية، وفي لوحة المراجعة يظهر البرج كـ «ساكن برج ...».</div>
-        <div class="grid2">
-          <div><label>الاسم الكامل</label><input id="rName" required placeholder="م. خالد فؤاد" /></div>
-          <div><label>رقم التليفون (اختياري)</label><input id="rPhone" type="tel" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right;" /></div>
-        </div>
-        <div class="grid2">
-          <div><label>رقم البرج</label><input id="rTower" required placeholder="برج 3" /></div>
-          <div><label>رقم الشقة</label><input id="rUnit" required placeholder="شقة 12 - الدور 5" /></div>
-        </div>
-
-        <div class="rate-picker" data-k="c1"><strong>النظافة</strong><div class="stars-row" id="pick-c1"></div></div>
-        <div class="rate-picker" data-k="c2"><strong>الأمان</strong><div class="stars-row" id="pick-c2"></div></div>
-        <div class="rate-picker" data-k="c3"><strong>الاستجابة</strong><div class="stars-row" id="pick-c3"></div></div>
-        <div class="rate-picker" data-k="c4"><strong>التعامل</strong><div class="stars-row" id="pick-c4"></div></div>
-
-        <div><label>ملاحظة أو إشادة</label><textarea id="rNote" rows="3" placeholder="اكتب رأيك..."></textarea></div>
-        <button class="btn" type="submit"><svg class="ico"><use href="#i-star"/></svg> إرسال التقييم بسرية للمراجعة</button>
-      </form>
-    </div>
-  </div>
-
-  <nav class="dock">
-    <button class="active" data-t="home"><svg class="ico"><use href="#i-home"/></svg> الرئيسية</button>
-    <button data-t="rank"><svg class="ico"><use href="#i-trophy"/></svg> الترتيب</button>
-  </nav>
-
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
-    const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
-    if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
-    const db = firebase.database();
-    let guards = {}, approved = {}, filterMode = "all";
-    const scores = { c1: 5, c2: 5, c3: 5, c4: 5 };
-    const $ = (id) => document.getElementById(id);
-    const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); setTimeout(() => el.classList.add("hidden"), 2800); };
+    (function () {
+      const STORAGE_KEYS = ["mido_ratings", "ratings", "guards_ratings", "residents_ratings"];
+      const PRIMARY_KEY = "mido_ratings";
 
-    const getNick = (g) => (g.nickname || g.nickName || g.alias || g.knownAs || "").trim();
-
-    function parseStartDate(d) {
-      if (!d) return null;
-      const m = String(d).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-      const dt = new Date(d);
-      return Number.isNaN(dt.getTime()) ? null : new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
-    }
-
-    function formatDate(d) {
-      const dt = parseStartDate(d);
-      if (!dt) return "—";
-      const dd = String(dt.getDate()).padStart(2, "0");
-      const mm = String(dt.getMonth() + 1).padStart(2, "0");
-      return `${dd}/${mm}/${dt.getFullYear()}`;
-    }
-
-    function formatTenure(d) {
-      const start = parseStartDate(d);
-      if (!start) return "";
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      if (start > today) return "تعيين قادم";
-
-      let years = today.getFullYear() - start.getFullYear();
-      let months = today.getMonth() - start.getMonth();
-      let days = today.getDate() - start.getDate();
-
-      if (days < 0) {
-        const prevMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-        days += prevMonthDays;
-        months -= 1;
-      }
-      if (months < 0) {
-        months += 12;
-        years -= 1;
+      function readRatings() {
+        for (const key of STORAGE_KEYS) {
+          try {
+            const parsed = JSON.parse(localStorage.getItem(key) || "null");
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          } catch (_) {}
+        }
+        return [];
       }
 
-      const parts = [];
-      if (years > 0) parts.push(years === 1 ? "سنة" : years === 2 ? "سنتان" : `${years} سنوات`);
-      if (months > 0) parts.push(months === 1 ? "شهر" : months === 2 ? "شهران" : `${months} شهور`);
-      if (days > 0) parts.push(days === 1 ? "يوم" : days === 2 ? "يومان" : `${days} أيام`);
-      return parts.length ? parts.join(" و ") : "اليوم";
-    }
-
-    function renderStars(score) {
-      const rounded = Math.round(Number(score || 0));
-      let html = `<span class="stars-row" title="${score || 0} من 5">`;
-      for (let i = 1; i <= 5; i++) {
-        html += `<svg class="star-ico ${i <= rounded ? "on" : ""}"><use href="#i-star"/></svg>`;
+      function writeRatings(list) {
+        localStorage.setItem(PRIMARY_KEY, JSON.stringify(list));
       }
-      html += `</span>`;
-      return html;
-    }
 
-    function renderPickers() {
-      ["c1", "c2", "c3", "c4"].forEach((k) => {
-        const val = scores[k];
-        $("pick-" + k).innerHTML = [1,2,3,4,5].map((n) =>
-          `<button type="button" class="star-btn ${n <= val ? "on" : ""}" onclick="setScore('${k}',${n})"><svg><use href="#i-star"/></svg></button>`
-        ).join("");
-      });
-    }
-    window.setScore = (k, n) => { scores[k] = n; renderPickers(); };
+      function renderStarAndBoard() {
+        const ratings = readRatings();
+        const nameEl = document.getElementById("som-guard-name");
+        const metaEl = document.getElementById("som-meta");
+        const scoreEl = document.getElementById("som-score");
+        const countEl = document.getElementById("som-count");
+        const badgeEl = document.getElementById("som-badge");
+        const boardEl = document.getElementById("leaderboard-list");
 
-    window.setFilter = (f) => {
-      filterMode = f;
-      document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f));
-      render();
-    };
-    window.openSheet = (id, name, nick) => {
-      $("rGuardId").value = id;
-      $("sheetTitle").textContent = "تقييم: " + name + (nick ? ` (${nick})` : "");
-      scores.c1 = scores.c2 = scores.c3 = scores.c4 = 5;
-      renderPickers();
-      $("sheetBg").classList.remove("hidden");
-    };
-    window.closeSheet = () => $("sheetBg").classList.add("hidden");
+        if (!ratings.length) {
+          badgeEl.textContent = "بانتظار التقييمات";
+          nameEl.textContent = "لا توجد تقييمات بعد";
+          metaEl.textContent = "أول تقييم يعتمد النجم تلقائياً بدون عرض أرقام شقق";
+          scoreEl.textContent = "— / 5";
+          countEl.textContent = "0 تقييم";
+          boardEl.innerHTML = '<div class="leaderboard-item"><span>لا توجد بيانات مسجلة حتى الآن</span><span>—</span></div>';
+          return;
+        }
 
-    function ranked() {
-      const base = Object.values(guards || {}).map((g) => {
-        const list = Object.values(approved || {}).filter((r) => r.guardId === g.id);
-        const count = list.length;
-        const avg = count
-          ? Number((list.reduce((s, r) => s + Number(r.overall || 0), 0) / count).toFixed(2))
-          : Number(g.avgRating || 0);
-        const isBlack = g.status === "blacklisted";
-        const isWarn = !isBlack && count > 0 && avg <= 3;
-        return { ...g, nick: getNick(g), avg, count, isBlack, isWarn };
-      });
+        const map = new Map();
+        for (const r of ratings) {
+          const guard = String(r.guard || r.guardName || r.name || "").trim();
+          if (!guard) continue;
+          const nums = [r.cleanliness, r.security, r.response, r.behavior, r.rating, r.score]
+            .map(Number)
+            .filter((n) => Number.isFinite(n) && n > 0);
+          const avg = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 5;
+          const cur = map.get(guard) || { guard, sum: 0, count: 0 };
+          cur.sum += avg;
+          cur.count += 1;
+          map.set(guard, cur);
+        }
 
-      const ratedPool = base.filter((g) => !g.isBlack && g.count > 0);
-      const totalVotes = ratedPool.reduce((s, g) => s + g.count, 0);
-      const C = totalVotes
-        ? ratedPool.reduce((s, g) => s + g.avg * g.count, 0) / totalVotes
-        : 4;
-      const m = 3;
+        const ranked = Array.from(map.values())
+          .map((g) => ({ ...g, avg: g.sum / g.count }))
+          .sort((a, b) => (b.avg - a.avg) || (b.count - a.count));
 
-      return base
-        .map((g) => {
-          const v = g.count;
-          const score = v > 0 ? (v * g.avg + m * C) / (v + m) : 0;
-          return { ...g, score };
-        })
-        .sort((a, b) => (b.score - a.score) || (b.count - a.count) || (b.avg - a.avg));
-    }
+        if (!ranked.length) return;
 
-    function render() {
-      const r = ranked();
-      const top = r.find((x) => !x.isBlack) || r[0];
-      $("starBox").innerHTML = top
-        ? `<div><div class="muted" style="color:rgba(255,255,255,0.8);display:flex;align-items:center;gap:5px;"><svg class="ico"><use href="#i-star"/></svg> نجم الشهر</div><div style="font-size:19px;font-weight:900;">${top.name}${top.nick ? ` (${top.nick})` : ""} — ${top.building || ""}</div></div><div style="background:rgba(255,255,255,0.18);padding:8px 12px;border-radius:16px;">${renderStars(top.avg)}</div>`
-        : `<div><div style="font-size:16px;font-weight:800;">لا توجد تقييمات معتمدة بعد</div></div>`;
+        const top = ranked[0];
+        nameEl.textContent = top.guard;
+        metaEl.textContent = "الأعلى تقييماً هذا الشهر — خصوصية الأبراج مفعّلة";
+        scoreEl.textContent = `${top.avg.toFixed(1)} / 5`;
+        countEl.textContent = `${top.count} تقييم`;
+        badgeEl.textContent = "الأعلى تقييماً";
 
-      const term = ($("q").value || "").trim().toLowerCase();
-      const items = r.filter((g) => {
-        const match = !term || (g.name || "").toLowerCase().includes(term) || (g.nick || "").toLowerCase().includes(term) || (g.building || "").toLowerCase().includes(term);
-        if (!match) return false;
-        if (filterMode === "warning") return g.isWarn;
-        if (filterMode === "blacklist") return g.isBlack;
-        return true;
-      });
-
-      $("cards").innerHTML = items.map((g) => {
-        const nickTxt = g.nick ? ` <span class="nick">(${g.nick})</span>` : "";
-        const tenure = formatTenure(g.startDate);
-        const banner = g.isBlack
-          ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>قائمة سوداء${g.blackReason ? " — " + g.blackReason : ""}</span></div>`
-          : g.isWarn
-            ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>`
-            : "";
-        return `
-          <div class="card ${g.isBlack ? "is-black" : ""}">
-            <div class="top">
-              <img class="avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
-              <div><div style="font-weight:900;">${g.name}${nickTxt}</div><div class="muted">${g.building || "-"}</div></div>
+        boardEl.innerHTML = ranked
+          .map((g, i) => `
+            <div class="leaderboard-item">
+              <strong>#${i + 1} ${g.guard}</strong>
+              <span>${g.avg.toFixed(1)} / 5 (${g.count})</span>
             </div>
-            <div class="meta-pills">
-              <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
-              ${tenure ? `<span class="meta-pill tenure-badge">مدة الخدمة: ${tenure}</span>` : ""}
-              <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
-            </div>
-            <div class="stars-box">
-              ${renderStars(g.avg)}
-              <span class="muted">${g.count} تقييم</span>
-            </div>
-            ${banner}
-            ${g.perks ? `<div class="muted">${g.perks}</div>` : ""}
-            <button class="btn" onclick="openSheet('${g.id}','${(g.name||"").replace(/'/g,"")}','${(g.nick||"").replace(/'/g,"")}')"><svg class="ico"><use href="#i-star"/></svg> تقييم الحارس</button>
-          </div>
-        `;
-      }).join("");
+          `)
+          .join("");
+      }
 
-      $("rankList").innerHTML = r.filter((g) => !g.isBlack).map((g, i) => {
-        const tenure = formatTenure(g.startDate);
-        return `
-          <div class="card" style="flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div><strong>#${i+1} ${g.name}</strong>${g.nick ? ` <span class="nick">(${g.nick})</span>` : ""} <span class="muted">(${g.building || "-"}${tenure ? " • " + tenure : ""} • الأبناء: ${Number(g.children ?? 0)})</span></div>
-            <div style="display:flex;align-items:center;gap:6px;">${renderStars(g.avg)}<span class="muted">(${g.count})</span></div>
-          </div>
-        `;
-      }).join("");
-    }
+      document.getElementById("rating-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const guard = document.getElementById("guard-select").value.trim();
+        const tower = document.getElementById("tower-input").value.trim();
+        const cleanliness = Number(document.getElementById("cleanliness").value);
+        const security = Number(document.getElementById("security").value);
+        const response = Number(document.getElementById("response").value);
+        const behavior = Number(document.getElementById("behavior").value);
+        const notes = document.getElementById("notes").value.trim();
 
-    $("revForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const criteria = { c1: scores.c1, c2: scores.c2, c3: scores.c3, c4: scores.c4 };
-      const overall = Number(((scores.c1 + scores.c2 + scores.c3 + scores.c4) / 4).toFixed(2));
-      const ref = db.ref("reviews").push();
-      const rid = ref.key;
-      await Promise.all([
-        ref.set({
-          guardId: $("rGuardId").value,
-          tower: $("rTower").value.trim(),
-          overall,
-          criteria,
-          note: $("rNote").value.trim(),
-          status: "pending",
-          createdAt: Date.now()
-        }),
-        db.ref(`reviews_private/${rid}`).set({
-          residentName: $("rName").value.trim(),
-          phone: $("rPhone").value.trim(),
-          tower: $("rTower").value.trim(),
-          unit: $("rUnit").value.trim(),
-          createdAt: Date.now()
-        })
-      ]);
-      $("revForm").reset(); closeSheet(); toast("تم إرسال التقييم بسرية — بانتظار اعتماد رئيس الاتحاد");
-    });
+        const current = readRatings();
+        current.push({
+          guard,
+          tower,
+          cleanliness,
+          security,
+          response,
+          behavior,
+          notes,
+          createdAt: new Date().toISOString()
+        });
+        writeRatings(current);
 
-    $("q").addEventListener("input", render);
-    document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      $("tab-home").classList.toggle("hidden", b.dataset.t !== "home");
-      $("tab-rank").classList.toggle("hidden", b.dataset.t !== "rank");
-    }));
+        document.getElementById("form-status").textContent = "تم تسجيل التقييم وتحديث لوحة نجم الشهر.";
+        this.reset();
+        document.getElementById("cleanliness").value = "5";
+        document.getElementById("security").value = "5";
+        document.getElementById("response").value = "5";
+        document.getElementById("behavior").value = "5";
 
-    db.ref(".info/connected").on("value", (s) => $("liveTxt").textContent = s.val() ? "مباشر" : "أوفلاين");
-    db.ref("public_guards").on("value", (s) => { guards = s.val() || {}; render(); });
-    db.ref("reviews").orderByChild("status").equalTo("approved").on("value", (s) => { approved = s.val() || {}; render(); });
-    renderPickers();
+        renderStarAndBoard();
+      });
+
+      renderStarAndBoard();
+    })();
   </script>
 </body>
 </html>
