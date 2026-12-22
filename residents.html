@@ -220,7 +220,7 @@
         <div>
           <div class="hero-tag">⭐ نجم الشهر • <span id="som-badge">بانتظار التقييمات</span></div>
           <h2 id="som-name">لا توجد تقييمات بعد</h2>
-          <p id="som-meta">البرج: — • التعيين: — • المدة: —</p>
+          <p id="som-meta">البرج: — • الأبناء: — • التعيين: — • المدة: —</p>
         </div>
         <div class="hero-score">
           <div id="som-stars" class="hero-stars">☆☆☆☆☆</div>
@@ -433,6 +433,16 @@
         return parts.join(" و ");
       }
 
+      function extractChildrenCount(g) {
+        const val = g.childrenCount ?? g.children ?? g.kids ?? g.sons ?? g.daughters ?? g.familyCount;
+        if (Array.isArray(val)) return val.length;
+        if (val !== undefined && val !== null && String(val).trim() !== "") {
+          const n = Number(val);
+          return Number.isFinite(n) ? n : String(val).trim();
+        }
+        return 0;
+      }
+
       function currentMonthKey() {
         const now = new Date();
         const y = now.getFullYear();
@@ -499,7 +509,7 @@
             id: String(g.id).trim(),
             name,
             nickname: String(g.nickname || g.alias || g.nick || "").trim(),
-            childrenCount: g.childrenCount ?? g.children ?? g.kids ?? 0,
+            childrenCount: extractChildrenCount(g),
             tower,
             hireDateObj,
             sum: 0,
@@ -575,7 +585,7 @@
         if (star) {
           document.getElementById("som-badge").textContent = "الأعلى تقييماً";
           document.getElementById("som-name").textContent = formatGuard(star.name, star.nickname);
-          document.getElementById("som-meta").textContent = `البرج: ${star.activeTower} • التعيين: ${star.hireLabel} • المدة: ${star.tenureLabel}`;
+          document.getElementById("som-meta").textContent = `البرج: ${star.activeTower} • الأبناء: ${star.childrenCount} • التعيين: ${star.hireLabel} • المدة: ${star.tenureLabel}`;
           document.getElementById("som-stars").textContent = starsStr(star.avg);
           document.getElementById("som-count").textContent = `${star.avg.toFixed(1)} / 5 (${star.count} تقييم)`;
         }
@@ -600,6 +610,7 @@
                   </div>
                   <div class="guard-tags">
                     <span class="info-pill">🏢 البرج: <strong>${g.activeTower}</strong></span>
+                    <span class="info-pill">👶 الأبناء: <strong>${g.childrenCount}</strong></span>
                     <span class="info-pill">📅 التعيين: <strong>${g.hireLabel}</strong></span>
                     <span class="info-pill">⏳ المدة: <strong>${g.tenureLabel}</strong></span>
                   </div>
