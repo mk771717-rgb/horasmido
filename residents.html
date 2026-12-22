@@ -13,6 +13,8 @@
       --primary: #0b6e56;
       --dark: #072936;
       --accent: #ffd166;
+      --danger: #9f1d2c;
+      --danger-bg: #fdecef;
       --border: #d5e5e0;
     }
 
@@ -26,173 +28,87 @@
       line-height: 1.6;
     }
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 16px;
-    }
+    .container { max-width: 780px; margin: 0 auto; padding: 16px; }
 
     .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px 16px; margin-bottom: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 48px; height: 48px; border-radius: 12px;
       background: linear-gradient(135deg, var(--dark), var(--primary));
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-size: 22px;
-      flex-shrink: 0;
+      color: var(--accent); display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
     }
-
     .brand h1 { margin: 0; font-size: 18px; }
     .brand p { margin: 0; font-size: 13px; color: var(--muted); }
 
     .live-pill {
-      background: #e3f6ef;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
+      background: #e3f6ef; color: var(--primary); font-weight: 700;
+      font-size: 12px; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
     }
 
     .hero {
       background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
+      color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 14px;
     }
-
     .hero h2 { margin: 0 0 6px; font-size: 20px; }
     .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
 
     .star-card {
       background: linear-gradient(135deg, #072936 0%, #0b6e56 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 18px;
-      margin: 14px 0;
+      color: #fff; border-radius: 18px; padding: 18px; margin: 14px 0;
       box-shadow: 0 10px 24px rgba(7, 41, 54, 0.14);
     }
-
-    .star-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
+    .star-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .star-head h2 { margin: 4px 0 0; font-size: 20px; }
-
-    .star-badge {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
+    .star-badge { background: rgba(255,255,255,0.16); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .star-body {
-      margin-top: 14px;
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-top: 14px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .star-score { font-size: 24px; font-weight: 800; color: var(--accent); text-align: end; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .stat-box strong { display: block; font-size: 20px; color: var(--primary); }
+    .stat-box span { font-size: 12px; color: var(--muted); }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; margin-top: 14px; }
+    .card h3 { margin: 0 0 12px; font-size: 18px; }
+
+    .guards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .guard-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fbfdfc; }
+    .guard-card h4 { margin: 0 0 4px; font-size: 16px; }
+    .guard-sub { font-size: 13px; font-weight: 600; color: var(--dark); margin-bottom: 4px; }
+    .guard-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .guard-avg { font-size: 15px; font-weight: 700; color: var(--primary); }
+
+    .blacklist-card { border-color: #f3c6cc; background: #fff9fa; }
+    .blacklist-item {
+      background: var(--danger-bg); color: var(--danger); border: 1px solid #f3c6cc;
+      border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 14px;
     }
 
-    .star-score {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--accent);
-      text-align: end;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-top: 14px;
-    }
-
-    .card h3 { margin: 0 0 14px; font-size: 18px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .field { margin-bottom: 12px; }
-
-    label {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
     select, input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      font-size: 15px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 15px; font-family: inherit; background: #fff; color: var(--ink);
     }
 
     .btn {
-      width: 100%;
-      padding: 13px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 13px; border: 0; border-radius: 12px;
+      background: var(--primary); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer;
     }
-
     .btn:hover { background: #085945; }
+    .status { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--primary); min-height: 22px; }
 
-    .status {
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--primary);
-      min-height: 22px;
-    }
-
-    .leaderboard-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-top: 8px;
-      font-size: 14px;
+    @media (max-width: 600px) {
+      .stats-grid, .row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -206,7 +122,7 @@
           <p>اتحاد أبراج ميدو</p>
         </div>
       </div>
-      <span class="live-pill">مباشر</span>
+      <span id="sync-pill" class="live-pill">وضع محلي</span>
     </header>
 
     <section class="hero">
@@ -222,11 +138,11 @@
         </div>
         <span id="som-badge" class="star-badge">بانتظار التقييمات</span>
       </div>
-
       <div class="star-body">
         <div>
           <div id="som-guard-name" style="font-size: 18px; font-weight: 700;">لا توجد تقييمات بعد</div>
-          <div id="som-meta" style="font-size: 13px; opacity: 0.88;">أول تقييم يعتمد النجم تلقائياً بدون عرض أرقام شقق</div>
+          <div id="som-nickname" style="font-size: 13px; color: var(--accent); font-weight: 600;">الشهرة: —</div>
+          <div id="som-meta" style="font-size: 13px; opacity: 0.88;">عدد الأطفال: — • أول تقييم يعتمد النجم تلقائياً</div>
         </div>
         <div>
           <div id="som-score" class="star-score">— / 5</div>
@@ -235,16 +151,43 @@
       </div>
     </section>
 
+    <section class="stats-grid" aria-label="ملخص البيانات">
+      <div class="stat-box"><strong id="stat-total">0</strong><span>إجمالي التقييمات</span></div>
+      <div class="stat-box"><strong id="stat-avg">—</strong><span>المتوسط العام</span></div>
+      <div class="stat-box"><strong id="stat-updated">—</strong><span>آخر تحديث</span></div>
+    </section>
+
+    <section class="card">
+      <h3>بطاقات فريق الحراسة وبيانات الأداء</h3>
+      <div id="guards-cards" class="guards-grid"></div>
+    </section>
+
+    <section class="card blacklist-card">
+      <h3>🚫 القائمة السوداء (Blacklist)</h3>
+      <div id="blacklist-list"></div>
+    </section>
+
     <section class="card">
       <h3>إرسال تقييم جديد</h3>
       <form id="rating-form">
         <div class="field">
           <label for="guard-select">اختر الحارس</label>
           <select id="guard-select" required>
-            <option value="لطفي أمين عبد المولى علي (علاء)">لطفي أمين عبد المولى علي (علاء)</option>
+            <option value="لطفي أمين عبد المولى علي">لطفي أمين عبد المولى علي (علاء)</option>
             <option value="فرد الحراسة — وردية صباحية">فرد الحراسة — وردية صباحية</option>
             <option value="فرد الحراسة — وردية مسائية">فرد الحراسة — وردية مسائية</option>
           </select>
+        </div>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="nickname-input">الشهرة</label>
+            <input id="nickname-input" type="text" placeholder="مثال: علاء" />
+          </div>
+          <div class="field">
+            <label for="children-input">عدد الأطفال</label>
+            <input id="children-input" type="number" min="0" max="20" placeholder="مثال: 2" />
+          </div>
         </div>
 
         <div class="field">
@@ -254,173 +197,236 @@
 
         <div class="field">
           <label for="cleanliness">النظافة (1-5)</label>
-          <select id="cleanliness">
-            <option value="5" selected>5</option>
-            <option value="4">4</option>
-            <option value="3">3</option>
-            <option value="2">2</option>
-            <option value="1">1</option>
-          </select>
+          <select id="cleanliness"><option value="5" selected>5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
         </div>
-
         <div class="field">
           <label for="security">الأمان (1-5)</label>
-          <select id="security">
-            <option value="5" selected>5</option>
-            <option value="4">4</option>
-            <option value="3">3</option>
-            <option value="2">2</option>
-            <option value="1">1</option>
-          </select>
+          <select id="security"><option value="5" selected>5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
         </div>
-
         <div class="field">
           <label for="response">الاستجابة (1-5)</label>
-          <select id="response">
-            <option value="5" selected>5</option>
-            <option value="4">4</option>
-            <option value="3">3</option>
-            <option value="2">2</option>
-            <option value="1">1</option>
-          </select>
+          <select id="response"><option value="5" selected>5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
         </div>
-
         <div class="field">
           <label for="behavior">التعامل (1-5)</label>
-          <select id="behavior">
-            <option value="5" selected>5</option>
-            <option value="4">4</option>
-            <option value="3">3</option>
-            <option value="2">2</option>
-            <option value="1">1</option>
-          </select>
+          <select id="behavior"><option value="5" selected>5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option></select>
         </div>
-
         <div class="field">
           <label for="notes">ملاحظات عامة (اختياري)</label>
           <textarea id="notes" rows="2" placeholder="اكتب ملاحظتك باختصار..."></textarea>
         </div>
-
         <button type="submit" class="btn">إرسال التقييم</button>
         <div id="form-status" class="status"></div>
       </form>
-    </section>
-
-    <section class="card">
-      <h3>ترتيب الحراس هذا الشهر</h3>
-      <div id="leaderboard-list"></div>
     </section>
   </main>
 
   <script>
     (function () {
-      const STORAGE_KEYS = ["mido_ratings", "ratings", "guards_ratings", "residents_ratings"];
-      const PRIMARY_KEY = "mido_ratings";
+      // ضع رابط Firebase Realtime Database هنا لو متاح:
+      // const FIREBASE_DB_URL = "https://YOUR-PROJECT-default-rtdb.firebaseio.com";
+      const FIREBASE_DB_URL = "";
+      const STORAGE_KEY = "mido_ratings";
 
-      function readRatings() {
-        for (const key of STORAGE_KEYS) {
-          try {
-            const parsed = JSON.parse(localStorage.getItem(key) || "null");
-            if (Array.isArray(parsed) && parsed.length) return parsed;
-          } catch (_) {}
-        }
-        return [];
+      const DEFAULT_GUARDS = [
+        { name: "لطفي أمين عبد المولى علي", nickname: "علاء", childrenCount: "—", shift: "وردية رئيسية" },
+        { name: "فرد الحراسة — وردية صباحية", nickname: "—", childrenCount: "—", shift: "صباحي" },
+        { name: "فرد الحراسة — وردية مسائية", nickname: "—", childrenCount: "—", shift: "مسائي" }
+      ];
+
+      function formatGuardLabel(name, nickname) {
+        const cleanName = String(name || "").trim();
+        const cleanNick = String(nickname || "").trim();
+        if (!cleanNick || cleanNick === "—") return cleanName;
+        return cleanName.includes(cleanNick) ? cleanName : `${cleanName} (${cleanNick})`;
       }
 
-      function writeRatings(list) {
-        localStorage.setItem(PRIMARY_KEY, JSON.stringify(list));
+      function readLocal() {
+        try {
+          const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          return Array.isArray(data) ? data : [];
+        } catch (_) { return []; }
       }
 
-      function renderStarAndBoard() {
-        const ratings = readRatings();
-        const nameEl = document.getElementById("som-guard-name");
-        const metaEl = document.getElementById("som-meta");
-        const scoreEl = document.getElementById("som-score");
-        const countEl = document.getElementById("som-count");
-        const badgeEl = document.getElementById("som-badge");
-        const boardEl = document.getElementById("leaderboard-list");
+      function writeLocal(list) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      }
 
-        if (!ratings.length) {
-          badgeEl.textContent = "بانتظار التقييمات";
-          nameEl.textContent = "لا توجد تقييمات بعد";
-          metaEl.textContent = "أول تقييم يعتمد النجم تلقائياً بدون عرض أرقام شقق";
-          scoreEl.textContent = "— / 5";
-          countEl.textContent = "0 تقييم";
-          boardEl.innerHTML = '<div class="leaderboard-item"><span>لا توجد بيانات مسجلة حتى الآن</span><span>—</span></div>';
-          return;
+      async function fetchRemoteState() {
+        if (!FIREBASE_DB_URL) return { guardsMeta: {}, ratings: readLocal(), blacklist: [] };
+        try {
+          const [gRes, rRes, bRes] = await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/guards.json`),
+            fetch(`${FIREBASE_DB_URL}/ratings.json`),
+            fetch(`${FIREBASE_DB_URL}/blacklist.json`)
+          ]);
+          const gJson = gRes.ok ? await gRes.json() : null;
+          const rJson = rRes.ok ? await rRes.json() : null;
+          const bJson = bRes.ok ? await bRes.json() : null;
+
+          const guardsMeta = (gJson && typeof gJson === "object") ? gJson : {};
+          const ratings = rJson
+            ? (Array.isArray(rJson) ? rJson : Object.values(rJson)).filter(Boolean)
+            : readLocal();
+          const blacklist = bJson
+            ? (Array.isArray(bJson) ? bJson : Object.values(bJson)).filter(Boolean)
+            : [];
+
+          document.getElementById("sync-pill").textContent = "مباشر • Firebase";
+          return { guardsMeta, ratings, blacklist };
+        } catch (_) {
+          return { guardsMeta: {}, ratings: readLocal(), blacklist: [] };
         }
+      }
 
+      async function saveRating(entry) {
+        const local = readLocal();
+        local.push(entry);
+        writeLocal(local);
+
+        if (FIREBASE_DB_URL) {
+          await fetch(`${FIREBASE_DB_URL}/ratings.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+        }
+      }
+
+      function renderAll(state) {
+        const { guardsMeta = {}, ratings = [], blacklist = [] } = state;
         const map = new Map();
+
+        for (const g of DEFAULT_GUARDS) {
+          map.set(g.name, {
+            guard: g.name,
+            nickname: g.nickname,
+            childrenCount: g.childrenCount,
+            shift: g.shift,
+            sum: 0,
+            count: 0,
+            lastTower: "—"
+          });
+        }
+
+        for (const [key, meta] of Object.entries(guardsMeta)) {
+          if (!meta || typeof meta !== "object") continue;
+          const name = String(meta.name || key).trim();
+          const cur = map.get(name) || {
+            guard: name,
+            nickname: "—",
+            childrenCount: "—",
+            shift: "فريق الحراسة",
+            sum: 0,
+            count: 0,
+            lastTower: "—"
+          };
+          if (meta.nickname) cur.nickname = String(meta.nickname).trim();
+          if (meta.childrenCount !== undefined && meta.childrenCount !== null && meta.childrenCount !== "") {
+            cur.childrenCount = String(meta.childrenCount);
+          }
+          if (meta.shift) cur.shift = String(meta.shift);
+          map.set(name, cur);
+        }
+
+        let totalSum = 0;
+        let lastDate = null;
+
         for (const r of ratings) {
-          const guard = String(r.guard || r.guardName || r.name || "").trim();
+          const guard = String(r.guard || r.guardName || "").trim();
           if (!guard) continue;
-          const nums = [r.cleanliness, r.security, r.response, r.behavior, r.rating, r.score]
-            .map(Number)
-            .filter((n) => Number.isFinite(n) && n > 0);
+          const nums = [r.cleanliness, r.security, r.response, r.behavior]
+            .map(Number).filter((n) => Number.isFinite(n) && n > 0);
           const avg = nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : 5;
-          const cur = map.get(guard) || { guard, sum: 0, count: 0 };
+          totalSum += avg;
+
+          const cur = map.get(guard) || {
+            guard,
+            nickname: "—",
+            childrenCount: "—",
+            shift: "فريق الحراسة",
+            sum: 0,
+            count: 0,
+            lastTower: "—"
+          };
+          if (r.nickname) cur.nickname = String(r.nickname).trim();
+          if (r.childrenCount !== undefined && r.childrenCount !== null && r.childrenCount !== "") {
+            cur.childrenCount = String(r.childrenCount);
+          }
           cur.sum += avg;
           cur.count += 1;
+          if (r.tower) cur.lastTower = String(r.tower);
           map.set(guard, cur);
+
+          if (r.createdAt && (!lastDate || r.createdAt > lastDate)) lastDate = r.createdAt;
         }
 
         const ranked = Array.from(map.values())
-          .map((g) => ({ ...g, avg: g.sum / g.count }))
+          .map((g) => ({ ...g, avg: g.count ? g.sum / g.count : 0 }))
           .sort((a, b) => (b.avg - a.avg) || (b.count - a.count));
 
-        if (!ranked.length) return;
+        const top = ranked.find((g) => g.count > 0);
+        if (top) {
+          document.getElementById("som-badge").textContent = "الأعلى تقييماً";
+          document.getElementById("som-guard-name").textContent = formatGuardLabel(top.guard, top.nickname);
+          document.getElementById("som-nickname").textContent = `الشهرة: ${top.nickname || "—"}`;
+          document.getElementById("som-meta").textContent = `عدد الأطفال: ${top.childrenCount} • ${top.shift} • آخر متابعة: ${top.lastTower}`;
+          document.getElementById("som-score").textContent = `${top.avg.toFixed(1)} / 5`;
+          document.getElementById("som-count").textContent = `${top.count} تقييم`;
+        }
 
-        const top = ranked[0];
-        nameEl.textContent = top.guard;
-        metaEl.textContent = "الأعلى تقييماً هذا الشهر — خصوصية الأبراج مفعّلة";
-        scoreEl.textContent = `${top.avg.toFixed(1)} / 5`;
-        countEl.textContent = `${top.count} تقييم`;
-        badgeEl.textContent = "الأعلى تقييماً";
+        document.getElementById("stat-total").textContent = ratings.length;
+        document.getElementById("stat-avg").textContent = ratings.length ? (totalSum / ratings.length).toFixed(1) : "—";
+        document.getElementById("stat-updated").textContent = lastDate ? new Date(lastDate).toLocaleDateString("ar-EG") : "—";
 
-        boardEl.innerHTML = ranked
-          .map((g, i) => `
-            <div class="leaderboard-item">
-              <strong>#${i + 1} ${g.guard}</strong>
-              <span>${g.avg.toFixed(1)} / 5 (${g.count})</span>
-            </div>
-          `)
-          .join("");
+        document.getElementById("guards-cards").innerHTML = ranked.map((g) => `
+          <div class="guard-card">
+            <h4>${formatGuardLabel(g.guard, g.nickname)}</h4>
+            <div class="guard-sub">الشهرة: ${g.nickname || "—"} • عدد الأطفال: ${g.childrenCount}</div>
+            <div class="guard-meta">${g.shift} • آخر برج: ${g.lastTower}</div>
+            <div class="guard-avg">${g.count ? `${g.avg.toFixed(1)} / 5 (${g.count} تقييم)` : "لا توجد تقييمات بعد"}</div>
+          </div>
+        `).join("");
+
+        const blEl = document.getElementById("blacklist-list");
+        if (!blacklist.length) {
+          blEl.innerHTML = '<div class="guard-meta">لا توجد أسماء مدرجة في القائمة السوداء حالياً.</div>';
+        } else {
+          blEl.innerHTML = blacklist.map((item) => {
+            const name = typeof item === "string" ? item : (item.name || "اسم مستبعد");
+            const reason = typeof item === "object" && item.reason ? ` — ${item.reason}` : "";
+            return `<div class="blacklist-item"><strong>${name}</strong>${reason}</div>`;
+          }).join("");
+        }
       }
 
-      document.getElementById("rating-form").addEventListener("submit", function (e) {
+      document.getElementById("rating-form").addEventListener("submit", async function (e) {
         e.preventDefault();
         const guard = document.getElementById("guard-select").value.trim();
-        const tower = document.getElementById("tower-input").value.trim();
-        const cleanliness = Number(document.getElementById("cleanliness").value);
-        const security = Number(document.getElementById("security").value);
-        const response = Number(document.getElementById("response").value);
-        const behavior = Number(document.getElementById("behavior").value);
-        const notes = document.getElementById("notes").value.trim();
+        const nickname = document.getElementById("nickname-input").value.trim();
+        const childrenRaw = document.getElementById("children-input").value.trim();
 
-        const current = readRatings();
-        current.push({
+        const entry = {
           guard,
-          tower,
-          cleanliness,
-          security,
-          response,
-          behavior,
-          notes,
+          nickname,
+          childrenCount: childrenRaw === "" ? "" : Number(childrenRaw),
+          tower: document.getElementById("tower-input").value.trim(),
+          cleanliness: Number(document.getElementById("cleanliness").value),
+          security: Number(document.getElementById("security").value),
+          response: Number(document.getElementById("response").value),
+          behavior: Number(document.getElementById("behavior").value),
+          notes: document.getElementById("notes").value.trim(),
           createdAt: new Date().toISOString()
-        });
-        writeRatings(current);
+        };
 
-        document.getElementById("form-status").textContent = "تم تسجيل التقييم وتحديث لوحة نجم الشهر.";
+        await saveRating(entry);
+        document.getElementById("form-status").textContent = "تم حفظ التقييم وتحديث اللوحة.";
         this.reset();
-        document.getElementById("cleanliness").value = "5";
-        document.getElementById("security").value = "5";
-        document.getElementById("response").value = "5";
-        document.getElementById("behavior").value = "5";
-
-        renderStarAndBoard();
+        const state = await fetchRemoteState();
+        renderAll(state);
       });
 
-      renderStarAndBoard();
+      fetchRemoteState().then(renderAll);
     })();
   </script>
 </body>
