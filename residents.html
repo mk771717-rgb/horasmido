@@ -204,9 +204,7 @@
     }
     .nav-btn.active { background: #e4f5ef; color: var(--primary); }
 
-    .credit {
-      text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px;
-    }
+    .credit { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
 
     @media (max-width: 650px) {
       .stats-row { grid-template-columns: repeat(2, 1fr); }
@@ -224,7 +222,7 @@
           <p>بوابة السكان • خصوصية كاملة بدون أرقام شقق</p>
         </div>
       </div>
-      <span id="sync-pill" class="live-pill">مباشر</span>
+      <span id="sync-pill" class="live-pill">جاري المزامنة...</span>
     </header>
 
     <section class="star-card" aria-label="نجم الشهر">
@@ -252,7 +250,6 @@
       <div class="stat-box"><strong id="stat-blacklist" class="danger">0</strong><span>بلاك ليست</span></div>
     </section>
 
-    <!-- تبويب 1: الحراس -->
     <section id="tab-guards" class="tab-panel active">
       <div class="card">
         <div class="card-head">
@@ -267,7 +264,6 @@
       </div>
     </section>
 
-    <!-- تبويب 2: البلاك ليست -->
     <section id="tab-blacklist" class="tab-panel">
       <div class="card" style="border-color: var(--danger-border);">
         <div class="card-head">
@@ -278,7 +274,6 @@
       </div>
     </section>
 
-    <!-- تبويب 3: التقييم بالنجوم -->
     <section id="tab-rate" class="tab-panel">
       <div class="card">
         <div class="card-head">
@@ -289,12 +284,7 @@
           <div class="grid-2">
             <div class="field">
               <label for="guard-select">اختر الحارس</label>
-              <select id="guard-select" required>
-                <option value="لطفي أمين عبد المولى علي">لطفي أمين عبد المولى علي (علاء)</option>
-                <option value="محمود ضاحي أحمد خلف">محمود ضاحي أحمد خلف</option>
-                <option value="فرد الحراسة — وردية صباحية">فرد الحراسة — وردية صباحية</option>
-                <option value="فرد الحراسة — وردية مسائية">فرد الحراسة — وردية مسائية</option>
-              </select>
+              <select id="guard-select" required></select>
             </div>
             <div class="field">
               <label for="tower-input">البرج / العمارة (بدون رقم الشقة)</label>
@@ -313,22 +303,10 @@
             </div>
           </div>
 
-          <div class="star-rating-row">
-            <span>النظافة</span>
-            <div class="star-picker" data-criterion="cleanliness"></div>
-          </div>
-          <div class="star-rating-row">
-            <span>الأمان</span>
-            <div class="star-picker" data-criterion="security"></div>
-          </div>
-          <div class="star-rating-row">
-            <span>الاستجابة</span>
-            <div class="star-picker" data-criterion="response"></div>
-          </div>
-          <div class="star-rating-row">
-            <span>التعامل</span>
-            <div class="star-picker" data-criterion="behavior"></div>
-          </div>
+          <div class="star-rating-row"><span>النظافة</span><div class="star-picker" data-criterion="cleanliness"></div></div>
+          <div class="star-rating-row"><span>الأمان</span><div class="star-picker" data-criterion="security"></div></div>
+          <div class="star-rating-row"><span>الاستجابة</span><div class="star-picker" data-criterion="response"></div></div>
+          <div class="star-rating-row"><span>التعامل</span><div class="star-picker" data-criterion="behavior"></div></div>
 
           <div class="field">
             <label for="notes">ملاحظات عامة (اختياري)</label>
@@ -345,35 +323,19 @@
   </main>
 
   <nav class="bottom-nav" aria-label="التنقل بين القوائم">
-    <button class="nav-btn active" data-tab="tab-guards" type="button">
-      <span>👥</span>
-      <span>الحراس</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-blacklist" type="button">
-      <span>🚫</span>
-      <span>البلاك ليست</span>
-    </button>
-    <button class="nav-btn" data-tab="tab-rate" type="button">
-      <span>⭐</span>
-      <span>التقييم</span>
-    </button>
+    <button class="nav-btn active" data-tab="tab-guards" type="button"><span>👥</span><span>الحراس</span></button>
+    <button class="nav-btn" data-tab="tab-blacklist" type="button"><span>🚫</span><span>البلاك ليست</span></button>
+    <button class="nav-btn" data-tab="tab-rate" type="button"><span>⭐</span><span>التقييم</span></button>
   </nav>
 
   <script>
     (function () {
-      // ضع رابط Firebase Realtime Database هنا لو متاح:
-      // const FIREBASE_DB_URL = "https://YOUR-PROJECT-default-rtdb.firebaseio.com";
-      const FIREBASE_DB_URL = "";
-      const STORAGE_KEY = "mido_residents_white_v1";
-
-      const SEED_GUARDS = [
-        { name: "لطفي أمين عبد المولى علي", nickname: "علاء", childrenCount: "—", shift: "وردية رئيسية" },
-        { name: "محمود ضاحي أحمد خلف", nickname: "—", childrenCount: "—", shift: "متابعة الأبراج" }
-      ];
+      const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app";
+      const STORAGE_KEY = "mido_residents_fb_v1";
 
       const scores = { cleanliness: 5, security: 5, response: 5, behavior: 5 };
       let currentFilter = "all";
-      let state = { guardsMeta: {}, ratings: [], blacklist: [] };
+      let state = { guards: [], ratings: [], blacklist: [] };
 
       function starsText(avg) {
         const rounded = Math.max(0, Math.min(5, Math.round(avg)));
@@ -389,11 +351,7 @@
             btn.type = "button";
             btn.className = "star-btn";
             btn.textContent = "★";
-            btn.setAttribute("aria-label", `${i} نجوم`);
-            btn.addEventListener("click", () => {
-              scores[key] = i;
-              paintPickers();
-            });
+            btn.addEventListener("click", () => { scores[key] = i; paintPickers(); });
             picker.appendChild(btn);
           }
         });
@@ -403,14 +361,10 @@
       function paintPickers() {
         document.querySelectorAll(".star-picker").forEach((picker) => {
           const key = picker.dataset.criterion;
-          const val = scores[key];
-          picker.querySelectorAll(".star-btn").forEach((btn, idx) => {
-            btn.classList.toggle("active", idx < val);
-          });
+          picker.querySelectorAll(".star-btn").forEach((btn, idx) => btn.classList.toggle("active", idx < scores[key]));
         });
       }
 
-      // التنقل بين التبويبات السفلية
       document.querySelectorAll(".nav-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.dataset.tab;
@@ -420,51 +374,64 @@
         });
       });
 
-      function readLocal() {
+      function toList(val) {
+        if (!val) return [];
+        if (Array.isArray(val)) return val.filter(Boolean);
+        if (typeof val === "object") return Object.entries(val).map(([id, v]) => (typeof v === "object" ? { id, ...v } : { id, name: v }));
+        return [];
+      }
+
+      async function fetchJson(path) {
+        const res = await fetch(`${DB_URL}/${path}.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      }
+
+      async function loadFromFirebase() {
+        const pill = document.getElementById("sync-pill");
         try {
-          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-          if (parsed && typeof parsed === "object") {
-            return {
-              guardsMeta: parsed.guardsMeta || {},
-              ratings: Array.isArray(parsed.ratings) ? parsed.ratings : [],
-              blacklist: Array.isArray(parsed.blacklist) ? parsed.blacklist : []
-            };
+          const root = await fetchJson("");
+          if (root && typeof root === "object") {
+            const guardsRaw = root.guards || root.staff || root.employees || {};
+            const ratingsRaw = root.ratings || root.reviews || {};
+            const blacklistRaw = root.blacklist || root.banned || {};
+
+            const guards = toList(guardsRaw).map((g) => ({
+              id: g.id || g.name,
+              name: String(g.name || g.fullName || g.guardName || g.id || "").trim(),
+              nickname: String(g.nickname || g.alias || g.nick || "").trim(),
+              childrenCount: g.childrenCount ?? g.children ?? g.kids ?? "—",
+              shift: String(g.shift || g.tower || g.site || "فريق الحراسة").trim(),
+              avg: Number(g.avg || g.rating || 0),
+              count: Number(g.ratingsCount || g.count || 0),
+              banned: Boolean(g.banned || g.blacklisted)
+            })).filter((g) => g.name);
+
+            const ratings = toList(ratingsRaw);
+            const blacklist = toList(blacklistRaw);
+
+            for (const g of guards) {
+              if (g.banned && !blacklist.some((b) => String(b.name || b).trim() === g.name)) {
+                blacklist.push({ name: g.name, reason: g.banReason || "مستبعد بقرار الإدارة" });
+              }
+            }
+
+            state = { guards, ratings, blacklist };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            pill.textContent = "مباشر • Firebase";
+            render();
+            return;
           }
-        } catch (_) {}
-        return { guardsMeta: {}, ratings: [], blacklist: [] };
-      }
-
-      function writeLocal(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      }
-
-      async function loadState() {
-        const local = readLocal();
-        if (!FIREBASE_DB_URL) {
-          document.getElementById("sync-pill").textContent = "محلي";
-          return local;
+        } catch (err) {
+          console.warn("Firebase read fallback:", err);
         }
+
         try {
-          const [gRes, rRes, bRes] = await Promise.all([
-            fetch(`${FIREBASE_DB_URL}/guards.json`),
-            fetch(`${FIREBASE_DB_URL}/ratings.json`),
-            fetch(`${FIREBASE_DB_URL}/blacklist.json`)
-          ]);
-          const guardsMeta = gRes.ok ? ((await gRes.json()) || {}) : local.guardsMeta;
-          const rJson = rRes.ok ? await rRes.json() : null;
-          const bJson = bRes.ok ? await bRes.json() : null;
-
-          const ratings = rJson ? (Array.isArray(rJson) ? rJson : Object.values(rJson)).filter(Boolean) : local.ratings;
-          const blacklist = bJson ? (Array.isArray(bJson) ? bJson : Object.values(bJson)).filter(Boolean) : local.blacklist;
-
-          document.getElementById("sync-pill").textContent = "مباشر • Firebase";
-          const merged = { guardsMeta, ratings, blacklist };
-          writeLocal(merged);
-          return merged;
-        } catch (_) {
-          document.getElementById("sync-pill").textContent = "محلي";
-          return local;
-        }
+          const cached = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (cached) state = cached;
+        } catch (_) {}
+        pill.textContent = "محلي / تحقق من Rules";
+        render();
       }
 
       function formatTitle(name, nick) {
@@ -475,61 +442,72 @@
       }
 
       function render() {
-        const { guardsMeta = {}, ratings = [], blacklist = [] } = state;
-        const blSet = new Set(
-          blacklist.map((x) => (typeof x === "string" ? x : x?.name || "")).map((s) => s.trim().toLowerCase())
-        );
-
         const map = new Map();
-        for (const g of SEED_GUARDS) {
-          map.set(g.name, { ...g, sum: 0, count: 0, lastTower: "—", lastDate: "" });
-        }
-
-        for (const [key, meta] of Object.entries(guardsMeta)) {
-          if (!meta || typeof meta !== "object") continue;
-          const name = String(meta.name || key).trim();
-          const cur = map.get(name) || { name, nickname: "—", childrenCount: "—", shift: "فريق الحراسة", sum: 0, count: 0, lastTower: "—", lastDate: "" };
-          if (meta.nickname) cur.nickname = String(meta.nickname).trim();
-          if (meta.childrenCount !== undefined && meta.childrenCount !== "") cur.childrenCount = String(meta.childrenCount);
-          if (meta.shift) cur.shift = String(meta.shift);
-          map.set(name, cur);
+        for (const g of state.guards) {
+          map.set(g.name, {
+            name: g.name,
+            nickname: g.nickname || "—",
+            childrenCount: g.childrenCount ?? "—",
+            shift: g.shift || "فريق الحراسة",
+            sum: g.avg && g.count ? g.avg * g.count : 0,
+            count: g.count || 0,
+            lastTower: "—",
+            lastDate: ""
+          });
         }
 
         let overallSum = 0;
+        let overallCount = 0;
         let latestDate = "";
 
-        for (const r of ratings) {
-          const name = String(r.guard || r.guardName || "").trim();
+        for (const r of state.ratings) {
+          const name = String(r.guard || r.guardName || r.name || "").trim();
           if (!name) continue;
-          const vals = [r.cleanliness, r.security, r.response, r.behavior].map(Number).filter((n) => Number.isFinite(n) && n > 0);
-          const avg = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 5;
+          const parts = [r.cleanliness, r.security, r.response, r.behavior, r.rating, r.score]
+            .map(Number).filter((n) => Number.isFinite(n) && n > 0);
+          const avg = parts.length ? parts.reduce((a, b) => a + b, 0) / parts.length : 5;
           overallSum += avg;
+          overallCount += 1;
 
-          const cur = map.get(name) || { name, nickname: "—", childrenCount: "—", shift: "فريق الحراسة", sum: 0, count: 0, lastTower: "—", lastDate: "" };
+          const cur = map.get(name) || {
+            name, nickname: "—", childrenCount: "—", shift: "فريق الحراسة", sum: 0, count: 0, lastTower: "—", lastDate: ""
+          };
           if (r.nickname) cur.nickname = String(r.nickname).trim();
           if (r.childrenCount !== undefined && r.childrenCount !== "") cur.childrenCount = String(r.childrenCount);
-          if (r.tower) cur.lastTower = String(r.tower).trim();
-          if (r.createdAt) {
-            cur.lastDate = r.createdAt;
-            if (!latestDate || r.createdAt > latestDate) latestDate = r.createdAt;
+          if (r.tower || r.building) cur.lastTower = String(r.tower || r.building).trim();
+          const dt = r.createdAt || r.date || "";
+          if (dt) {
+            cur.lastDate = dt;
+            if (!latestDate || dt > latestDate) latestDate = dt;
           }
           cur.sum += avg;
           cur.count += 1;
           map.set(name, cur);
         }
 
+        const blNames = new Set(
+          state.blacklist.map((b) => String(typeof b === "string" ? b : (b.name || "")).trim().toLowerCase())
+        );
+
         const guards = Array.from(map.values()).map((g) => ({
           ...g,
           avg: g.count ? g.sum / g.count : 0,
-          isBlacklisted: blSet.has(g.name.toLowerCase())
+          isBlacklisted: blNames.has(g.name.toLowerCase())
         }));
 
+        // تعبئة قائمة اختيار الحارس في الفورم
+        const selectEl = document.getElementById("guard-select");
+        const prevVal = selectEl.value;
+        const options = guards.length ? guards.map((g) => g.name) : ["لطفي أمين عبد المولى علي", "محمود ضاحي أحمد خلف"];
+        selectEl.innerHTML = options.map((n) => `<option value="${n}">${n}</option>`).join("");
+        if (prevVal && options.includes(prevVal)) selectEl.value = prevVal;
+
         const warningsCount = guards.filter((g) => g.count > 0 && g.avg < 3).length;
-        document.getElementById("stat-avg").textContent = ratings.length ? (overallSum / ratings.length).toFixed(1) : "—";
+        document.getElementById("stat-avg").textContent = overallCount ? (overallSum / overallCount).toFixed(1) : "—";
         document.getElementById("stat-guards").textContent = guards.length;
         document.getElementById("stat-warnings").textContent = warningsCount;
-        document.getElementById("stat-blacklist").textContent = blacklist.length;
-        document.getElementById("total-ratings-lbl").textContent = `${ratings.length} تقييم`;
+        document.getElementById("stat-blacklist").textContent = state.blacklist.length;
+        document.getElementById("total-ratings-lbl").textContent = `${overallCount} تقييم`;
 
         const star = guards
           .filter((g) => g.count > 0 && !g.isBlacklisted)
@@ -571,16 +549,16 @@
                 </article>
               `;
             }).join("")
-          : '<div class="guard-meta">لا توجد بطاقات مطابقة.</div>';
+          : '<div class="guard-meta">لا توجد بيانات حراس في هذا الفلتر.</div>';
 
         document.getElementById("bl-updated").textContent = `آخر تحديث: ${latestDate ? new Date(latestDate).toLocaleDateString("ar-EG") : "—"}`;
-        document.getElementById("blacklist-list").innerHTML = blacklist.length
-          ? blacklist.map((item) => {
-              const name = typeof item === "string" ? item : (item.name || "اسم مستبعد");
-              const reason = typeof item === "object" && item.reason ? item.reason : "مستبعد بقرار الإدارة";
+        document.getElementById("blacklist-list").innerHTML = state.blacklist.length
+          ? state.blacklist.map((b) => {
+              const name = typeof b === "string" ? b : (b.name || "اسم مستبعد");
+              const reason = typeof b === "object" && b.reason ? b.reason : "مستبعد بقرار الإدارة";
               return `<div class="bl-item"><span class="bl-name">${name}</span><span class="bl-reason">${reason}</span></div>`;
             }).join("")
-          : '<div class="guard-meta">لا توجد أسماء مدرجة في القائمة السوداء حالياً.</div>';
+          : '<div class="guard-meta">لا توجد أسماء في القائمة السوداء حالياً.</div>';
       }
 
       document.querySelectorAll(".chip").forEach((chip) => {
@@ -608,31 +586,29 @@
           createdAt: new Date().toISOString()
         };
 
-        state = { ...state, ratings: [...state.ratings, entry] };
-        writeLocal(state);
-        render();
-
-        if (FIREBASE_DB_URL) {
-          try {
-            await fetch(`${FIREBASE_DB_URL}/ratings.json`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(entry)
-            });
-          } catch (_) {}
+        try {
+          const res = await fetch(`${DB_URL}/ratings.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(entry)
+          });
+          if (!res.ok) throw new Error("Write failed");
+          document.getElementById("form-status").textContent = "تم إرسال التقييم وحفظه في Firebase.";
+          await loadFromFirebase();
+        } catch (_) {
+          state.ratings.push(entry);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          document.getElementById("form-status").textContent = "تم الحفظ محلياً (تحقق من صلاحيات الكتابة في Firebase Rules).";
+          render();
         }
 
-        document.getElementById("form-status").textContent = "تم إرسال التقييم بالنجوم وتحديث اللوحة.";
         this.reset();
         scores.cleanliness = 5; scores.security = 5; scores.response = 5; scores.behavior = 5;
         paintPickers();
       });
 
       initStarPickers();
-      loadState().then((loaded) => {
-        state = loaded;
-        render();
-      });
+      loadFromFirebase();
     })();
   </script>
 </body>
