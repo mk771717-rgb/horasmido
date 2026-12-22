@@ -162,6 +162,17 @@
     }
     .pill-pending { background: var(--warn-bg); color: var(--warn-ink); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .pill-ok { background: var(--mint); color: var(--emerald); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .crit-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px;
+      margin-top: 9px;
+    }
+    .crit-item {
+      background: var(--surface-2); border: 1px solid var(--line);
+      border-radius: 12px; padding: 7px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 12px; font-weight: 800;
+    }
+    .crit-val { color: var(--emerald); }
     .quote {
       background: var(--surface-2); border-right: 3px solid var(--emerald-2);
       border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 13px; color: #223832;
@@ -347,7 +358,7 @@
     <section id="view-reviews" class="hidden">
       <div class="section-head">
         <h3><svg class="ico"><use href="#i-check"/></svg> مراجعة تقييمات السكان</h3>
-        <span class="g-meta">الاسم والهاتف يظهران هنا فقط</span>
+        <span class="g-meta">البرج يظهر كـ «ساكن برج ...» والهاتف هنا فقط</span>
       </div>
       <div id="reviewsBox"></div>
     </section>
@@ -386,6 +397,7 @@
         </div>
         <div><label>تاريخ التعيين</label><input type="date" id="gStart" /></div>
         <div><label>الإجازة الأسبوعية</label><input id="gOff" placeholder="الجمعة" /></div>
+        <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" placeholder="0" /></div>
         <div><label>الرقم القومي (سري)</label><input id="gNationalId" placeholder="14 رقم" /></div>
         <div><label>الهاتف / الطوارئ (سري)</label><input id="gPhone" placeholder="01xxxxxxxxx" /></div>
         <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
@@ -460,6 +472,16 @@
       if (!d) return "—";
       const parts = String(d).split("-");
       return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : d;
+    }
+
+    function formatResidentLabel(pr, r) {
+      const rawTower = String((pr && pr.tower) || (r && r.tower) || "").trim();
+      const towerLabel = rawTower
+        ? (/^(برج|عمارة)/i.test(rawTower) ? rawTower : `برج ${rawTower}`)
+        : "";
+      const displayName = towerLabel ? `ساكن ${towerLabel}` : "مقيم بأبراج ميدو";
+      const locTxt = [rawTower, (pr && pr.unit) || (r && r.unit)].filter(Boolean).join(" • ") || "اتحاد ابراج ميدو";
+      return { displayName, locTxt };
     }
 
     function checkAdminPass() {
@@ -557,6 +579,7 @@
             <td>${g.status === "blacklisted" ? "بلاك ليست" : "نشط"}</td>
             <td>${esc(formatDate(g.startDate))}</td>
             <td>${esc(g.dayOff || "")}</td>
+            <td>${Number(g.children ?? 0)}</td>
             <td>${esc(g.perks || "")}</td>
             <td>${esc(g.blackReason || "")}</td>
             <td>${Number(g.avgRating || 0)}</td>
@@ -571,17 +594,23 @@
       const revRows = Object.entries(reviews || {}).map(([rid, r]) => {
         const g = pubGuards[r.guardId] || {};
         const pr = privReviews[rid] || {};
+        const c = r.criteria || {};
+        const { displayName } = formatResidentLabel(pr, r);
         const dt = r.createdAt ? new Date(r.createdAt).toLocaleString("ar-EG") : "";
         return `
           <tr>
             <td>${esc(rid)}</td>
             <td>${esc(g.name || "")}</td>
             <td>${esc(g.nickname || "")}</td>
-            <td>${esc(pr.residentName || r.residentName || "")}</td>
+            <td>${esc(displayName)}</td>
             <td>${esc(pr.phone || "")}</td>
             <td>${esc(pr.tower || r.tower || "")}</td>
             <td>${esc(pr.unit || r.unit || "")}</td>
             <td>${Number(r.overall || 0)}</td>
+            <td>${esc(c.c1 ?? "")}</td>
+            <td>${esc(c.c2 ?? "")}</td>
+            <td>${esc(c.c3 ?? "")}</td>
+            <td>${esc(c.c4 ?? "")}</td>
             <td>${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</td>
             <td>${esc(r.note || "")}</td>
             <td>${esc(dt)}</td>
@@ -606,22 +635,23 @@
             <thead>
               <tr>
                 <th>المعرف</th><th>الاسم الكامل</th><th>اسم الشهرة</th><th>العمارة / البرج</th><th>الحالة</th>
-                <th>تاريخ التعيين</th><th>الإجازة</th><th>المميزات</th><th>سبب البلاك ليست</th>
+                <th>تاريخ التعيين</th><th>الإجازة</th><th>عدد الأبناء</th><th>المميزات</th><th>سبب البلاك ليست</th>
                 <th>المتوسط</th><th>عدد التقييمات</th><th>الرقم القومي (سري)</th><th>الهاتف (سري)</th><th>صور البطاقة</th>
               </tr>
             </thead>
-            <tbody>${guardRows || `<tr><td colspan="14">لا توجد بيانات</td></tr>`}</tbody>
+            <tbody>${guardRows || `<tr><td colspan="15">لا توجد بيانات</td></tr>`}</tbody>
           </table>
 
           <h3>باك أب تقييمات السكان</h3>
           <table>
             <thead>
               <tr>
-                <th>رقم التقييم</th><th>الحارس</th><th>اسم الشهرة</th><th>اسم الساكن (سري)</th><th>هاتف الساكن (سري)</th>
-                <th>البرج</th><th>الشقة</th><th>التقييم</th><th>الحالة</th><th>الملاحظة</th><th>التاريخ</th>
+                <th>رقم التقييم</th><th>الحارس</th><th>اسم الشهرة</th><th>مُقيّم التقييم</th><th>هاتف الساكن (سري)</th>
+                <th>البرج</th><th>الشقة</th><th>التقييم</th><th>النظافة</th><th>الأمان</th><th>الاستجابة</th><th>التعامل</th>
+                <th>الحالة</th><th>الملاحظة</th><th>التاريخ</th>
               </tr>
             </thead>
-            <tbody>${revRows || `<tr><td colspan="11">لا توجد تقييمات</td></tr>`}</tbody>
+            <tbody>${revRows || `<tr><td colspan="15">لا توجد تقييمات</td></tr>`}</tbody>
           </table>
         </body>
         </html>
@@ -683,12 +713,13 @@
       if (!checkAdminPass()) return;
       $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = []; existingIdImgs = [];
       $("gAvatarPrev").classList.add("hidden");
+      $("gChildren").value = 0;
       $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
         $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || "";
         $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || "";
-        $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gPerks").value = p.perks || "";
+        $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
         avatarB64 = p.avatar || ""; existingIdImgs = Array.isArray(pr.idImages) ? pr.idImages : [];
         if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); }
@@ -713,11 +744,12 @@
       const ep = pubGuards[id] || {}, er = privGuards[id] || {};
       const status = $("gStatus").value;
       const finalIdImgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
+      const childrenCount = Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0);
       await Promise.all([
         db.ref(`public_guards/${id}`).set({
           id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(),
           status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "",
-          startDate: $("gStart").value || "", dayOff: $("gOff").value.trim(), perks: $("gPerks").value.trim(),
+          startDate: $("gStart").value || "", dayOff: $("gOff").value.trim(), children: childrenCount, perks: $("gPerks").value.trim(),
           avatar: avatarB64 || ep.avatar || "", avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0,
           updatedAt: Date.now()
         }),
@@ -796,6 +828,7 @@
             </div>
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
+              <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
               <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
             <div class="stars-box">
@@ -820,9 +853,20 @@
         const gName = gObj.name || "حارس";
         const gNick = gObj.nickname ? ` (${gObj.nickname})` : "";
         const pr = privReviews[r.id] || {};
-        const displayName = pr.residentName || r.residentName || "ساكن";
-        const locTxt = [pr.tower || r.tower, pr.unit || r.unit].filter(Boolean).join(" • ");
+        const { displayName, locTxt } = formatResidentLabel(pr, r);
         const phoneBtn = pr.phone ? `<a class="btn btn-soft" href="tel:${esc(pr.phone)}"><svg class="ico"><use href="#i-phone"/></svg> ${esc(pr.phone)}</a>` : "";
+        const c = r.criteria || {};
+        const critList = [
+          ["النظافة", c.c1],
+          ["الأمان", c.c2],
+          ["الاستجابة", c.c3],
+          ["التعامل", c.c4]
+        ].filter(([, v]) => v !== undefined && v !== null && v !== "");
+        const critHtml = critList.length
+          ? `<div class="crit-grid">${critList.map(([lbl, val]) =>
+              `<div class="crit-item"><span>${lbl}</span><span class="crit-val">${Number(val)} / 5</span></div>`
+            ).join("")}</div>`
+          : "";
         return `
           <div class="rev-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -833,8 +877,9 @@
               <span class="g-meta">لـ: <strong>${esc(gName + gNick)}</strong></span>
               ${renderStars(r.overall)}
             </div>
+            ${critHtml}
             ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
-            <div class="g-actions">
+            <div class="g-actions" style="margin-top:8px;">
               ${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')"><svg class="ico"><use href="#i-check"/></svg> اعتماد ونشر</button>` : ""}
               ${phoneBtn}
               <button class="btn btn-danger" onclick="rejectRev('${r.id}','${r.guardId}')"><svg class="ico"><use href="#i-trash"/></svg> رفض / حذف</button>
@@ -858,4 +903,4 @@
     db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
   </script>
 </body>
-</html>
+</html>او
