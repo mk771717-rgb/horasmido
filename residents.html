@@ -147,6 +147,10 @@
       width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-radius: 14px;
       font-family: inherit; font-size: 14.5px; background: var(--surface-2); color: var(--ink);
     }
+    .hint-box {
+      background: var(--mint); color: var(--emerald); border: 1px solid rgba(11, 110, 86, 0.16);
+      border-radius: 14px; padding: 10px 13px; font-size: 12.5px; font-weight: 700; margin-bottom: 12px;
+    }
     .star-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--surface-2); border: 1px solid var(--line); border-radius: 15px;
@@ -164,7 +168,9 @@
       color: #fff; font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
       box-shadow: 0 10px 22px rgba(11, 110, 86, 0.22);
     }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
     .status { margin-top: 10px; font-size: 13.5px; font-weight: 800; color: var(--emerald); min-height: 22px; }
+    .status.error { color: var(--danger); }
 
     .bottom-nav {
       position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
@@ -190,7 +196,7 @@
       <div class="logo" aria-hidden="true">🛡️</div>
       <div>
         <h1>اتحاد أبراج ميدو</h1>
-        <p>بوابة السكان • خصوصية كاملة بدون أرقام شقق</p>
+        <p>بوابة السكان • تصويت واحد لكل ساكن شهرياً</p>
       </div>
     </div>
     <span id="sync-pill" class="live-badge"><span class="dot-live"></span><span>مباشر</span></span>
@@ -248,6 +254,9 @@
           <h3>⭐ إرسال تقييم بالنجوم</h3>
           <span id="total-reviews" class="guard-meta">0 تقييم</span>
         </div>
+        <div class="hint-box">
+          مسموح بتقييم واحد فقط لكل حارس خلال الشهر الحالي — لو الاسم أو رقم التليفون أو رقم الشقة صوّت قبل كده لنفس الحارس الشهر ده هيتم رفض التصويت.
+        </div>
         <form id="rating-form">
           <div class="grid-2">
             <div class="field">
@@ -255,19 +264,37 @@
               <select id="guard-select" required></select>
             </div>
             <div class="field">
-              <label for="tower-input">البرج / العمارة (بدون رقم الشقة)</label>
+              <label for="resident-name">اسم الساكن</label>
+              <input id="resident-name" type="text" placeholder="مثال: محمد خالد" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="resident-phone">رقم التليفون</label>
+              <input id="resident-phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required />
+            </div>
+            <div class="field">
+              <label for="tower-input">العمارة / البرج</label>
               <input id="tower-input" type="text" placeholder="مثال: برج الكوثر" required />
             </div>
           </div>
+
+          <div class="field">
+            <label for="apt-input">رقم الشقة</label>
+            <input id="apt-input" type="text" placeholder="مثال: 402" required />
+          </div>
+
           <div class="star-row"><span>النظافة</span><div class="star-picker" data-k="cleanliness"></div></div>
           <div class="star-row"><span>الأمان</span><div class="star-picker" data-k="security"></div></div>
           <div class="star-row"><span>الاستجابة</span><div class="star-picker" data-k="response"></div></div>
           <div class="star-row"><span>التعامل</span><div class="star-picker" data-k="behavior"></div></div>
+
           <div class="field">
             <label for="notes">ملاحظات عامة (اختياري)</label>
             <textarea id="notes" rows="2" placeholder="اكتب ملاحظتك باختصار..."></textarea>
           </div>
-          <button type="submit" class="btn-primary">إرسال التقييم</button>
+          <button id="submit-btn" type="submit" class="btn-primary">إرسال التقييم</button>
           <div id="form-status" class="status"></div>
         </form>
       </div>
@@ -367,12 +394,51 @@
       function parseDateValue(dt) {
         if (dt === undefined || dt === null || dt === "") return null;
         if (typeof dt === "number" || /^\d+$/.test(String(dt))) {
-          const n = Number(dt);
-          const d = new Date(n);
+          const d = new Date(Number(dt));
           return Number.isNaN(d.getTime()) ? null : d;
         }
         const d = new Date(String(dt));
         return Number.isNaN(d.getTime()) ? null : d;
+      }
+
+      function currentMonthKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        return `${y}-${m}`;
+      }
+
+      function normalizeName(v) {
+        return String(v || "")
+          .trim()
+          .toLowerCase()
+          .replace(/[أإآ]/g, "ا")
+          .replace(/ة/g, "ه")
+          .replace(/ى/g, "ي")
+          .replace(/\s+/g, " ");
+      }
+
+      function normalizePhone(v) {
+        return String(v || "").replace(/\D+/g, "");
+      }
+
+      function normalizeUnit(tower, apt) {
+        return `${normalizeName(tower)}#${normalizeName(apt).replace(/\s+/g, "")}`;
+      }
+
+      function hashKey(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return `k_${(h >>> 0).toString(36)}`;
+      }
+
+      function setStatus(msg, isError) {
+        const el = document.getElementById("form-status");
+        el.textContent = msg;
+        el.classList.toggle("error", Boolean(isError));
       }
 
       async function loadData() {
@@ -525,34 +591,85 @@
 
       document.getElementById("rating-form").addEventListener("submit", async function (e) {
         e.preventDefault();
+        const btn = document.getElementById("submit-btn");
         const guardId = document.getElementById("guard-select").value;
-        const overall = Number(((rates.cleanliness + rates.security + rates.response + rates.behavior) / 4).toFixed(1));
-        const payload = {
-          guardId,
-          tower: document.getElementById("tower-input").value.trim(),
-          cleanliness: rates.cleanliness,
-          security: rates.security,
-          response: rates.response,
-          behavior: rates.behavior,
-          overall,
-          status: "approved",
-          note: document.getElementById("notes").value.trim(),
-          createdAt: Date.now()
-        };
+        const residentName = document.getElementById("resident-name").value.trim();
+        const phoneNorm = normalizePhone(document.getElementById("resident-phone").value);
+        const tower = document.getElementById("tower-input").value.trim();
+        const apt = document.getElementById("apt-input").value.trim();
+
+        if (!residentName || phoneNorm.length < 8 || !tower || !apt) {
+          setStatus("من فضلك أدخل الاسم ورقم التليفون والعمارة ورقم الشقة بشكل صحيح.", true);
+          return;
+        }
+
+        const month = currentMonthKey();
+        const nameKey = hashKey(`${guardId}|name|${normalizeName(residentName)}`);
+        const phoneKey = hashKey(`${guardId}|phone|${phoneNorm}`);
+        const unitKey = hashKey(`${guardId}|unit|${normalizeUnit(tower, apt)}`);
+
+        btn.disabled = true;
+        setStatus("جاري التحقق من عدم تكرار التصويت هذا الشهر...", false);
+
         try {
+          const [nameCheck, phoneCheck, unitCheck] = await Promise.all([
+            fetchPath(`resident_votes_monthly/${month}/${nameKey}`),
+            fetchPath(`resident_votes_monthly/${month}/${phoneKey}`),
+            fetchPath(`resident_votes_monthly/${month}/${unitKey}`)
+          ]);
+
+          if (nameCheck || phoneCheck || unitCheck) {
+            setStatus("تم تسجيل تقييم لهذا الحارس بالفعل هذا الشهر (بالاسم أو التليفون أو الشقة).", true);
+            btn.disabled = false;
+            return;
+          }
+
+          const voteRecord = { guardId, month, createdAt: Date.now() };
+          await Promise.all([
+            fetch(`${DB_URL}/resident_votes_monthly/${month}/${nameKey}.json`, {
+              method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(voteRecord)
+            }),
+            fetch(`${DB_URL}/resident_votes_monthly/${month}/${phoneKey}.json`, {
+              method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(voteRecord)
+            }),
+            fetch(`${DB_URL}/resident_votes_monthly/${month}/${unitKey}.json`, {
+              method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(voteRecord)
+            })
+          ]);
+
+          const overall = Number(((rates.cleanliness + rates.security + rates.response + rates.behavior) / 4).toFixed(1));
+          const payload = {
+            guardId,
+            residentName,
+            residentPhone: phoneNorm,
+            tower,
+            apartment: apt,
+            cleanliness: rates.cleanliness,
+            security: rates.security,
+            response: rates.response,
+            behavior: rates.behavior,
+            overall,
+            status: "approved",
+            note: document.getElementById("notes").value.trim(),
+            createdAt: Date.now()
+          };
+
           const res = await fetch(`${DB_URL}/reviews.json`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
           if (!res.ok) throw new Error();
-          document.getElementById("form-status").textContent = "تم إرسال التقييم وتحديث اللوحة.";
+
+          setStatus("تم إرسال التقييم وتسجيل منعه لباقي الشهر.", false);
           this.reset();
           rates.cleanliness = 5; rates.security = 5; rates.response = 5; rates.behavior = 5;
           paintStars();
           await loadData();
         } catch (_) {
-          document.getElementById("form-status").textContent = "تعذر الحفظ في Firebase.";
+          setStatus("تعذر الحفظ أو التحقق في Firebase.", true);
+        } finally {
+          btn.disabled = false;
         }
       });
 
