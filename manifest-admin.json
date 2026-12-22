@@ -1,19 +1,8 @@
-{
-  "name": "اتحاد ابراج ميدو — رئيس الاتحاد",
-  "short_name": "رئيس الاتحاد",
-  "description": "لوحة إدارة الحراس واعتماد تقييمات السكان باتحاد ابراج ميدو",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#073f32",
-  "theme_color": "#0b6e56",
-  "orientation": "portrait",
-  "scope": "./",
   "icons": [
     {
-      "src": "./icon-admin.png",
+      "src": "./icon-admin.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
-}
