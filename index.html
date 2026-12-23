@@ -38,8 +38,8 @@
       color: var(--ink);
       padding-bottom: 112px;
     }
-    .ico { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .ico-lg { width: 22px; height: 22px; flex-shrink: 0; }
+    .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ico-lg { width: 20px; height: 20px; flex-shrink: 0; }
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: rgba(255, 255, 255, 0.9);
@@ -69,38 +69,95 @@
     .hero {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
-      color: #fff; border-radius: 26px; padding: 22px; box-shadow: var(--shadow-md);
-      margin-bottom: 16px;
+      color: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
     }
     .hero::after {
-      content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      content: ""; position: absolute; width: 200px; height: 200px; border-radius: 50%;
       background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none;
     }
-    .hero-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; flex-wrap: wrap; position: relative; z-index: 1; }
-    .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hero-tag { font-size: 12px; opacity: 0.85; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
-    .hero h2 { margin: 4px 0 6px; font-size: 22px; font-weight: 900; }
-    .hero p { margin: 0; font-size: 13px; opacity: 0.9; max-width: 500px; }
-    .btn-white {
-      background: #fff; color: #073f32; border: 0; border-radius: 14px;
-      padding: 11px 16px; font-family: inherit; font-weight: 800; font-size: 13px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    .hero-grid { display: flex; flex-direction: column; gap: 11px; position: relative; z-index: 1; }
+    .hero-top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .hero-tag { font-size: 11.5px; opacity: 0.88; font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+    .month-select {
+      width: auto; min-width: 155px;
+      background: rgba(255, 255, 255, 0.18); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      border-radius: 11px; padding: 5px 10px;
+      font-family: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
     }
-    .btn-ghost-white {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 14px; padding: 11px 14px; font-family: inherit; font-weight: 800; font-size: 13px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+    .month-select option { color: var(--ink); background: #fff; }
+    .hero h2 { margin: 2px 0 4px; font-size: 20px; font-weight: 900; }
+    .hero p { margin: 0; font-size: 12.5px; opacity: 0.9; line-height: 1.45; }
+
+    .hero-star {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px; padding: 7px 11px; min-width: 0;
+    }
+    .hero-star-trophy {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: rgba(255, 214, 92, 0.24); color: #ffd966;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hero-star-body { min-width: 0; flex: 1; }
+    .hero-star-line { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .hero-star-lbl { font-size: 10.5px; opacity: 0.9; font-weight: 800; flex-shrink: 0; }
+    .hero-star-val {
+      font-size: 12.5px; font-weight: 900;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-star-meta {
+      font-size: 10.5px; opacity: 0.82; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-star-score {
+      background: #fff3c4; color: #7a4b00; flex-shrink: 0;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;
     }
 
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-    @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .hero-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .btn-ghost-white {
+      background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 12px; padding: 8px 12px; font-family: inherit; font-weight: 800; font-size: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-danger-white {
+      background: rgba(207, 59, 59, 0.28); color: #ffe8e8; border: 1px solid rgba(255, 200, 200, 0.35);
+      border-radius: 12px; padding: 8px 13px; font-family: inherit; font-weight: 800; font-size: 12px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    .archive-banner {
+      background: var(--warn-bg); color: var(--warn-ink);
+      border: 1px solid rgba(156, 98, 0, 0.25); border-radius: 16px;
+      padding: 10px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 12.5px; font-weight: 800;
+    }
+
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
       padding: 14px 10px; text-align: center; box-shadow: var(--shadow-sm);
     }
     .kpi .val { font-size: 22px; font-weight: 900; line-height: 1.1; }
     .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-top: 4px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .kpi-btn {
+      border: 0; font-family: inherit; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      min-height: 76px; transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .kpi-btn:active { transform: scale(0.98); }
+    .kpi-add {
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-2));
+      color: #fff; box-shadow: 0 10px 20px rgba(11, 110, 86, 0.2);
+    }
+    .kpi-backup {
+      background: var(--mint); color: var(--emerald);
+      border: 1px solid rgba(11, 110, 86, 0.22);
+    }
 
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .section-head h3 { margin: 0; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; }
@@ -242,6 +299,7 @@
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
     <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></symbol>
@@ -277,23 +335,52 @@
     <section id="view-guards">
       <div class="hero">
         <div class="hero-grid">
-          <div>
+          <div class="hero-top-row">
             <div class="hero-tag"><svg class="ico"><use href="#i-lock"/></svg> محمية بكلمة مرور للإدارة</div>
-            <h2>ملفات الحراس والاعتماد</h2>
-            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية، مع إمكانية عرض وتحميل صور البطاقة (وش وضهر) وأخذ باك أب Excel.</p>
+            <select class="month-select" id="monthPicker" onchange="setMonthView(this.value)" title="اختر شهر التقييم">
+              <option value="current">الشهر الحالي</option>
+            </select>
           </div>
+          <div>
+            <h2>ملفات الحراس والاعتماد</h2>
+            <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية مع إمكانية عرض وتحميل صور البطاقة (وش وضهر).</p>
+          </div>
+
+          <div class="hero-star" id="heroStarBox">
+            <div class="hero-star-trophy"><svg class="ico"><use href="#i-trophy"/></svg></div>
+            <div class="hero-star-body">
+              <div class="hero-star-line">
+                <span class="hero-star-lbl">نجم الشهر:</span>
+                <span class="hero-star-val" id="admSomName">بانتظار التقييمات</span>
+              </div>
+              <div class="hero-star-meta" id="admSomMeta">—</div>
+            </div>
+            <span class="hero-star-score" id="admSomScore">0.0 / 5</span>
+          </div>
+
           <div class="hero-actions">
-            <button class="btn-ghost-white" type="button" onclick="exportExcelBackup()"><svg class="ico"><use href="#i-download"/></svg> باك أب Excel</button>
-            <button class="btn-white" type="button" onclick="openDrawer()"><svg class="ico"><use href="#i-plus"/></svg> إضافة حارس</button>
+            <button class="btn-ghost-white" type="button" onclick="exportSelectedMonthExcel()"><svg class="ico"><use href="#i-download"/></svg> Excel الشهر المحدد</button>
+            <button class="btn-danger-white" type="button" onclick="resetMonthlyReviews()"><svg class="ico"><use href="#i-trash"/></svg> أرشفة وتصفير الشهر</button>
           </div>
         </div>
+      </div>
+
+      <div class="archive-banner hidden" id="archiveBanner">
+        <span id="archiveBannerText">عرض أرشيف شهر سابق</span>
+        <button class="btn btn-soft btn-sm" type="button" onclick="setMonthView('current')">العودة للشهر الحالي</button>
       </div>
 
       <div class="kpis">
         <div class="kpi"><div class="val" id="kGuards">0</div><div class="lbl"><svg class="ico"><use href="#i-users"/></svg> الحراس</div></div>
         <div class="kpi"><div class="val" style="color:var(--emerald)" id="kAvg">0.0</div><div class="lbl"><svg class="ico"><use href="#i-star"/></svg> المتوسط</div></div>
-        <div class="kpi"><div class="val" style="color:var(--gold)" id="kWarn">0</div><div class="lbl"><svg class="ico"><use href="#i-warn"/></svg> تحذيرات</div></div>
-        <div class="kpi"><div class="val" style="color:var(--danger)" id="kBlack">0</div><div class="lbl"><svg class="ico"><use href="#i-ban"/></svg> بلاك ليست</div></div>
+        <button class="kpi kpi-btn kpi-add" type="button" onclick="openDrawer()">
+          <svg class="ico-lg"><use href="#i-plus"/></svg>
+          <span style="font-size:13.5px;font-weight:900;">إضافة حارس</span>
+        </button>
+        <button class="kpi kpi-btn kpi-backup" type="button" onclick="exportExcelBackup()">
+          <svg class="ico-lg"><use href="#i-download"/></svg>
+          <span style="font-size:13.5px;font-weight:900;">باك أب Excel</span>
+        </button>
       </div>
 
       <div>
@@ -306,6 +393,14 @@
           </div>
         </div>
         <div class="guards-grid" id="guardsGrid"></div>
+      </div>
+
+      <div id="archiveReviewsSection" class="hidden" style="margin-top:16px;">
+        <div class="section-head">
+          <h3><svg class="ico"><use href="#i-clock"/></svg> سجل تقييمات الشهر المؤرشف</h3>
+          <span class="g-meta" id="archiveReviewsCount">0 تقييم</span>
+        </div>
+        <div id="archiveReviewsList"></div>
       </div>
     </section>
 
@@ -501,7 +596,8 @@
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
-    let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {};
+    let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {}, reviewsArchive = {};
+    let selectedMonth = "current";
     let avatarB64 = "", gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all";
     let cIdFrontB64 = "", cIdBackB64 = "";
     let currentLightbox = { src: "", filename: "id-card.jpg" };
@@ -513,6 +609,19 @@
     };
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeFilePart = (s) => (String(s || "guard").trim().replace(/[\\/:*?"<>|]+/g, "_") || "guard");
+
+    function monthLabel(ym) {
+      const parts = String(ym || "").split("-");
+      if (parts.length !== 2) return ym;
+      const names = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+      const m = names[parseInt(parts[1], 10) - 1] || parts[1];
+      return `${m} ${parts[0]}`;
+    }
+
+    window.setMonthView = (val) => {
+      selectedMonth = val || "current";
+      render();
+    };
 
     function formatDate(d) {
       if (!d) return "—";
@@ -635,6 +744,14 @@
     function renderIdVault() { renderVault(getGuardSides(), "idVaultCount", "idVaultCards", "openLightbox", "downloadIdAt"); }
     function renderCandIdVault() { renderVault(getCandSides(), "cIdVaultCount", "cIdVaultCards", "openCandLightbox", "downloadCandIdAt"); }
 
+    function downloadXls(filename, htmlBody) {
+      const xls = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8" /></head><body dir="rtl">${htmlBody}</body></html>`;
+      const blob = new Blob(["\ufeff", xls], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+
     window.exportExcelBackup = () => {
       if (!checkAdminPass()) return;
       const guardRows = Object.values(pubGuards || {}).map((g) => {
@@ -652,15 +769,84 @@
           <td>${idCount ? `مرفق (${idCount} صور)` : "لا يوجد"}</td>
         </tr>`;
       }).join("");
-      const xlsHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8" /></head><body dir="rtl">
-        <h3>باك أب ملفات الحراس</h3>
-        <table border="1"><thead><tr><th>المعرف</th><th>الاسم</th><th>الشهرة</th><th>البرج</th><th>الحالة</th><th>التعيين</th><th>الإجازة</th><th>الأبناء</th><th>استعلام أمني</th><th>تحليل مخدرات</th><th>تاريخ التحليل</th><th>المدة</th><th>المميزات</th><th>البلاك ليست</th><th>المتوسط</th><th>التقييمات</th><th>القومي</th><th>الهاتف</th><th>البطاقة</th></tr></thead><tbody>${guardRows}</tbody></table>
-      </body></html>`;
-      const blob = new Blob(["\ufeff", xlsHtml], { type: "application/vnd.ms-excel;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = `mido-backup-${new Date().toISOString().slice(0,10)}.xls`;
-      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      downloadXls(
+        `mido-backup-${new Date().toISOString().slice(0,10)}.xls`,
+        `<h3>باك أب ملفات الحراس</h3><table border="1"><thead><tr><th>المعرف</th><th>الاسم</th><th>الشهرة</th><th>البرج</th><th>الحالة</th><th>التعيين</th><th>الإجازة</th><th>الأبناء</th><th>استعلام أمني</th><th>تحليل مخدرات</th><th>تاريخ التحليل</th><th>المدة</th><th>المميزات</th><th>البلاك ليست</th><th>المتوسط</th><th>التقييمات</th><th>القومي</th><th>الهاتف</th><th>البطاقة</th></tr></thead><tbody>${guardRows}</tbody></table>`
+      );
       toast("تم تحميل باك أب Excel");
+    };
+
+    window.exportSelectedMonthExcel = () => {
+      if (!checkAdminPass()) return;
+      if (selectedMonth === "current") {
+        const now = new Date();
+        const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+        const rows = Object.entries(reviews || {}).map(([id, r]) => {
+          const g = pubGuards[r.guardId] || {};
+          return `<tr><td>${esc(id)}</td><td>${esc(g.name || r.guardId)}</td><td>${esc(r.overall || 0)}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`;
+        }).join("");
+        downloadXls(`mido-reviews-${ym}.xls`, `<h3>تقييمات ${monthLabel(ym)}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>التقييم</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
+        toast(`تم تصدير Excel لشهر ${monthLabel(ym)}`);
+        return;
+      }
+      const arc = reviewsArchive[selectedMonth];
+      if (!arc) return toast("لا توجد بيانات لهذا الشهر");
+      const list = Object.entries(arc.reviews || {});
+      const rows = list.map(([id, r]) => `<tr><td>${esc(id)}</td><td>${esc(r.guardName || r.guardId || "")}</td><td>${esc(r.overall || 0)}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
+      downloadXls(`mido-archive-${selectedMonth}.xls`, `<h3>أرشيف ${monthLabel(selectedMonth)} — نجم الشهر: ${esc(arc.starOfMonth?.name || "—")}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>التقييم</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
+      toast(`تم تصدير أرشيف ${monthLabel(selectedMonth)}`);
+    };
+
+    window.resetMonthlyReviews = async () => {
+      if (!checkAdminPass()) return;
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      if (!confirm(`سيتم حفظ أرشيف شهر ${monthLabel(ym)} داخل النظام وتصدير Excel ثم تصفير التقييمات الحالية. متأكد؟`)) return;
+
+      const list = Object.values(pubGuards || {});
+      const rated = list.filter((g) => Number(g.avgRating || 0) > 0);
+      const avgAll = rated.length ? Number((rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(2)) : 0;
+      const som = list
+        .filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0)
+        .sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0] || null;
+
+      const enrichedReviews = {};
+      Object.entries(reviews || {}).forEach(([id, r]) => {
+        const g = pubGuards[r.guardId] || {};
+        enrichedReviews[id] = { ...r, guardName: g.name || r.guardId || "حارس", building: g.building || "" };
+      });
+
+      await db.ref(`reviews_archive/${ym}`).set({
+        month: ym,
+        archivedAt: Date.now(),
+        avgRating: avgAll,
+        starOfMonth: som ? {
+          id: som.id,
+          name: som.name,
+          nickname: som.nickname || "",
+          building: som.building || "",
+          avgRating: Number(som.avgRating || 0),
+          approvedCount: Number(som.approvedCount || 0)
+        } : null,
+        reviews: enrichedReviews
+      });
+
+      const rows = Object.entries(enrichedReviews).map(([id, r]) => `<tr><td>${esc(id)}</td><td>${esc(r.guardName)}</td><td>${esc(r.overall || 0)}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
+      downloadXls(`mido-reviews-archive-${ym}.xls`, `<table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>التقييم</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
+
+      const updates = {};
+      Object.keys(pubGuards || {}).forEach((gid) => {
+        updates[`public_guards/${gid}/avgRating`] = 0;
+        updates[`public_guards/${gid}/approvedCount`] = 0;
+      });
+      await db.ref().update(updates);
+      await Promise.all([
+        db.ref("reviews").remove(),
+        db.ref("reviews_private").remove(),
+        db.ref(`resident_votes_monthly/${ym}`).remove()
+      ]);
+      selectedMonth = "current";
+      toast(`تم أرشفة وتصفير ${monthLabel(ym)}`);
     };
 
     window.setFilter = (f) => {
@@ -932,21 +1118,63 @@
       return "warn";
     }
 
+    function renderMonthPicker() {
+      const keys = Object.keys(reviewsArchive || {}).sort().reverse();
+      const picker = $("monthPicker");
+      picker.innerHTML = `<option value="current">الشهر الحالي</option>` + keys.map((k) => `<option value="${esc(k)}">${esc(monthLabel(k))}</option>`).join("");
+      if (selectedMonth !== "current" && !reviewsArchive[selectedMonth]) selectedMonth = "current";
+      picker.value = selectedMonth;
+    }
+
     function render() {
+      renderMonthPicker();
       const list = Object.values(pubGuards || {});
       const revs = Object.entries(reviews || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
       const pending = revs.filter((r) => r.status === "pending");
       const reqs = Object.entries(guardRequests || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
       const openReqs = reqs.filter((r) => r.status === "pending");
 
-      const warns = list.filter((g) => classify(g).isWarn).length;
-      const blacks = list.filter((g) => classify(g).isBlack).length;
-      const rated = list.filter((g) => Number(g.avgRating || 0) > 0);
+      const isArchive = selectedMonth !== "current" && reviewsArchive[selectedMonth];
+      const arc = isArchive ? reviewsArchive[selectedMonth] : null;
 
-      $("kGuards").textContent = list.length; $("kWarn").textContent = warns; $("kBlack").textContent = blacks;
-      $("kAvg").textContent = rated.length ? (rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(1) : "0.0";
+      $("archiveBanner").classList.toggle("hidden", !isArchive);
+      if (isArchive) $("archiveBannerText").textContent = `أنت تستعرض أرشيف شهر ${monthLabel(selectedMonth)} (للقراءة والتصدير فقط)`;
+
+      const rated = list.filter((g) => Number(g.avgRating || 0) > 0);
+      $("kGuards").textContent = list.length;
+      $("kAvg").textContent = isArchive
+        ? Number(arc.avgRating || 0).toFixed(1)
+        : (rated.length ? (rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(1) : "0.0");
+
       $("navPending").textContent = pending.length; $("navPending").classList.toggle("hidden", pending.length === 0);
       $("navReq").textContent = openReqs.length; $("navReq").classList.toggle("hidden", openReqs.length === 0);
+
+      if (isArchive) {
+        const somArc = arc.starOfMonth;
+        if (somArc) {
+          $("admSomName").textContent = `${somArc.name}${somArc.nickname ? ` (${somArc.nickname})` : ""}`;
+          $("admSomMeta").textContent = `${somArc.building || "—"} • ${somArc.approvedCount || 0} تقييم معتمد (${monthLabel(selectedMonth)})`;
+          $("admSomScore").textContent = `${Number(somArc.avgRating || 0).toFixed(1)} / 5`;
+        } else {
+          $("admSomName").textContent = "لا يوجد نجم مسجل";
+          $("admSomMeta").textContent = `أرشيف ${monthLabel(selectedMonth)}`;
+          $("admSomScore").textContent = "0.0 / 5";
+        }
+      } else {
+        const som = list
+          .filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0)
+          .sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
+
+        if (som) {
+          $("admSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`;
+          $("admSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`;
+          $("admSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`;
+        } else {
+          $("admSomName").textContent = "بانتظار التقييمات";
+          $("admSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر";
+          $("admSomScore").textContent = "0.0 / 5";
+        }
+      }
 
       const visible = list.filter((g) => {
         const { isBlack, isWarn } = classify(g);
@@ -990,6 +1218,20 @@
             </div>
           </div>`;
       }).join("") : `<div class="empty"><strong>لا يوجد حراس في هذا التصنيف</strong></div>`;
+
+      $("archiveReviewsSection").classList.toggle("hidden", !isArchive);
+      if (isArchive) {
+        const arcList = Object.entries(arc.reviews || {}).map(([id, r]) => ({ id, ...r }));
+        $("archiveReviewsCount").textContent = `${arcList.length} تقييم`;
+        $("archiveReviewsList").innerHTML = arcList.length ? arcList.map((r) => `
+          <div class="rev-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${esc(r.guardName || r.guardId || "حارس")}</strong>
+              <span class="pill-ok">${Number(r.overall || 0)}/5</span>
+            </div>
+            ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
+          </div>`).join("") : `<div class="empty"><div class="g-meta">لا توجد تقييمات محفوظة في هذا الشهر.</div></div>`;
+      }
 
       const candEntries = Object.entries(candidates || {});
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
@@ -1077,6 +1319,7 @@
     db.ref("private_guards").on("value", (s) => { privGuards = s.val() || {}; render(); });
     db.ref("reviews").on("value", (s) => { reviews = s.val() || {}; render(); });
     db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
+    db.ref("reviews_archive").on("value", (s) => { reviewsArchive = s.val() || {}; render(); });
     db.ref("guard_candidates").on("value", (s) => { candidates = s.val() || {}; render(); });
     db.ref("private_candidates").on("value", (s) => { privCandidates = s.val() || {}; render(); });
     db.ref("guard_requests").on("value", (s) => { guardRequests = s.val() || {}; render(); });
