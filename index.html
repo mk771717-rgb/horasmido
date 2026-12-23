@@ -129,6 +129,8 @@
     .g-meta { font-size: 12px; color: var(--muted); font-weight: 600; }
     .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
+    .meta-pill.ok { background: var(--mint); border-color: rgba(11,110,86,0.2); color: var(--emerald); }
+    .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
 
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
     .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
@@ -398,6 +400,24 @@
         <div><label>تاريخ التعيين</label><input type="date" id="gStart" /></div>
         <div><label>الإجازة الأسبوعية</label><input id="gOff" placeholder="الجمعة" /></div>
         <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" placeholder="0" /></div>
+        <div>
+          <label>الاستعلام الأمني</label>
+          <select id="gSecurityCheck">
+            <option value="لا">لا</option>
+            <option value="نعم">نعم</option>
+          </select>
+        </div>
+        <div>
+          <label>تحليل المخدرات</label>
+          <select id="gDrugTest">
+            <option value="لا">لا</option>
+            <option value="تم">تم</option>
+          </select>
+        </div>
+        <div class="hidden" id="drugDateBox">
+          <label>تاريخ آخر تحليل مخدرات</label>
+          <input type="date" id="gDrugTestDate" />
+        </div>
         <div><label>الرقم القومي (سري)</label><input id="gNationalId" placeholder="14 رقم" /></div>
         <div><label>الهاتف / الطوارئ (سري)</label><input id="gPhone" placeholder="01xxxxxxxxx" /></div>
         <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
@@ -473,6 +493,27 @@
       const parts = String(d).split("-");
       return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : d;
     }
+
+    function formatAgo(d) {
+      if (!d) return "";
+      const dt = new Date(String(d).trim());
+      if (Number.isNaN(dt.getTime())) return "";
+      const days = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
+      if (days === 0) return "من اليوم";
+      const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), rem = (days % 365) % 30;
+      const parts = [];
+      if (y) parts.push(y === 1 ? "سنة" : y === 2 ? "سنتان" : `${y} سنوات`);
+      if (m) parts.push(m === 1 ? "شهر" : m === 2 ? "شهران" : `${m} أشهر`);
+      if (!parts.length) parts.push(rem === 1 ? "يوم واحد" : `${rem} أيام`);
+      return `من ${parts.join(" و ")}`;
+    }
+
+    function syncDrugDateField() {
+      const isDone = $("gDrugTest").value === "تم";
+      $("drugDateBox").classList.toggle("hidden", !isDone);
+      if (!isDone) $("gDrugTestDate").value = "";
+    }
+    $("gDrugTest").addEventListener("change", syncDrugDateField);
 
     function formatResidentLabel(pr, r) {
       const rawTower = String((pr && pr.tower) || (r && r.tower) || "").trim();
@@ -570,6 +611,7 @@
       const guardRows = Object.values(pubGuards || {}).map((g) => {
         const pr = privGuards[g.id] || {};
         const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
+        const drugAgo = g.drugTest === "تم" && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
         return `
           <tr>
             <td>${esc(g.id)}</td>
@@ -580,6 +622,10 @@
             <td>${esc(formatDate(g.startDate))}</td>
             <td>${esc(g.dayOff || "")}</td>
             <td>${Number(g.children ?? 0)}</td>
+            <td>${esc(g.securityCheck || "لا")}</td>
+            <td>${esc(g.drugTest || "لا")}</td>
+            <td>${esc(g.drugTest === "تم" ? formatDate(g.drugTestDate) : "")}</td>
+            <td>${esc(drugAgo)}</td>
             <td>${esc(g.perks || "")}</td>
             <td>${esc(g.blackReason || "")}</td>
             <td>${Number(g.avgRating || 0)}</td>
@@ -635,11 +681,12 @@
             <thead>
               <tr>
                 <th>المعرف</th><th>الاسم الكامل</th><th>اسم الشهرة</th><th>العمارة / البرج</th><th>الحالة</th>
-                <th>تاريخ التعيين</th><th>الإجازة</th><th>عدد الأبناء</th><th>المميزات</th><th>سبب البلاك ليست</th>
+                <th>تاريخ التعيين</th><th>الإجازة</th><th>عدد الأبناء</th><th>الاستعلام الأمني</th><th>تحليل المخدرات</th>
+                <th>تاريخ آخر تحليل</th><th>مدة التحليل</th><th>المميزات</th><th>سبب البلاك ليست</th>
                 <th>المتوسط</th><th>عدد التقييمات</th><th>الرقم القومي (سري)</th><th>الهاتف (سري)</th><th>صور البطاقة</th>
               </tr>
             </thead>
-            <tbody>${guardRows || `<tr><td colspan="15">لا توجد بيانات</td></tr>`}</tbody>
+            <tbody>${guardRows || `<tr><td colspan="19">لا توجد بيانات</td></tr>`}</tbody>
           </table>
 
           <h3>باك أب تقييمات السكان</h3>
@@ -714,17 +761,24 @@
       $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = []; existingIdImgs = [];
       $("gAvatarPrev").classList.add("hidden");
       $("gChildren").value = 0;
+      $("gSecurityCheck").value = "لا";
+      $("gDrugTest").value = "لا";
+      $("gDrugTestDate").value = "";
       $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
         $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || "";
         $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || "";
         $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || "";
+        $("gSecurityCheck").value = p.securityCheck === "نعم" ? "نعم" : "لا";
+        $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا";
+        $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
         avatarB64 = p.avatar || ""; existingIdImgs = Array.isArray(pr.idImages) ? pr.idImages : [];
         if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); }
         $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
       }
+      syncDrugDateField();
       renderIdVault();
       $("drawerBackdrop").classList.remove("hidden");
     };
@@ -745,15 +799,21 @@
       const status = $("gStatus").value;
       const finalIdImgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
       const childrenCount = Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0);
+      const securityCheck = $("gSecurityCheck").value === "نعم" ? "نعم" : "لا";
+      const drugTest = $("gDrugTest").value === "تم" ? "تم" : "لا";
+      const drugTestDate = drugTest === "تم" ? ($("gDrugTestDate").value || "") : "";
+      const startDate = $("gStart").value || ep.startDate || "";
       await Promise.all([
-        db.ref(`public_guards/${id}`).set({
+        db.ref(`public_guards/${id}`).update({
           id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(),
           status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "",
-          startDate: $("gStart").value || "", dayOff: $("gOff").value.trim(), children: childrenCount, perks: $("gPerks").value.trim(),
+          startDate, dayOff: $("gOff").value.trim(), children: childrenCount,
+          securityCheck, drugTest, drugTestDate,
+          perks: $("gPerks").value.trim(),
           avatar: avatarB64 || ep.avatar || "", avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0,
           updatedAt: Date.now()
         }),
-        db.ref(`private_guards/${id}`).set({
+        db.ref(`private_guards/${id}`).update({
           nationalId: $("gNationalId").value.trim(), phone: $("gPhone").value.trim(),
           idImages: finalIdImgs.length ? finalIdImgs : (er.idImages || []), updatedAt: Date.now()
         })
@@ -812,6 +872,10 @@
         const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
         const { isBlack, isWarn } = classify(g);
         const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
+        const secOk = g.securityCheck === "نعم";
+        const drugDone = g.drugTest === "تم";
+        const drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
+        const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا";
         const banner = isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
           : isWarn
@@ -829,6 +893,8 @@
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
               <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
+              <span class="meta-pill ${secOk ? "ok" : "warn"}">استعلام أمني: ${esc(g.securityCheck || "لا")}</span>
+              <span class="meta-pill ${drugDone ? "ok" : "warn"}">تحليل مخدرات: ${esc(drugTxt)}</span>
               <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
             <div class="stars-box">
