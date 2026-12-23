@@ -119,6 +119,9 @@
       padding: 3px 9px; font-size: 11.5px; font-weight: 700; color: var(--ink);
     }
     .info-pill strong { color: var(--emerald); font-weight: 800; }
+    .info-pill.ok { background: var(--mint); border-color: rgba(11, 110, 86, 0.18); color: var(--emerald); }
+    .info-pill.warn { background: var(--warn-bg); border-color: rgba(156, 98, 0, 0.2); color: var(--warn-ink); }
+    .info-pill.warn strong { color: var(--warn-ink); }
     .guard-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
@@ -221,6 +224,7 @@
           <div class="hero-tag">⭐ نجم الشهر • <span id="som-badge">بانتظار التقييمات</span></div>
           <h2 id="som-name">لا توجد تقييمات بعد</h2>
           <p id="som-meta">البرج: — • الأبناء: — • التعيين: — • المدة: —</p>
+          <p id="som-checks">استعلام أمني: — • تحليل مخدرات: —</p>
         </div>
         <div class="hero-score">
           <div id="som-stars" class="hero-stars">☆☆☆☆☆</div>
@@ -414,7 +418,7 @@
         return Number.isNaN(d.getTime()) ? null : d;
       }
 
-      function formatTenure(dateObj) {
+      function formatDuration(dateObj, withAgo) {
         if (!dateObj) return "—";
         const now = new Date();
         const diffMs = now.getTime() - dateObj.getTime();
@@ -430,7 +434,12 @@
         if (parts.length === 0) {
           parts.push(days === 0 ? "أقل من يوم" : days === 1 ? "يوم واحد" : `${days} أيام`);
         }
-        return parts.join(" و ");
+        const txt = parts.join(" و ");
+        return withAgo ? `من ${txt}` : txt;
+      }
+
+      function formatTenure(dateObj) {
+        return formatDuration(dateObj, false);
       }
 
       function extractChildrenCount(g) {
@@ -441,6 +450,51 @@
           return Number.isFinite(n) ? n : String(val).trim();
         }
         return 0;
+      }
+
+      function parseSecurityCheck(g) {
+        const raw = g.securityCheck ?? g.securityClearance ?? g.securityInquiry ?? g.security_check;
+        if (typeof raw === "boolean") return { ok: raw, label: raw ? "نعم" : "لا" };
+        const s = String(raw ?? "").trim().toLowerCase();
+        if (!s) return { ok: false, label: "غير مسجل" };
+        if (["yes", "true", "done", "ok", "نعم", "تم", "مقبول"].includes(s)) return { ok: true, label: "نعم" };
+        if (["no", "false", "none", "لا", "لم يتم"].includes(s)) return { ok: false, label: "لا" };
+        return { ok: false, label: String(raw).trim() };
+      }
+
+      function parseDrugTest(g) {
+        const raw = g.drugTest ?? g.drugCheck ?? g.drugScreening ?? g.drug_test;
+        const dateObj = parseDateValue(
+          g.drugTestDate ?? g.drug_test_date ?? g.lastDrugTestDate ?? g.drugTestAt ?? g.drugDate
+        );
+        let done = false;
+        let baseLabel = "غير مسجل";
+
+        if (typeof raw === "boolean") {
+          done = raw;
+          baseLabel = raw ? "تم" : "لا";
+        } else {
+          const s = String(raw ?? "").trim().toLowerCase();
+          if (["yes", "true", "done", "ok", "تم", "نعم", "سليم"].includes(s)) {
+            done = true;
+            baseLabel = "تم";
+          } else if (["no", "false", "none", "لا", "لم يتم"].includes(s)) {
+            done = false;
+            baseLabel = "لا";
+          } else if (s) {
+            baseLabel = String(raw).trim();
+            done = Boolean(dateObj);
+          } else if (dateObj) {
+            done = true;
+            baseLabel = "تم";
+          }
+        }
+
+        const ago = done && dateObj ? formatDuration(dateObj, true) : "";
+        return {
+          ok: done,
+          label: ago ? `${baseLabel} (${ago})` : baseLabel
+        };
       }
 
       function currentMonthKey() {
@@ -512,6 +566,8 @@
             childrenCount: extractChildrenCount(g),
             tower,
             hireDateObj,
+            security: parseSecurityCheck(g),
+            drug: parseDrugTest(g),
             sum: 0,
             count: 0,
             lastTower: "",
@@ -544,6 +600,8 @@
               childrenCount: 0,
               tower: "",
               hireDateObj: null,
+              security: { ok: false, label: "غير مسجل" },
+              drug: { ok: false, label: "غير مسجل" },
               sum: 0,
               count: 0,
               lastTower: "",
@@ -586,6 +644,7 @@
           document.getElementById("som-badge").textContent = "الأعلى تقييماً";
           document.getElementById("som-name").textContent = formatGuard(star.name, star.nickname);
           document.getElementById("som-meta").textContent = `البرج: ${star.activeTower} • الأبناء: ${star.childrenCount} • التعيين: ${star.hireLabel} • المدة: ${star.tenureLabel}`;
+          document.getElementById("som-checks").textContent = `🛡️ استعلام أمني: ${star.security.label} • 🧪 تحليل مخدرات: ${star.drug.label}`;
           document.getElementById("som-stars").textContent = starsStr(star.avg);
           document.getElementById("som-count").textContent = `${star.avg.toFixed(1)} / 5 (${star.count} تقييم)`;
         }
@@ -599,6 +658,8 @@
               const badge = g.banned
                 ? '<span class="tag-ban">بلاك ليست</span>'
                 : (g.count > 0 && g.avg < 3 ? '<span class="tag-warn">تحذير</span>' : '');
+              const secClass = g.security.ok ? "ok" : "warn";
+              const drugClass = g.drug.ok ? "ok" : "warn";
               return `
                 <article class="guard-card">
                   <div class="guard-top">
@@ -613,6 +674,8 @@
                     <span class="info-pill">👶 الأبناء: <strong>${g.childrenCount}</strong></span>
                     <span class="info-pill">📅 التعيين: <strong>${g.hireLabel}</strong></span>
                     <span class="info-pill">⏳ المدة: <strong>${g.tenureLabel}</strong></span>
+                    <span class="info-pill ${secClass}">🛡️ استعلام أمني: <strong>${g.security.label}</strong></span>
+                    <span class="info-pill ${drugClass}">🧪 تحليل مخدرات: <strong>${g.drug.label}</strong></span>
                   </div>
                   <div class="guard-foot">
                     <span class="stars">${g.count ? starsStr(g.avg) : "☆☆☆☆☆"}</span>
