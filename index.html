@@ -393,9 +393,12 @@
           <div class="thumbs"><img id="gAvatarPrev" class="hidden" alt="" /></div>
         </div>
         <div>
-          <label>رفع / تحديث صور البطاقة (وش وضهر - سري)</label>
-          <input type="file" id="gIdImgs" accept="image/*" multiple />
-          <div class="g-meta" style="margin-top:4px;">لو سيبتها فاضية وقت التعديل، البطاقات المحفوظة بتفضل زي ما هي.</div>
+          <label>صورة البطاقة — الوجه (سري)</label>
+          <input type="file" id="gIdFront" accept="image/*" />
+        </div>
+        <div>
+          <label>صورة البطاقة — الظهر (سري)</label>
+          <input type="file" id="gIdBack" accept="image/*" />
         </div>
 
         <div class="id-vault" id="idVaultBox">
@@ -424,12 +427,13 @@
         <input type="hidden" id="cId" />
         <div><label>الاسم الكامل</label><input id="cName" required placeholder="محمود سيد علي" /></div>
         <div><label>الشهرة (اختياري)</label><input id="cNick" placeholder="أبو ياسين" /></div>
-        <div><label>الخبرة / السن</label><input id="cExp" placeholder="خبرة 5 سنوات - 38 سنة" /></div>
+        <div><label>السن (سنة)</label><input type="number" id="cAge" min="18" max="80" step="1" placeholder="38" /></div>
+        <div><label>الخبرة</label><input id="cExp" placeholder="خبرة 5 سنوات في الأبراج" /></div>
         <div>
           <label>الحالة</label>
           <select id="cStatus">
             <option value="available">متاح للترشيح</option>
-            <option value="hired">تم التعيين</option>
+            <option value="hired">تم التعيين (ينتقل تلقائياً لحراس البرج)</option>
           </select>
         </div>
         <div>
@@ -444,8 +448,26 @@
           <label>تاريخ آخر تحليل مخدرات</label>
           <input type="date" id="cDrugDate" />
         </div>
+        <div><label>الرقم القومي (سري)</label><input id="cNationalId" placeholder="14 رقم" /></div>
         <div><label>الهاتف (سري)</label><input id="cPhone" placeholder="01xxxxxxxxx" /></div>
+        <div>
+          <label>صورة بطاقة المرشح — الوجه (سري)</label>
+          <input type="file" id="cIdFront" accept="image/*" />
+        </div>
+        <div>
+          <label>صورة بطاقة المرشح — الظهر (سري)</label>
+          <input type="file" id="cIdBack" accept="image/*" />
+        </div>
         <div style="grid-column:1/-1;"><label>ملاحظات / مميزات</label><input id="cNotes" placeholder="أمين، يلتزم بالمواعيد، سبق له العمل في أبراج" /></div>
+
+        <div class="id-vault">
+          <div class="id-vault-head">
+            <strong style="font-size:13px;"><svg class="ico"><use href="#i-lock"/></svg> صور بطاقة المرشح المحفوظة (وش وضهر)</strong>
+            <span class="g-meta" id="cIdVaultCount">لا توجد صور محفوظة</span>
+          </div>
+          <div class="id-cards" id="cIdVaultCards"></div>
+        </div>
+
         <div style="grid-column:1/-1; display:flex; gap:10px; margin-top:6px;">
           <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-check"/></svg> حفظ المرشح</button>
           <button class="btn btn-soft" type="button" onclick="closeCandDrawer()">إلغاء</button>
@@ -479,8 +501,9 @@
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
-    let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, guardRequests = {};
-    let avatarB64 = "", idImgsB64 = [], existingIdImgs = [], filterMode = "all";
+    let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {};
+    let avatarB64 = "", gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all";
+    let cIdFrontB64 = "", cIdBackB64 = "";
     let currentLightbox = { src: "", filename: "id-card.jpg" };
     const $ = (id) => document.getElementById(id);
 
@@ -550,54 +573,73 @@
       document.body.appendChild(a); a.click(); a.remove(); toast("جاري تحميل الصورة");
     }
 
+    function getGuardSides() {
+      return [
+        { side: "الوجه", src: gIdFrontB64 },
+        { side: "الظهر", src: gIdBackB64 }
+      ].filter((x) => x.src);
+    }
+    function getCandSides() {
+      return [
+        { side: "الوجه", src: cIdFrontB64 },
+        { side: "الظهر", src: cIdBackB64 }
+      ].filter((x) => x.src);
+    }
+
     window.openLightbox = (idx) => {
-      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
-      const src = imgs[idx]; if (!src) return;
-      const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة-${idx + 1}`;
+      const item = getGuardSides()[idx]; if (!item) return;
       const guardLabel = safeFilePart($("gName").value || $("gNickname").value || "حارس");
-      currentLightbox = { src, filename: `بطاقة-${guardLabel}-${side}.jpg` };
-      $("lbImg").src = src; $("lightbox").classList.remove("hidden");
+      currentLightbox = { src: item.src, filename: `بطاقة-${guardLabel}-${item.side}.jpg` };
+      $("lbImg").src = item.src; $("lightbox").classList.remove("hidden");
+    };
+    window.openCandLightbox = (idx) => {
+      const item = getCandSides()[idx]; if (!item) return;
+      const candLabel = safeFilePart($("cName").value || $("cNick").value || "مرشح");
+      currentLightbox = { src: item.src, filename: `بطاقة-مرشح-${candLabel}-${item.side}.jpg` };
+      $("lbImg").src = item.src; $("lightbox").classList.remove("hidden");
     };
     window.closeLightbox = () => $("lightbox").classList.add("hidden");
     $("lbDownloadBtn").addEventListener("click", () => downloadDataUrl(currentLightbox.src, currentLightbox.filename));
 
     window.downloadIdAt = (idx) => {
-      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
-      const src = imgs[idx]; if (!src) return;
-      const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة-${idx + 1}`;
+      const item = getGuardSides()[idx]; if (!item) return;
       const guardLabel = safeFilePart($("gName").value || $("gNickname").value || "حارس");
-      downloadDataUrl(src, `بطاقة-${guardLabel}-${side}.jpg`);
+      downloadDataUrl(item.src, `بطاقة-${guardLabel}-${item.side}.jpg`);
+    };
+    window.downloadCandIdAt = (idx) => {
+      const item = getCandSides()[idx]; if (!item) return;
+      const candLabel = safeFilePart($("cName").value || $("cNick").value || "مرشح");
+      downloadDataUrl(item.src, `بطاقة-مرشح-${candLabel}-${item.side}.jpg`);
     };
 
-    function renderIdVault() {
-      const imgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
-      if (!imgs.length) {
-        $("idVaultCount").textContent = "لا توجد صور محفوظة";
-        $("idVaultCards").innerHTML = `<div class="g-meta">ارفع صورة الوجه والظهر من الحقل بالأعلى.</div>`;
+    function renderVault(list, countId, cardsId, openFn, dlFn) {
+      if (!list.length) {
+        $(countId).textContent = "لا توجد صور محفوظة";
+        $(cardsId).innerHTML = `<div class="g-meta">ارفع صورة الوجه والظهر من الخانتين بالأعلى.</div>`;
         return;
       }
-      $("idVaultCount").textContent = `${imgs.length} صورة • ${idImgsB64.length ? "جديدة (لم تُحفظ بعد)" : "محفوظة في الملف السري"}`;
-      $("idVaultCards").innerHTML = imgs.map((src, idx) => {
-        const side = idx === 0 ? "الوجه" : idx === 1 ? "الظهر" : `صورة ${idx + 1}`;
-        return `
-          <div class="id-item">
-            <img src="${src}" alt="${side}" onclick="openLightbox(${idx})" />
-            <div class="id-item-bar">
-              <span>${side}</span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-soft btn-sm" onclick="openLightbox(${idx})">عرض</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="downloadIdAt(${idx})"><svg class="ico" style="width:13px;height:13px;"><use href="#i-download"/></svg> تحميل</button>
-              </div>
+      $(countId).textContent = `${list.length} صورة محفوظة`;
+      $(cardsId).innerHTML = list.map((item, idx) => `
+        <div class="id-item">
+          <img src="${item.src}" alt="${item.side}" onclick="${openFn}(${idx})" />
+          <div class="id-item-bar">
+            <span>${item.side}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="${openFn}(${idx})">عرض</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="${dlFn}(${idx})"><svg class="ico" style="width:13px;height:13px;"><use href="#i-download"/></svg> تحميل</button>
             </div>
-          </div>`;
-      }).join("");
+          </div>
+        </div>`).join("");
     }
+
+    function renderIdVault() { renderVault(getGuardSides(), "idVaultCount", "idVaultCards", "openLightbox", "downloadIdAt"); }
+    function renderCandIdVault() { renderVault(getCandSides(), "cIdVaultCount", "cIdVaultCards", "openCandLightbox", "downloadCandIdAt"); }
 
     window.exportExcelBackup = () => {
       if (!checkAdminPass()) return;
       const guardRows = Object.values(pubGuards || {}).map((g) => {
         const pr = privGuards[g.id] || {};
-        const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
+        const idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
         const drugAgo = g.drugTest === "تم" && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
         return `<tr>
           <td>${esc(g.id)}</td><td>${esc(g.name)}</td><td>${esc(g.nickname || "")}</td><td>${esc(g.building || "")}</td>
@@ -650,16 +692,30 @@
       avatarB64 = await compress(f, 360, 0.7);
       $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden");
     });
-    $("gIdImgs").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []).slice(0, 2);
-      idImgsB64 = [];
-      for (const f of files) idImgsB64.push(await compress(f, 1100, 0.78));
+    $("gIdFront").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      gIdFrontB64 = await compress(f, 1100, 0.78);
       renderIdVault();
+    });
+    $("gIdBack").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      gIdBackB64 = await compress(f, 1100, 0.78);
+      renderIdVault();
+    });
+    $("cIdFront").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      cIdFrontB64 = await compress(f, 1100, 0.78);
+      renderCandIdVault();
+    });
+    $("cIdBack").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      cIdBackB64 = await compress(f, 1100, 0.78);
+      renderCandIdVault();
     });
 
     window.openDrawer = (id = "") => {
       if (!checkAdminPass()) return;
-      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; idImgsB64 = []; existingIdImgs = [];
+      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; gIdFrontB64 = ""; gIdBackB64 = "";
       $("gAvatarPrev").classList.add("hidden"); $("gChildren").value = 0;
       $("gSecurityCheck").value = "لا"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = "";
       $("drawerTitle").textContent = "إضافة حارس جديد";
@@ -672,7 +728,9 @@
         $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا";
         $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
-        avatarB64 = p.avatar || ""; existingIdImgs = Array.isArray(pr.idImages) ? pr.idImages : [];
+        avatarB64 = p.avatar || "";
+        const imgs = Array.isArray(pr.idImages) ? pr.idImages : [];
+        gIdFrontB64 = imgs[0] || ""; gIdBackB64 = imgs[1] || "";
         if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); }
         $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
       }
@@ -682,79 +740,121 @@
 
     window.openCandDrawer = (id = "") => {
       if (!checkAdminPass()) return;
-      $("candForm").reset(); $("cId").value = "";
+      $("candForm").reset(); $("cId").value = ""; cIdFrontB64 = ""; cIdBackB64 = "";
       $("candTitle").textContent = "إضافة مرشح للعمل في الحراسة";
       if (id && candidates[id]) {
-        const c = candidates[id];
+        const c = candidates[id], pr = privCandidates[id] || {};
         $("candTitle").textContent = "تعديل بيانات المرشح";
         $("cId").value = id; $("cName").value = c.name || ""; $("cNick").value = c.nickname || "";
-        $("cExp").value = c.experience || ""; $("cStatus").value = c.status || "available";
+        $("cAge").value = c.age ?? ""; $("cExp").value = c.experience || ""; $("cStatus").value = c.status || "available";
         $("cSecurity").value = c.securityCheck === "نعم" ? "نعم" : "لا";
         $("cDrug").value = c.drugTest === "تم" ? "تم" : "لا";
         $("cDrugDate").value = c.drugTest === "تم" ? (c.drugTestDate || "") : "";
-        $("cPhone").value = c.phone || ""; $("cNotes").value = c.notes || "";
+        $("cNationalId").value = pr.nationalId || ""; $("cPhone").value = pr.phone || ""; $("cNotes").value = c.notes || "";
+        const imgs = Array.isArray(pr.idImages) ? pr.idImages : [];
+        cIdFrontB64 = imgs[0] || ""; cIdBackB64 = imgs[1] || "";
       }
-      syncCandDrugDateField(); $("candBackdrop").classList.remove("hidden");
+      syncCandDrugDateField(); renderCandIdVault(); $("candBackdrop").classList.remove("hidden");
     };
     window.closeCandDrawer = () => $("candBackdrop").classList.add("hidden");
 
-    $("candForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!checkAdminPass()) return;
-      const id = $("cId").value || ("c_" + Date.now());
-      const drugTest = $("cDrug").value === "تم" ? "تم" : "لا";
-      await db.ref(`guard_candidates/${id}`).update({
-        id,
-        name: $("cName").value.trim(),
-        nickname: $("cNick").value.trim(),
-        experience: $("cExp").value.trim(),
-        status: $("cStatus").value || "available",
-        securityCheck: $("cSecurity").value === "نعم" ? "نعم" : "لا",
-        drugTest,
-        drugTestDate: drugTest === "تم" ? ($("cDrugDate").value || "") : "",
-        phone: $("cPhone").value.trim(),
-        notes: $("cNotes").value.trim(),
-        updatedAt: Date.now()
-      });
-      closeCandDrawer(); toast("تم حفظ المرشح");
-    });
-
-    window.delCand = async (id) => {
-      if (!checkAdminPass()) return;
-      if (!confirm("حذف المرشح؟")) return;
-      await db.ref(`guard_candidates/${id}`).remove(); toast("تم الحذف");
-    };
-
-    window.approveRequest = async (reqId, candId) => {
-      if (!checkAdminPass()) return;
-      const req = guardRequests[reqId]; if (!req) return;
-      const c = candidates[candId] || {};
+    async function promoteCandidateToGuard(candId, candData, candPriv, towerDefault = "عمارة 1") {
+      const tower = prompt("حدد البرج / العمارة لتعيين الحارس:", towerDefault);
+      if (tower === null) return null;
+      const idImgs = Array.isArray(candPriv.idImages) ? candPriv.idImages.filter(Boolean) : [];
       const newGuardId = "g_" + Date.now();
-      const tower = prompt("حدد البرج / العمارة لتعيين الحارس:", req.tower || "عمارة 1");
-      if (tower === null) return;
       await Promise.all([
         db.ref(`public_guards/${newGuardId}`).set({
           id: newGuardId,
-          name: c.name || req.candidateName || "حارس جديد",
-          nickname: c.nickname || "",
+          name: candData.name || "حارس جديد",
+          nickname: candData.nickname || "",
           building: tower.trim() || "—",
           status: "active",
           blackReason: "",
           startDate: new Date().toISOString().slice(0, 10),
           dayOff: "الجمعة",
           children: 0,
-          securityCheck: c.securityCheck || "لا",
-          drugTest: c.drugTest || "لا",
-          drugTestDate: c.drugTest === "تم" ? (c.drugTestDate || "") : "",
-          perks: c.notes || c.experience || "",
+          age: candData.age || "",
+          securityCheck: candData.securityCheck || "لا",
+          drugTest: candData.drugTest || "لا",
+          drugTestDate: candData.drugTest === "تم" ? (candData.drugTestDate || "") : "",
+          perks: candData.notes || candData.experience || "",
           avatar: "", avgRating: 0, approvedCount: 0, updatedAt: Date.now()
         }),
         db.ref(`private_guards/${newGuardId}`).set({
-          nationalId: "", phone: c.phone || "", idImages: [], updatedAt: Date.now()
+          nationalId: candPriv.nationalId || "",
+          phone: candPriv.phone || "",
+          idImages: idImgs,
+          updatedAt: Date.now()
         }),
-        candId && candidates[candId] ? db.ref(`guard_candidates/${candId}`).update({ status: "hired" }) : Promise.resolve(),
-        db.ref(`guard_requests/${reqId}`).update({ status: "approved", assignedGuardId: newGuardId })
+        db.ref(`guard_candidates/${candId}`).update({ status: "hired", assignedGuardId: newGuardId, building: tower.trim() || "—" })
       ]);
+      return newGuardId;
+    }
+
+    $("candForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!checkAdminPass()) return;
+      const id = $("cId").value || ("c_" + Date.now());
+      const prevCand = candidates[id] || {};
+      const prevPriv = privCandidates[id] || {};
+      const drugTest = $("cDrug").value === "تم" ? "تم" : "لا";
+      const status = $("cStatus").value || "available";
+      const prevImgs = Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [];
+      const front = cIdFrontB64 || prevImgs[0] || "";
+      const back = cIdBackB64 || prevImgs[1] || "";
+      const finalIdImgs = [front, back].filter(Boolean);
+      const candPayload = {
+        id,
+        name: $("cName").value.trim(),
+        nickname: $("cNick").value.trim(),
+        age: $("cAge").value ? (parseInt($("cAge").value, 10) || "") : "",
+        experience: $("cExp").value.trim(),
+        status,
+        securityCheck: $("cSecurity").value === "نعم" ? "نعم" : "لا",
+        drugTest,
+        drugTestDate: drugTest === "تم" ? ($("cDrugDate").value || "") : "",
+        notes: $("cNotes").value.trim(),
+        updatedAt: Date.now()
+      };
+      const privPayload = {
+        nationalId: $("cNationalId").value.trim(),
+        phone: $("cPhone").value.trim(),
+        idImages: finalIdImgs,
+        updatedAt: Date.now()
+      };
+      await Promise.all([
+        db.ref(`guard_candidates/${id}`).update(candPayload),
+        db.ref(`private_candidates/${id}`).update(privPayload)
+      ]);
+
+      if (status === "hired" && prevCand.status !== "hired" && !prevCand.assignedGuardId) {
+        const newGuardId = await promoteCandidateToGuard(id, candPayload, privPayload, prevCand.building || "عمارة 1");
+        closeCandDrawer();
+        if (newGuardId) {
+          toast("تم التعيين ونقله تلقائياً لقائمة حراس البرج");
+          document.querySelector('.dock button[data-v="guards"]').click();
+        }
+        return;
+      }
+      closeCandDrawer(); toast("تم حفظ المرشح");
+    });
+
+    window.delCand = async (id) => {
+      if (!checkAdminPass()) return;
+      if (!confirm("حذف المرشح وملفه السري؟")) return;
+      await Promise.all([db.ref(`guard_candidates/${id}`).remove(), db.ref(`private_candidates/${id}`).remove()]);
+      toast("تم الحذف");
+    };
+
+    window.approveRequest = async (reqId, candId) => {
+      if (!checkAdminPass()) return;
+      const req = guardRequests[reqId]; if (!req) return;
+      const c = candidates[candId] || { name: req.candidateName || "حارس جديد" };
+      const cp = privCandidates[candId] || {};
+      const newGuardId = await promoteCandidateToGuard(candId || ("c_" + Date.now()), c, cp, req.tower || "عمارة 1");
+      if (!newGuardId) return;
+      await db.ref(`guard_requests/${reqId}`).update({ status: "approved", assignedGuardId: newGuardId });
       toast("تمت الموافقة وتحويل المرشح لحارس فعلي");
     };
 
@@ -777,7 +877,10 @@
       const id = $("gId").value || ("g_" + Date.now());
       const ep = pubGuards[id] || {}, er = privGuards[id] || {};
       const status = $("gStatus").value;
-      const finalIdImgs = idImgsB64.length ? idImgsB64 : existingIdImgs;
+      const prevImgs = Array.isArray(er.idImages) ? er.idImages : [];
+      const front = gIdFrontB64 || prevImgs[0] || "";
+      const back = gIdBackB64 || prevImgs[1] || "";
+      const finalIdImgs = [front, back].filter(Boolean);
       const childrenCount = Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0);
       const securityCheck = $("gSecurityCheck").value === "نعم" ? "نعم" : "لا";
       const drugTest = $("gDrugTest").value === "تم" ? "تم" : "لا";
@@ -794,7 +897,7 @@
         }),
         db.ref(`private_guards/${id}`).update({
           nationalId: $("gNationalId").value.trim(), phone: $("gPhone").value.trim(),
-          idImages: finalIdImgs.length ? finalIdImgs : (er.idImages || []), updatedAt: Date.now()
+          idImages: finalIdImgs, updatedAt: Date.now()
         })
       ]);
       closeDrawer(); toast("تم الحفظ والمزامنة");
@@ -854,7 +957,7 @@
 
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
         const pr = privGuards[g.id] || {};
-        const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
+        const idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
         const { isBlack, isWarn } = classify(g);
         const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
         const drugDone = g.drugTest === "تم";
@@ -890,6 +993,8 @@
 
       const candEntries = Object.entries(candidates || {});
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
+        const pr = privCandidates[id] || {};
+        const idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
         const hired = c.status === "hired";
         const drugDone = c.drugTest === "تم";
         const drugAgo = drugDone && c.drugTestDate ? formatAgo(c.drugTestDate) : "";
@@ -900,18 +1005,19 @@
             <div class="g-top">
               <div>
                 <div class="g-name">${esc(c.name)}${c.nickname ? ` <span class="g-nick">(${esc(c.nickname)})</span>` : ""}</div>
-                <div class="g-meta">${esc(c.experience || "خبرة غير محددة")}</div>
+                <div class="g-meta">${c.age ? `${esc(c.age)} سنة` : "السن غير محدد"}${c.experience ? " • " + esc(c.experience) : ""}</div>
               </div>
             </div>
             <div class="meta-pills">
-              <span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span>
+              <span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? `تم التعيين${c.building ? " (" + esc(c.building) + ")" : ""}` : "متاح للترشيح"}</span>
               <span class="meta-pill ${secCls}">استعلام أمني: ${esc(c.securityCheck || "لا")}</span>
               <span class="meta-pill ${drugCls}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (c.drugTest || "لا"))}</span>
+              <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
             ${c.notes ? `<div class="g-meta">${esc(c.notes)}</div>` : ""}
-            <div class="secret-strip"><span>هاتف: <strong>${esc(c.phone || "—")}</strong></span></div>
+            <div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(pr.phone || "—")}</strong></span></div>
             <div class="g-actions">
-              <button class="btn btn-soft" onclick="openCandDrawer('${id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل</button>
+              <button class="btn btn-soft" onclick="openCandDrawer('${id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل / بطاقة</button>
               <button class="btn btn-danger" onclick="delCand('${id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button>
             </div>
           </div>`;
@@ -972,6 +1078,7 @@
     db.ref("reviews").on("value", (s) => { reviews = s.val() || {}; render(); });
     db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
     db.ref("guard_candidates").on("value", (s) => { candidates = s.val() || {}; render(); });
+    db.ref("private_candidates").on("value", (s) => { privCandidates = s.val() || {}; render(); });
     db.ref("guard_requests").on("value", (s) => { guardRequests = s.val() || {}; render(); });
   </script>
 </body>
