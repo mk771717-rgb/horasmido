@@ -83,6 +83,9 @@
     .info-pill strong { color: var(--emerald); font-weight: 800; }
     .info-pill.ok { background: var(--mint); border-color: rgba(11, 110, 86, 0.18); color: var(--emerald); }
     .info-pill.warn { background: var(--warn-bg); border-color: rgba(156, 98, 0, 0.2); color: var(--warn-ink); }
+    .info-pill.warn strong { color: var(--warn-ink); }
+    .info-pill.danger { background: var(--danger-bg); border-color: rgba(207, 59, 59, 0.25); color: var(--danger); }
+    .info-pill.danger strong { color: var(--danger); }
     .guard-foot {
       margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line);
       display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800;
@@ -286,6 +289,12 @@
       const normPhone = (v) => String(v || "").replace(/\D+/g, "");
       function hashKey(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return `k_${(h >>> 0).toString(36)}`; }
 
+      function checkPillClass(isOk, rawVal) {
+        if (isOk) return "ok";
+        if (String(rawVal || "").trim() === "لا") return "danger";
+        return "warn";
+      }
+
       window.pickCandidate = (id) => {
         document.getElementById("cand-select").value = id;
         document.getElementById("request-form").scrollIntoView({ behavior: "smooth" });
@@ -313,8 +322,8 @@
             tower: g.tower || g.building || "غير محدد", children: g.childrenCount ?? g.children ?? 0,
             hireLabel: hireObj ? hireObj.toLocaleDateString("ar-EG") : "غير مسجل",
             tenureLabel: hireObj ? formatDuration(hireObj, false) : "—",
-            secOk, secLabel: g.securityCheck || "غير مسجل",
-            drugDone, drugLabel: drugDone ? (drugObj ? `تم (${formatDuration(drugObj, true)})` : "تم") : (g.drugTest || "غير مسجل"),
+            secOk, secRaw: g.securityCheck || "لا", secLabel: g.securityCheck || "غير مسجل",
+            drugDone, drugRaw: g.drugTest || "لا", drugLabel: drugDone ? (drugObj ? `تم (${formatDuration(drugObj, true)})` : "تم") : (g.drugTest || "غير مسجل"),
             banned: Boolean(g.banned || g.status === "blacklisted"), reason: g.banReason || "مستبعد بقرار الإدارة",
             sum: 0, count: 0
           });
@@ -348,7 +357,10 @@
         if (filter === "warnings") list = warnings;
         if (filter === "blacklist") list = banned;
 
-        document.getElementById("guards-grid").innerHTML = list.length ? list.map((g) => `
+        document.getElementById("guards-grid").innerHTML = list.length ? list.map((g) => {
+          const secCls = checkPillClass(g.secOk, g.secRaw);
+          const drugCls = checkPillClass(g.drugDone, g.drugRaw);
+          return `
           <article class="guard-card">
             <div class="guard-top">
               <div><h4 class="guard-name">${g.name}${g.nick ? ` (${g.nick})` : ""}</h4><div class="guard-nick">الشهرة: ${g.nick || "—"}</div></div>
@@ -359,11 +371,12 @@
               <span class="info-pill">👶 الأبناء: <strong>${g.children}</strong></span>
               <span class="info-pill">📅 التعيين: <strong>${g.hireLabel}</strong></span>
               <span class="info-pill">⏳ المدة: <strong>${g.tenureLabel}</strong></span>
-              <span class="info-pill ${g.secOk ? "ok" : "warn"}">🛡️ استعلام أمني: <strong>${g.secLabel}</strong></span>
-              <span class="info-pill ${g.drugDone ? "ok" : "warn"}">🧪 تحليل مخدرات: <strong>${g.drugLabel}</strong></span>
+              <span class="info-pill ${secCls}">🛡️ استعلام أمني: <strong>${g.secLabel}</strong></span>
+              <span class="info-pill ${drugCls}">🧪 تحليل مخدرات: <strong>${g.drugLabel}</strong></span>
             </div>
             <div class="guard-foot"><span class="stars">${g.count ? starsStr(g.avg) : "☆☆☆☆☆"}</span><span>${g.count ? `${g.avg.toFixed(1)} (${g.count})` : "لا يوجد"}</span></div>
-          </article>`).join("") : '<div style="color:var(--muted);">لا توجد بيانات مطابقة.</div>';
+          </article>`;
+        }).join("") : '<div style="color:var(--muted);">لا توجد بيانات مطابقة.</div>';
 
         const cSel = document.getElementById("cand-select");
         cSel.innerHTML = candidatesRaw.length
@@ -374,14 +387,16 @@
           const drugObj = parseDate(c.drugTestDate);
           const secOk = c.securityCheck === "نعم";
           const drugDone = c.drugTest === "تم";
+          const secCls = checkPillClass(secOk, c.securityCheck || "لا");
+          const drugCls = checkPillClass(drugDone, c.drugTest || "لا");
           return `
             <article class="guard-card">
               <div class="guard-top">
                 <div><h4 class="guard-name">${c.name}${c.nickname ? ` (${c.nickname})` : ""}</h4><div class="guard-nick">${c.experience || "مرشح للعمل"}</div></div>
               </div>
               <div class="guard-tags">
-                <span class="info-pill ${secOk ? "ok" : "warn"}">🛡️ استعلام أمني: <strong>${c.securityCheck || "لا"}</strong></span>
-                <span class="info-pill ${drugDone ? "ok" : "warn"}">🧪 تحليل مخدرات: <strong>${drugDone ? (drugObj ? `تم (${formatDuration(drugObj, true)})` : "تم") : "لا"}</strong></span>
+                <span class="info-pill ${secCls}">🛡️ استعلام أمني: <strong>${c.securityCheck || "لا"}</strong></span>
+                <span class="info-pill ${drugCls}">🧪 تحليل مخدرات: <strong>${drugDone ? (drugObj ? `تم (${formatDuration(drugObj, true)})` : "تم") : "لا"}</strong></span>
               </div>
               ${c.notes ? `<div style="font-size:12px;color:var(--muted);font-weight:700;">${c.notes}</div>` : ""}
               <div class="guard-foot"><button type="button" class="btn-primary" onclick="pickCandidate('${c.id}')">اختيار المرشح</button></div>
