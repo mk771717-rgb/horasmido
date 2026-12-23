@@ -131,6 +131,7 @@
     .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 4px; }
     .meta-pill.ok { background: var(--mint); border-color: rgba(11,110,86,0.2); color: var(--emerald); }
     .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
+    .meta-pill.danger { background: var(--danger-bg); border-color: rgba(207,59,59,0.25); color: var(--danger); }
     .meta-pill.booked { background: #e8eefc; border-color: rgba(37,99,235,0.25); color: #1d4ed8; }
 
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
@@ -166,14 +167,6 @@
     .pill-pending { background: var(--warn-bg); color: var(--warn-ink); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .pill-ok { background: var(--mint); color: var(--emerald); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .pill-rej { background: var(--danger-bg); color: var(--danger); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
-    .crit-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 9px; }
-    .crit-item {
-      background: var(--surface-2); border: 1px solid var(--line);
-      border-radius: 12px; padding: 7px 10px;
-      display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      font-size: 12px; font-weight: 800;
-    }
-    .crit-val { color: var(--emerald); }
     .quote {
       background: var(--surface-2); border-right: 3px solid var(--emerald-2);
       border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 13px; color: #223832;
@@ -354,7 +347,6 @@
     <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد</footer>
   </main>
 
-  <!-- مودال إضافة/تعديل حارس -->
   <div class="drawer-backdrop hidden" id="drawerBackdrop">
     <div class="drawer">
       <div class="section-head">
@@ -422,7 +414,6 @@
     </div>
   </div>
 
-  <!-- مودال إضافة/تعديل مرشح للعمل -->
   <div class="drawer-backdrop hidden" id="candBackdrop">
     <div class="drawer">
       <div class="section-head">
@@ -832,6 +823,12 @@
       return { isBlack, isWarn };
     }
 
+    function checkPillClass(val, okVal) {
+      if (val === okVal) return "ok";
+      if (String(val || "").trim() === "لا") return "danger";
+      return "warn";
+    }
+
     function render() {
       const list = Object.values(pubGuards || {});
       const revs = Object.entries(reviews || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
@@ -860,10 +857,11 @@
         const idCount = Array.isArray(pr.idImages) ? pr.idImages.length : 0;
         const { isBlack, isWarn } = classify(g);
         const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
-        const secOk = g.securityCheck === "نعم";
         const drugDone = g.drugTest === "تم";
         const drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
-        const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا";
+        const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
+        const secCls = checkPillClass(g.securityCheck, "نعم");
+        const drugCls = checkPillClass(g.drugTest, "تم");
         const banner = isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
           : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
@@ -876,8 +874,8 @@
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
               <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
-              <span class="meta-pill ${secOk ? "ok" : "warn"}">استعلام أمني: ${esc(g.securityCheck || "لا")}</span>
-              <span class="meta-pill ${drugDone ? "ok" : "warn"}">تحليل مخدرات: ${esc(drugTxt)}</span>
+              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(g.securityCheck || "لا")}</span>
+              <span class="meta-pill ${drugCls}">تحليل مخدرات: ${esc(drugTxt)}</span>
               <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
             <div class="stars-box">${renderStars(g.avgRating)}<span class="g-meta">${g.approvedCount || 0} تقييم</span></div>
@@ -893,9 +891,10 @@
       const candEntries = Object.entries(candidates || {});
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
         const hired = c.status === "hired";
-        const secOk = c.securityCheck === "نعم";
         const drugDone = c.drugTest === "تم";
         const drugAgo = drugDone && c.drugTestDate ? formatAgo(c.drugTestDate) : "";
+        const secCls = checkPillClass(c.securityCheck, "نعم");
+        const drugCls = checkPillClass(c.drugTest, "تم");
         return `
           <div class="g-card">
             <div class="g-top">
@@ -906,8 +905,8 @@
             </div>
             <div class="meta-pills">
               <span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span>
-              <span class="meta-pill ${secOk ? "ok" : "warn"}">استعلام أمني: ${esc(c.securityCheck || "لا")}</span>
-              <span class="meta-pill ${drugDone ? "ok" : "warn"}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا")}</span>
+              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(c.securityCheck || "لا")}</span>
+              <span class="meta-pill ${drugCls}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (c.drugTest || "لا"))}</span>
             </div>
             ${c.notes ? `<div class="g-meta">${esc(c.notes)}</div>` : ""}
             <div class="secret-strip"><span>هاتف: <strong>${esc(c.phone || "—")}</strong></span></div>
