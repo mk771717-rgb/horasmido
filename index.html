@@ -526,7 +526,7 @@
         <input type="hidden" id="cId" />
         <div><label>الاسم الكامل</label><input id="cName" required placeholder="محمود سيد علي" /></div>
         <div><label>الشهرة (اختياري)</label><input id="cNick" placeholder="أبو ياسين" /></div>
-        <div><label>السن (سنة)</label><input type="number" id="cAge" min="18" max="80" step="1" placeholder="38" /></div>
+        <div><label>السن (سنة)</label><input id="cAge" min="18" max="80" step="1" placeholder="38" /></div>
         <div><label>الخبرة</label><input id="cExp" placeholder="خبرة 5 سنوات في الأبراج" /></div>
         <div>
           <label>الحالة</label>
@@ -825,8 +825,8 @@
         const buf = await file.arrayBuffer();
         const wb = XLSX.read(buf, { type: "array" });
         const firstSheet = wb.Sheets[wb.SheetNames[0]];
-        const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
-        if (!rows.length) return toast("الشيت فاضي!");
+        const matrix = XLSX.utils.sheet_to_json(firstSheet, { header: 1, defval: "" });
+        if (!matrix.length) return toast("الشيت فاضي!");
 
         const existingById = pubGuards || {};
         const existingByNameBuilding = {};
@@ -838,72 +838,155 @@
         const updates = {};
         let added = 0, updated = 0, skipped = 0;
 
-        rows.forEach((row, idx) => {
-          const name = String(pickCol(row, ["الاسم", "الاسم الكامل", "name", "guard_name"])).trim();
-          const building = String(pickCol(row, ["البرج", "العمارة", "العمارة / البرج", "building", "tower"])).trim();
-          if (!name && !building) { skipped++; return; }
+        // اكتشاف هل الشيت كشف ميدو المدمج (يحتوي على "اسم الحارس" أو "رقم البرج")
+        let headerRowIdx = -1;
+        for (let r = 0; r < Math.min(matrix.length, 6); r++) {
+          const joined = (matrix[r] || []).join(" ");
+          if (joined.includes("اسم الحارس") || joined.includes("رقم البرج")) {
+            headerRowIdx = r;
+            break;
+          }
+        }
 
-          const rawId = String(pickCol(row, ["المعرف", "id"])).trim();
-          const matchedKey = `${name.toLowerCase()}__${building.toLowerCase()}`;
-          const id = (rawId && existingById[rawId]) ? rawId : (existingByNameBuilding[matchedKey] || rawId || `g_${Date.now()}_${idx}`);
-          const prevPub = existingById[id] || {};
-          const prevPriv = privGuards[id] || {};
-          const isUpdate = Boolean(existingById[id]);
+        if (headerRowIdx !== -1) {
+          let currentStreet = "";
+          let lastBuildingNo = "";
+          let lastBuildingName = "";
 
-          const statusRaw = String(pickCol(row, ["الحالة", "status"])).trim();
-          const status = /بلاك|black/i.test(statusRaw) ? "blacklisted" : "active";
+          for (let i = headerRowIdx + 1; i < matrix.length; i++) {
+            const r = matrix[i] || [];
+            const streetVal = String(r[0] ?? "").trim();
+            const bNum = String(r[1] ?? "").trim();
+            const bName = String(r[2] ?? "").trim();
+            const gName = String(r[3] ?? "").trim();
+            const nid = String(r[4] ?? "").trim().replace(/\.0$/, "");
+            const phone = String(r[5] ?? "").trim().replace(/\s*\n\s*/g, " / ").replace(/\.0$/, "");
+            const statusRaw = String(r[6] ?? "").trim();
+            const note = String(r[7] ?? "").trim();
 
-          const secRaw = String(pickCol(row, ["الاستعلام الأمني", "استعلام أمني", "security", "securityCheck"])).trim();
-          const securityCheck = /^(نعم|yes|true|1|تم)$/i.test(secRaw) ? "نعم" : "لا";
+            if (streetVal) currentStreet = streetVal;
+            if (bNum === "رقم البرج" || bName === "أسم البرج") continue;
+            if (bNum) lastBuildingNo = bNum;
+            if (bName) lastBuildingName = bName;
 
-          const drugRaw = String(pickCol(row, ["تحليل مخدرات", "المخدرات", "drug", "drugTest"])).trim();
-          const drugTest = /^(تم|نعم|yes|true|1)$/i.test(drugRaw) ? "تم" : "لا";
-          const drugTestDate = drugTest === "تم" ? (normalizeDateInput(pickCol(row, ["تاريخ التحليل", "تاريخ آخر تحليل مخدرات", "drugTestDate"])) || prevPub.drugTestDate || "") : "";
+            if (!gName && !nid && !phone) continue;
 
-          const startDate = normalizeDateInput(pickCol(row, ["تاريخ التعيين", "التعيين", "startDate"])) || prevPub.startDate || "";
-          const childrenVal = parseInt(pickCol(row, ["الأبناء", "عدد الأبناء", "children"]), 10);
-          const children = Number.isFinite(childrenVal) && childrenVal >= 0 ? childrenVal : (prevPub.children ?? 0);
+            const buildingParts = [];
+            if (lastBuildingName) buildingParts.push(lastBuildingName);
+            if (lastBuildingNo) buildingParts.push(`برج ${lastBuildingNo}`);
+            if (currentStreet) buildingParts.push(currentStreet);
+            const building = buildingParts.join(" - ") || "—";
 
-          const nickname = String(pickCol(row, ["الشهرة", "اسم الشهرة", "nickname"])).trim() || prevPub.nickname || "";
-          const dayOff = String(pickCol(row, ["الإجازة", "الإجازة الأسبوعية", "dayOff"])).trim() || prevPub.dayOff || "";
-          const perks = String(pickCol(row, ["المميزات", "أبرز المميزات", "perks"])).trim() || prevPub.perks || "";
-          const blackReason = status === "blacklisted"
-            ? (String(pickCol(row, ["سبب البلاك ليست", "البلاك ليست", "blackReason"])).trim() || prevPub.blackReason || "")
-            : "";
+            const name = gName || "حارس";
+            const matchedKey = `${name.toLowerCase()}__${building.toLowerCase()}`;
+            const id = existingByNameBuilding[matchedKey] || `g_${Date.now()}_${i}`;
+            const prevPub = existingById[id] || {};
+            const prevPriv = privGuards[id] || {};
+            const isUpdate = Boolean(existingById[id]);
 
-          const nationalId = String(pickCol(row, ["الرقم القومي", "القومي", "nationalId"])).trim() || prevPriv.nationalId || "";
-          const phone = String(pickCol(row, ["الهاتف", "التليفون", "الموبايل", "phone"])).trim() || prevPriv.phone || "";
+            const isBlack = /بلاك|black|موقوف|مفصول/i.test(statusRaw);
+            const status = isBlack ? "blacklisted" : "active";
 
-          updates[`public_guards/${id}`] = {
-            id,
-            name: name || prevPub.name || "حارس",
-            nickname,
-            building: building || prevPub.building || "—",
-            status,
-            blackReason,
-            startDate,
-            dayOff,
-            children,
-            securityCheck,
-            drugTest,
-            drugTestDate,
-            perks,
-            avatar: prevPub.avatar || "",
-            avgRating: Number(prevPub.avgRating || 0),
-            approvedCount: Number(prevPub.approvedCount || 0),
-            updatedAt: Date.now()
-          };
+            updates[`public_guards/${id}`] = {
+              id,
+              name,
+              nickname: prevPub.nickname || "",
+              building,
+              status,
+              blackReason: isBlack ? (note || prevPub.blackReason || "") : "",
+              startDate: prevPub.startDate || "",
+              dayOff: prevPub.dayOff || "",
+              children: prevPub.children ?? 0,
+              securityCheck: prevPub.securityCheck || "لا",
+              drugTest: prevPub.drugTest || "لا",
+              drugTestDate: prevPub.drugTestDate || "",
+              perks: !isBlack ? (note || prevPub.perks || "") : (prevPub.perks || ""),
+              avatar: prevPub.avatar || "",
+              avgRating: Number(prevPub.avgRating || 0),
+              approvedCount: Number(prevPub.approvedCount || 0),
+              updatedAt: Date.now()
+            };
 
-          updates[`private_guards/${id}`] = {
-            nationalId,
-            phone,
-            idImages: Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [],
-            updatedAt: Date.now()
-          };
+            updates[`private_guards/${id}`] = {
+              nationalId: nid || prevPriv.nationalId || "",
+              phone: phone || prevPriv.phone || "",
+              idImages: Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [],
+              updatedAt: Date.now()
+            };
 
-          if (isUpdate) updated++; else added++;
-        });
+            if (isUpdate) updated++; else added++;
+          }
+        } else {
+          // استيراد شيت Excel عادي بأعمدة واضحة
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+          rows.forEach((row, idx) => {
+            const name = String(pickCol(row, ["الاسم", "الاسم الكامل", "name", "guard_name"])).trim();
+            const building = String(pickCol(row, ["البرج", "العمارة", "العمارة / البرج", "building", "tower"])).trim();
+            if (!name && !building) { skipped++; return; }
 
+            const rawId = String(pickCol(row, ["المعرف", "id"])).trim();
+            const matchedKey = `${name.toLowerCase()}__${building.toLowerCase()}`;
+            const id = (rawId && existingById[rawId]) ? rawId : (existingByNameBuilding[matchedKey] || rawId || `g_${Date.now()}_${idx}`);
+            const prevPub = existingById[id] || {};
+            const prevPriv = privGuards[id] || {};
+            const isUpdate = Boolean(existingById[id]);
+
+            const statusRaw = String(pickCol(row, ["الحالة", "status"])).trim();
+            const status = /بلاك|black/i.test(statusRaw) ? "blacklisted" : "active";
+
+            const secRaw = String(pickCol(row, ["الاستعلام الأمني", "استعلام أمني", "security", "securityCheck"])).trim();
+            const securityCheck = /^(نعم|yes|true|1|تم)$/i.test(secRaw) ? "نعم" : "لا";
+
+            const drugRaw = String(pickCol(row, ["تحليل مخدرات", "المخدرات", "drug", "drugTest"])).trim();
+            const drugTest = /^(تم|نعم|yes|true|1)$/i.test(drugRaw) ? "تم" : "لا";
+            const drugTestDate = drugTest === "تم" ? (normalizeDateInput(pickCol(row, ["تاريخ التحليل", "تاريخ آخر تحليل مخدرات", "drugTestDate"])) || prevPub.drugTestDate || "") : "";
+
+            const startDate = normalizeDateInput(pickCol(row, ["تاريخ التعيين", "التعيين", "startDate"])) || prevPub.startDate || "";
+            const childrenVal = parseInt(pickCol(row, ["الأبناء", "عدد الأبناء", "children"]), 10);
+            const children = Number.isFinite(childrenVal) && childrenVal >= 0 ? childrenVal : (prevPub.children ?? 0);
+
+            const nickname = String(pickCol(row, ["الشهرة", "اسم الشهرة", "nickname"])).trim() || prevPub.nickname || "";
+            const dayOff = String(pickCol(row, ["الإجازة", "الإجازة الأسبوعية", "dayOff"])).trim() || prevPub.dayOff || "";
+            const perks = String(pickCol(row, ["المميزات", "أبرز المميزات", "perks"])).trim() || prevPub.perks || "";
+            const blackReason = status === "blacklisted"
+              ? (String(pickCol(row, ["سبب البلاك ليست", "البلاك ليست", "blackReason"])).trim() || prevPub.blackReason || "")
+              : "";
+
+            const nationalId = String(pickCol(row, ["الرقم القومي", "القومي", "nationalId"])).trim() || prevPriv.nationalId || "";
+            const phone = String(pickCol(row, ["الهاتف", "التليفون", "الموبايل", "phone"])).trim() || prevPriv.phone || "";
+
+            updates[`public_guards/${id}`] = {
+              id,
+              name: name || prevPub.name || "حارس",
+              nickname,
+              building: building || prevPub.building || "—",
+              status,
+              blackReason,
+              startDate,
+              dayOff,
+              children,
+              securityCheck,
+              drugTest,
+              drugTestDate,
+              perks,
+              avatar: prevPub.avatar || "",
+              avgRating: Number(prevPub.avgRating || 0),
+              approvedCount: Number(prevPub.approvedCount || 0),
+              updatedAt: Date.now()
+            };
+
+            updates[`private_guards/${id}`] = {
+              nationalId,
+              phone,
+              idImages: Array.isArray(prevPriv.idImages) ? prevPriv.idImages : [],
+              updatedAt: Date.now()
+            };
+
+            if (isUpdate) updated++; else added++;
+          });
+        }
+
+        if (!added && !updated) return toast("لم يتم العثور على صفوف حراس صالحة");
         await db.ref().update(updates);
         toast(`تم الاستيراد: ${added} جديد، ${updated} تحديث${skipped ? `، ${skipped} متجاهل` : ""}`);
       } catch (err) {
