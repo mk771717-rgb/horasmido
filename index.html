@@ -469,7 +469,7 @@
         <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" placeholder="0" /></div>
         <div>
           <label>الاستعلام الأمني</label>
-          <select id="gSecurityCheck"><option value="لا">لا</option><option value="نعم">نعم</option></select>
+          <select id="gSecurityCheck"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select>
         </div>
         <div>
           <label>تحليل المخدرات</label>
@@ -537,7 +537,7 @@
         </div>
         <div>
           <label>الاستعلام الأمني</label>
-          <select id="cSecurity"><option value="لا">لا</option><option value="نعم">نعم</option></select>
+          <select id="cSecurity"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select>
         </div>
         <div>
           <label>تحليل المخدرات</label>
@@ -614,6 +614,17 @@
     };
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const safeFilePart = (s) => (String(s || "guard").trim().replace(/[\\/:*?"<>|]+/g, "_") || "guard");
+
+    function normalizeSecurityStatus(val) {
+      const s = String(val ?? "").trim().toLowerCase();
+      if (s === "تم الاستعلام" || s === "نعم" || s === "yes" || s === "true" || s === "1" || s === "تم") {
+        return "تم الاستعلام";
+      }
+      return "جاري";
+    }
+    function securityPillClass(val) {
+      return normalizeSecurityStatus(val) === "تم الاستعلام" ? "ok" : "warn";
+    }
 
     function monthLabel(ym) {
       const parts = String(ym || "").split("-");
@@ -782,7 +793,7 @@
         "تاريخ التعيين": "2026-01-01",
         "الإجازة": "الجمعة",
         "الأبناء": 2,
-        "استعلام أمني": "نعم",
+        "استعلام أمني": "تم الاستعلام",
         "تحليل مخدرات": "تم",
         "تاريخ التحليل": "2026-10-01",
         "المميزات": "انضباط وأمانة",
@@ -838,7 +849,6 @@
         const updates = {};
         let added = 0, updated = 0, skipped = 0;
 
-        // اكتشاف هل الشيت كشف ميدو المدمج (يحتوي على "اسم الحارس" أو "رقم البرج")
         let headerRowIdx = -1;
         for (let r = 0; r < Math.min(matrix.length, 6); r++) {
           const joined = (matrix[r] || []).join(" ");
@@ -897,7 +907,7 @@
               startDate: prevPub.startDate || "",
               dayOff: prevPub.dayOff || "",
               children: prevPub.children ?? 0,
-              securityCheck: prevPub.securityCheck || "لا",
+              securityCheck: normalizeSecurityStatus(prevPub.securityCheck),
               drugTest: prevPub.drugTest || "لا",
               drugTestDate: prevPub.drugTestDate || "",
               perks: !isBlack ? (note || prevPub.perks || "") : (prevPub.perks || ""),
@@ -917,7 +927,6 @@
             if (isUpdate) updated++; else added++;
           }
         } else {
-          // استيراد شيت Excel عادي بأعمدة واضحة
           const rows = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
           rows.forEach((row, idx) => {
             const name = String(pickCol(row, ["الاسم", "الاسم الكامل", "name", "guard_name"])).trim();
@@ -934,8 +943,8 @@
             const statusRaw = String(pickCol(row, ["الحالة", "status"])).trim();
             const status = /بلاك|black/i.test(statusRaw) ? "blacklisted" : "active";
 
-            const secRaw = String(pickCol(row, ["الاستعلام الأمني", "استعلام أمني", "security", "securityCheck"])).trim();
-            const securityCheck = /^(نعم|yes|true|1|تم)$/i.test(secRaw) ? "نعم" : "لا";
+            const secRaw = pickCol(row, ["الاستعلام الأمني", "استعلام أمني", "security", "securityCheck"]);
+            const securityCheck = normalizeSecurityStatus(secRaw);
 
             const drugRaw = String(pickCol(row, ["تحليل مخدرات", "المخدرات", "drug", "drugTest"])).trim();
             const drugTest = /^(تم|نعم|yes|true|1)$/i.test(drugRaw) ? "تم" : "لا";
@@ -1004,7 +1013,7 @@
         return `<tr>
           <td>${esc(g.id)}</td><td>${esc(g.name)}</td><td>${esc(g.nickname || "")}</td><td>${esc(g.building || "")}</td>
           <td>${g.status === "blacklisted" ? "بلاك ليست" : "نشط"}</td><td>${esc(formatDate(g.startDate))}</td>
-          <td>${esc(g.dayOff || "")}</td><td>${Number(g.children ?? 0)}</td><td>${esc(g.securityCheck || "لا")}</td>
+          <td>${esc(g.dayOff || "")}</td><td>${Number(g.children ?? 0)}</td><td>${esc(normalizeSecurityStatus(g.securityCheck))}</td>
           <td>${esc(g.drugTest || "لا")}</td><td>${esc(g.drugTest === "تم" ? formatDate(g.drugTestDate) : "")}</td>
           <td>${esc(drugAgo)}</td><td>${esc(g.perks || "")}</td><td>${esc(g.blackReason || "")}</td>
           <td>${Number(g.avgRating || 0)}</td><td>${Number(g.approvedCount || 0)}</td>
@@ -1146,14 +1155,14 @@
       if (!checkAdminPass()) return;
       $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; gIdFrontB64 = ""; gIdBackB64 = "";
       $("gAvatarPrev").classList.add("hidden"); $("gChildren").value = 0;
-      $("gSecurityCheck").value = "لا"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = "";
+      $("gSecurityCheck").value = "جاري"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = "";
       $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
         $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || "";
         $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || "";
         $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || "";
-        $("gSecurityCheck").value = p.securityCheck === "نعم" ? "نعم" : "لا";
+        $("gSecurityCheck").value = normalizeSecurityStatus(p.securityCheck);
         $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا";
         $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : "";
         $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || "";
@@ -1176,7 +1185,7 @@
         $("candTitle").textContent = "تعديل بيانات المرشح";
         $("cId").value = id; $("cName").value = c.name || ""; $("cNick").value = c.nickname || "";
         $("cAge").value = c.age ?? ""; $("cExp").value = c.experience || ""; $("cStatus").value = c.status || "available";
-        $("cSecurity").value = c.securityCheck === "نعم" ? "نعم" : "لا";
+        $("cSecurity").value = normalizeSecurityStatus(c.securityCheck);
         $("cDrug").value = c.drugTest === "تم" ? "تم" : "لا";
         $("cDrugDate").value = c.drugTest === "تم" ? (c.drugTestDate || "") : "";
         $("cNationalId").value = pr.nationalId || ""; $("cPhone").value = pr.phone || ""; $("cNotes").value = c.notes || "";
@@ -1204,7 +1213,7 @@
           dayOff: "الجمعة",
           children: 0,
           age: candData.age || "",
-          securityCheck: candData.securityCheck || "لا",
+          securityCheck: normalizeSecurityStatus(candData.securityCheck),
           drugTest: candData.drugTest || "لا",
           drugTestDate: candData.drugTest === "تم" ? (candData.drugTestDate || "") : "",
           perks: candData.notes || candData.experience || "",
@@ -1240,7 +1249,7 @@
         age: $("cAge").value ? (parseInt($("cAge").value, 10) || "") : "",
         experience: $("cExp").value.trim(),
         status,
-        securityCheck: $("cSecurity").value === "نعم" ? "نعم" : "لا",
+        securityCheck: normalizeSecurityStatus($("cSecurity").value),
         drugTest,
         drugTestDate: drugTest === "تم" ? ($("cDrugDate").value || "") : "",
         notes: $("cNotes").value.trim(),
@@ -1311,7 +1320,7 @@
       const back = gIdBackB64 || prevImgs[1] || "";
       const finalIdImgs = [front, back].filter(Boolean);
       const childrenCount = Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0);
-      const securityCheck = $("gSecurityCheck").value === "نعم" ? "نعم" : "لا";
+      const securityCheck = normalizeSecurityStatus($("gSecurityCheck").value);
       const drugTest = $("gDrugTest").value === "تم" ? "تم" : "لا";
       const drugTestDate = drugTest === "تم" ? ($("gDrugTestDate").value || "") : "";
       const startDate = $("gStart").value || ep.startDate || "";
@@ -1434,7 +1443,8 @@
         const drugDone = g.drugTest === "تم";
         const drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
         const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
-        const secCls = checkPillClass(g.securityCheck, "نعم");
+        const secLabel = normalizeSecurityStatus(g.securityCheck);
+        const secCls = securityPillClass(g.securityCheck);
         const drugCls = checkPillClass(g.drugTest, "تم");
         const banner = isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
@@ -1448,7 +1458,7 @@
             <div class="meta-pills">
               <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> تعيين: ${formatDate(g.startDate)}</span>
               <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
-              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(g.securityCheck || "لا")}</span>
+              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
               <span class="meta-pill ${drugCls}">تحليل مخدرات: ${esc(drugTxt)}</span>
               <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
@@ -1483,7 +1493,8 @@
         const hired = c.status === "hired";
         const drugDone = c.drugTest === "تم";
         const drugAgo = drugDone && c.drugTestDate ? formatAgo(c.drugTestDate) : "";
-        const secCls = checkPillClass(c.securityCheck, "نعم");
+        const secLabel = normalizeSecurityStatus(c.securityCheck);
+        const secCls = securityPillClass(c.securityCheck);
         const drugCls = checkPillClass(c.drugTest, "تم");
         return `
           <div class="g-card">
@@ -1495,7 +1506,7 @@
             </div>
             <div class="meta-pills">
               <span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? `تم التعيين${c.building ? " (" + esc(c.building) + ")" : ""}` : "متاح للترشيح"}</span>
-              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(c.securityCheck || "لا")}</span>
+              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
               <span class="meta-pill ${drugCls}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (c.drugTest || "لا"))}</span>
               <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
             </div>
