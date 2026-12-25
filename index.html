@@ -140,7 +140,7 @@
     input, textarea, select { width: 100%; padding: 8px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 12.5px; color: var(--ink); }
     select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-left: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 9px center; background-size: 14px; }
     input[type="date"] { direction: ltr; text-align: right; }
-    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .thumbs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
     .thumbs img { width: 92px; height: 60px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
     .id-vault { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
     .id-vault-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -312,7 +312,14 @@
         <div><label>الهاتف / الطوارئ (يظهر للسكان)</label><input id="gPhone" placeholder="01xxxxxxxxx" /></div>
         <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
         <div style="grid-column:1/-1;"><label>سبب الإدراج في البلاك ليست</label><input id="gBlackReason" placeholder="مثال: إنهاء الخدمة لمخالفة جسيمة" /></div>
-        <div><label>الصورة الشخصية</label><input type="file" id="gAvatar" accept="image/*" /><div class="thumbs"><img id="gAvatarPrev" class="hidden" alt="" /></div></div>
+        <div>
+          <label>الصورة الشخصية</label>
+          <input type="file" id="gAvatar" accept="image/*" />
+          <div class="thumbs">
+            <img id="gAvatarPrev" class="hidden" alt="" />
+            <button type="button" class="btn btn-danger btn-sm hidden" id="removeAvatarBtn" onclick="clearGuardAvatar()">حذف الصورة</button>
+          </div>
+        </div>
         <div><label>صورة البطاقة — الوجه (سري)</label><input type="file" id="gIdFront" accept="image/*" /></div>
         <div><label>صورة البطاقة — الظهر (سري)</label><input type="file" id="gIdBack" accept="image/*" /></div>
         <div class="id-vault" id="idVaultBox">
@@ -374,7 +381,7 @@
     const db = firebase.database();
 
     let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {}, reviewsArchive = {};
-    let selectedMonth = "current", avatarB64 = "", gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all", cIdFrontB64 = "", cIdBackB64 = "";
+    let selectedMonth = "current", avatarB64 = "", removeAvatarFlag = false, gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all", cIdFrontB64 = "", cIdBackB64 = "";
     let currentLightbox = { src: "", filename: "id-card.jpg" };
     const openGuardIds = new Set();
     const $ = (id) => document.getElementById(id);
@@ -385,6 +392,16 @@
     const normText = (v) => String(v ?? "").toLowerCase().trim();
     const normDigits = (v) => String(v ?? "").replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
     const telHref = (phone) => { const d = normDigits(phone); return d ? `tel:${d}` : ""; };
+
+    window.clearGuardAvatar = () => {
+      avatarB64 = "";
+      removeAvatarFlag = true;
+      $("gAvatar").value = "";
+      $("gAvatarPrev").src = "";
+      $("gAvatarPrev").classList.add("hidden");
+      $("removeAvatarBtn").classList.add("hidden");
+      toast("سيتم حذف الصورة عند الحفظ");
+    };
 
     window.toggleGuardCard = (id) => { if (openGuardIds.has(id)) openGuardIds.delete(id); else openGuardIds.add(id); render(); };
     function matchesGuardSearch(g, q) {
@@ -528,7 +545,14 @@
     function compress(file, maxW = 900, q = 0.72) {
       return new Promise((res) => { const r = new FileReader(); r.onload = (e) => { const img = new Image(); img.onload = () => { const s = Math.min(1, maxW / img.width); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; img.src = e.target.result; }; r.readAsDataURL(file); });
     }
-    $("gAvatar").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; avatarB64 = await compress(f, 360, 0.7); $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); });
+    $("gAvatar").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      avatarB64 = await compress(f, 360, 0.7);
+      removeAvatarFlag = false;
+      $("gAvatarPrev").src = avatarB64;
+      $("gAvatarPrev").classList.remove("hidden");
+      $("removeAvatarBtn").classList.remove("hidden");
+    });
     $("gIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdFrontB64 = await compress(f, 1100, 0.78); renderIdVault(); });
     $("gIdBack").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdBackB64 = await compress(f, 1100, 0.78); renderIdVault(); });
     $("cIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; cIdFrontB64 = await compress(f, 1100, 0.78); renderCandIdVault(); });
@@ -536,12 +560,14 @@
 
     window.openDrawer = (id = "") => {
       if (!checkAdminPass()) return;
-      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; gIdFrontB64 = ""; gIdBackB64 = ""; $("gAvatarPrev").classList.add("hidden"); $("gChildren").value = 0; $("gSecurityCheck").value = "جاري"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = ""; $("drawerTitle").textContent = "إضافة حارس جديد";
+      $("guardForm").reset(); $("gId").value = ""; avatarB64 = ""; removeAvatarFlag = false; gIdFrontB64 = ""; gIdBackB64 = "";
+      $("gAvatarPrev").src = ""; $("gAvatarPrev").classList.add("hidden"); $("removeAvatarBtn").classList.add("hidden");
+      $("gChildren").value = 0; $("gSecurityCheck").value = "جاري"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = ""; $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
         const p = pubGuards[id] || {}, pr = privGuards[id] || {};
         $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || ""; $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || ""; $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || ""; $("gSecurityCheck").value = normalizeSecurityStatus(p.securityCheck); $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا"; $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : ""; $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || p.phone || ""; avatarB64 = p.avatar || "";
         const imgs = Array.isArray(pr.idImages) ? pr.idImages : []; gIdFrontB64 = imgs[0] || ""; gIdBackB64 = imgs[1] || "";
-        if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); }
+        if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); $("removeAvatarBtn").classList.remove("hidden"); }
         $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
       }
       syncDrugDateField(); renderIdVault(); $("drawerBackdrop").classList.remove("hidden");
@@ -597,8 +623,9 @@
       e.preventDefault(); if (!checkAdminPass()) return;
       const id = $("gId").value || ("g_" + Date.now()), ep = pubGuards[id] || {}, er = privGuards[id] || {}, status = $("gStatus").value;
       const phone = $("gPhone").value.trim(), prevImgs = Array.isArray(er.idImages) ? er.idImages : [], drugTest = $("gDrugTest").value === "تم" ? "تم" : "لا";
+      const finalAvatar = removeAvatarFlag ? "" : (avatarB64 || ep.avatar || "");
       await Promise.all([
-        db.ref(`public_guards/${id}`).update({ id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(), phone, status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "", startDate: $("gStart").value || ep.startDate || "", dayOff: $("gOff").value.trim(), children: Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0), securityCheck: normalizeSecurityStatus($("gSecurityCheck").value), drugTest, drugTestDate: drugTest === "تم" ? ($("gDrugTestDate").value || "") : "", perks: $("gPerks").value.trim(), avatar: avatarB64 || ep.avatar || "", avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0, updatedAt: Date.now() }),
+        db.ref(`public_guards/${id}`).update({ id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(), phone, status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "", startDate: $("gStart").value || ep.startDate || "", dayOff: $("gOff").value.trim(), children: Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0), securityCheck: normalizeSecurityStatus($("gSecurityCheck").value), drugTest, drugTestDate: drugTest === "تم" ? ($("gDrugTestDate").value || "") : "", perks: $("gPerks").value.trim(), avatar: finalAvatar, avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0, updatedAt: Date.now() }),
         db.ref(`private_guards/${id}`).update({ nationalId: $("gNationalId").value.trim(), phone, idImages: [gIdFrontB64 || prevImgs[0] || "", gIdBackB64 || prevImgs[1] || ""].filter(Boolean), updatedAt: Date.now() })
       ]);
       closeDrawer(); toast("تم الحفظ والمزامنة");
