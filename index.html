@@ -12,6 +12,7 @@
       --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8; --ink: #0d231d; --muted: #5d736c;
       --emerald: #0b6e56; --emerald-2: #129b76; --mint: #e3f5ee; --gold: #d99b16; --gold-off: #d6dfd9;
       --warn-bg: #fff4db; --warn-ink: #9c6200; --danger: #cf3b3b; --danger-bg: #fdecec;
+      --arch-bg: #e7eef4; --arch-ink: #2c4a63;
       --line: rgba(13, 35, 29, 0.08); --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
       --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
     }
@@ -95,6 +96,7 @@
     .g-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
     .g-card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
     .g-card.is-warn { border-color: rgba(217, 155, 22, 0.35); }
+    .g-card.is-arch { border-color: rgba(44, 74, 99, 0.28); background: #f8fbfe; }
     .g-card.is-open .g-details { display: grid; gap: 9px; }
     .g-card.is-open .g-chev { transform: rotate(180deg); }
     .g-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; user-select: none; min-width: 0; max-width: 100%; }
@@ -113,6 +115,7 @@
     .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
     .meta-pill.danger { background: var(--danger-bg); border-color: rgba(207,59,59,0.25); color: var(--danger); }
     .meta-pill.booked { background: #e8eefc; border-color: rgba(37,99,235,0.25); color: #1d4ed8; }
+    .meta-pill.arch { background: var(--arch-bg); border-color: rgba(44,74,99,0.22); color: var(--arch-ink); }
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
     .star-ico { width: 14px; height: 14px; color: var(--gold-off); }
     .star-ico.on { color: var(--gold); }
@@ -120,14 +123,19 @@
     .admin-crit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
     .admin-crit-card { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 800; }
     .admin-crit-score { color: #8a5a00; font-weight: 900; white-space: nowrap; }
+    .history-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 5px; }
+    .history-row { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; font-weight: 800; border-bottom: 1px dashed var(--line); padding-bottom: 4px; }
+    .history-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .status-banner { border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
     .st-black { background: var(--danger-bg); color: var(--danger); }
     .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .st-arch { background: var(--arch-bg); color: var(--arch-ink); }
     .secret-strip { background: var(--surface-2); border: 1px dashed rgba(11,110,86,0.22); border-radius: 12px; padding: 8px 10px; font-size: 11.5px; color: #2b453d; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .g-actions { display: flex; gap: 7px; flex-wrap: wrap; }
     .btn { border: 0; border-radius: 11px; padding: 8px 11px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; flex: 1; text-align: center; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+    .btn-warn { background: var(--warn-bg); color: var(--warn-ink); }
     .btn-danger { background: var(--danger-bg); color: var(--danger); }
     .rev-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
     .pill-pending { background: var(--warn-bg); color: var(--warn-ink); padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
@@ -174,6 +182,7 @@
     <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></symbol>
     <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
     <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
+    <symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="5" rx="1"/><path d="M4 9v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9"/><path d="M10 13h4"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
     <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
@@ -208,7 +217,7 @@
             </select>
           </div>
           <h2>ملفات الحراس والاعتماد</h2>
-          <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية مع إمكانية عرض وتحميل صور البطاقة (وش وضهر).</p>
+          <p>البطاقات والرقم القومي وهوية السكان محفوظة في مسارات سرية.</p>
           <div class="hero-star" id="heroStarBox">
             <div class="hero-star-trophy"><svg class="ico-lg"><use href="#i-trophy"/></svg></div>
             <div class="hero-star-body">
@@ -246,6 +255,7 @@
             <button class="chip-btn active" data-f="all" onclick="setFilter('all')">الكل</button>
             <button class="chip-btn" data-f="warning" onclick="setFilter('warning')"><svg class="ico"><use href="#i-warn"/></svg> تحذيرات (≤3)</button>
             <button class="chip-btn" data-f="blacklist" onclick="setFilter('blacklist')"><svg class="ico"><use href="#i-ban"/></svg> بلاك ليست</button>
+            <button class="chip-btn" data-f="archive" onclick="setFilter('archive')"><svg class="ico"><use href="#i-archive"/></svg> أرشيف</button>
           </div>
         </div>
         <div class="search-bar">
@@ -272,19 +282,18 @@
     </section>
 
     <section id="view-requests" class="hidden">
-      <div class="section-head"><h3><svg class="ico"><use href="#i-inbox"/></svg> طلبات السكان لاختيار حارس</h3><span class="g-meta">يمكنك الموافقة وتحويل المرشح لحارس فعلي أو رفض الطلب</span></div>
+      <div class="section-head"><h3><svg class="ico"><use href="#i-inbox"/></svg> طلبات السكان لاختيار حارس</h3></div>
       <div id="requestsBox"></div>
     </section>
 
     <section id="view-reviews" class="hidden">
-      <div class="section-head"><h3><svg class="ico"><use href="#i-check"/></svg> مراجعة تقييمات السكان</h3><span class="g-meta">الخصوصية مفعّلة: «ساكن برج ...» بدون رقم الشقة، والهاتف هنا فقط</span></div>
+      <div class="section-head"><h3><svg class="ico"><use href="#i-check"/></svg> مراجعة تقييمات السكان</h3></div>
       <div id="reviewsBox"></div>
     </section>
 
     <section id="view-share" class="hidden">
       <div class="rev-card">
         <h3 style="margin:0 0 6px;display:inline-flex;align-items:center;gap:6px;"><svg class="ico"><use href="#i-link"/></svg> رابط بوابة السكان</h3>
-        <p class="g-meta" style="margin:0 0 12px;">مخصص للتقييم والاطلاع على الترتيب والتحذيرات والبلاك ليست وطلب حارس من المرشحين.</p>
         <input readonly value="https://mk771717-rgb.github.io/horasmido/residents.html" onclick="this.select()" />
         <div style="margin-top:12px;"><button class="btn btn-primary" style="width:100%;" type="button" onclick="copyShare()"><svg class="ico"><use href="#i-link"/></svg> نسخ الرابط</button></div>
       </div>
@@ -298,20 +307,20 @@
       <div class="section-head"><h3 id="drawerTitle">إضافة حارس جديد</h3><button class="btn btn-soft" style="flex:0;" type="button" onclick="closeDrawer()">إغلاق</button></div>
       <form id="guardForm" class="form-grid">
         <input type="hidden" id="gId" />
-        <div><label>الاسم الكامل</label><input id="gName" required placeholder="إبراهيم فتحي حسن" /></div>
-        <div><label>اسم الشهرة (اختياري)</label><input id="gNickname" placeholder="مثال: أبو كريم / هيما" /></div>
-        <div><label>العمارة / البرج</label><input id="gBuilding" required placeholder="عمارة 3" /></div>
+        <div><label>الاسم الكامل</label><input id="gName" required /></div>
+        <div><label>اسم الشهرة (اختياري)</label><input id="gNickname" /></div>
+        <div><label>العمارة / البرج</label><input id="gBuilding" required /></div>
         <div><label>حالة الحارس</label><select id="gStatus"><option value="active">نشط (طبيعي)</option><option value="blacklisted">قائمة سوداء (بلاك ليست)</option></select></div>
         <div><label>تاريخ التعيين</label><input type="date" id="gStart" /></div>
-        <div><label>الإجازة الأسبوعية</label><input id="gOff" placeholder="الجمعة" /></div>
-        <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" placeholder="0" /></div>
+        <div><label>الإجازة الأسبوعية</label><input id="gOff" /></div>
+        <div><label>عدد الأبناء</label><input type="number" id="gChildren" min="0" max="30" step="1" value="0" /></div>
         <div><label>الاستعلام الأمني</label><select id="gSecurityCheck"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select></div>
         <div><label>تحليل المخدرات</label><select id="gDrugTest"><option value="لا">لا</option><option value="تم">تم</option></select></div>
         <div class="hidden" id="drugDateBox"><label>تاريخ آخر تحليل مخدرات</label><input type="date" id="gDrugTestDate" /></div>
-        <div><label>الرقم القومي (سري)</label><input id="gNationalId" placeholder="14 رقم" /></div>
-        <div><label>الهاتف / الطوارئ (يظهر للسكان)</label><input id="gPhone" placeholder="01xxxxxxxxx" /></div>
-        <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" placeholder="انضباط، تنظيم الجراج، استلام الطرود" /></div>
-        <div style="grid-column:1/-1;"><label>سبب الإدراج في البلاك ليست</label><input id="gBlackReason" placeholder="مثال: إنهاء الخدمة لمخالفة جسيمة" /></div>
+        <div><label>الرقم القومي (سري)</label><input id="gNationalId" /></div>
+        <div><label>الهاتف / الطوارئ (يظهر للسكان)</label><input id="gPhone" /></div>
+        <div style="grid-column:1/-1;"><label>أبرز المميزات</label><input id="gPerks" /></div>
+        <div style="grid-column:1/-1;"><label>سبب الإدراج في البلاك ليست</label><input id="gBlackReason" /></div>
         <div>
           <label>الصورة الشخصية</label>
           <input type="file" id="gAvatar" accept="image/*" />
@@ -340,8 +349,8 @@
       <form id="candForm" class="form-grid">
         <input type="hidden" id="cId" />
         <div><label>الاسم الكامل</label><input id="cName" required /></div>
-        <div><label>الشهرة (اختياري)</label><input id="cNick" /></div>
-        <div><label>السن (سنة)</label><input id="cAge" min="18" max="80" step="1" /></div>
+        <div><label>الشهرة</label><input id="cNick" /></div>
+        <div><label>السن</label><input id="cAge" /></div>
         <div><label>الخبرة</label><input id="cExp" /></div>
         <div><label>الحالة</label><select id="cStatus"><option value="available">متاح للترشيح</option><option value="hired">تم التعيين</option></select></div>
         <div><label>الاستعلام الأمني</label><select id="cSecurity"><option value="جاري">جاري</option><option value="تم الاستعلام">تم الاستعلام</option></select></div>
@@ -380,7 +389,7 @@
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
-    let pubGuards = {}, privGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {}, reviewsArchive = {};
+    let pubGuards = {}, archivedGuards = {}, privGuards = {}, privArchivedGuards = {}, reviews = {}, privReviews = {}, candidates = {}, privCandidates = {}, guardRequests = {}, reviewsArchive = {};
     let selectedMonth = "current", avatarB64 = "", removeAvatarFlag = false, gIdFrontB64 = "", gIdBackB64 = "", filterMode = "all", cIdFrontB64 = "", cIdBackB64 = "";
     let currentLightbox = { src: "", filename: "id-card.jpg" };
     const openGuardIds = new Set();
@@ -393,21 +402,85 @@
     const normDigits = (v) => String(v ?? "").replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "");
     const telHref = (phone) => { const d = normDigits(phone); return d ? `tel:${d}` : ""; };
 
-    window.clearGuardAvatar = () => {
-      avatarB64 = "";
-      removeAvatarFlag = true;
-      $("gAvatar").value = "";
-      $("gAvatarPrev").src = "";
-      $("gAvatarPrev").classList.add("hidden");
-      $("removeAvatarBtn").classList.add("hidden");
-      toast("سيتم حذف الصورة عند الحفظ");
+    window.clearGuardAvatar = () => { avatarB64 = ""; removeAvatarFlag = true; $("gAvatar").value = ""; $("gAvatarPrev").src = ""; $("gAvatarPrev").classList.add("hidden"); $("removeAvatarBtn").classList.add("hidden"); toast("سيتم حذف الصورة عند الحفظ"); };
+    window.toggleGuardCard = (id) => { if (openGuardIds.has(id)) openGuardIds.delete(id); else openGuardIds.add(id); render(); };
+
+    function buildGuardMonthlyHistory(guardId) {
+      const byMonth = {};
+      const addItem = (r, fallbackMonth) => {
+        if (!r || r.guardId !== guardId || r.status !== "approved") return;
+        const ym = r.month || fallbackMonth || (r.createdAt ? new Date(r.createdAt).toISOString().slice(0, 7) : "غير محدد");
+        if (!byMonth[ym]) byMonth[ym] = { sum: 0, count: 0 };
+        byMonth[ym].sum += Number(r.overall || 0);
+        byMonth[ym].count += 1;
+      };
+      Object.values(reviews || {}).forEach((r) => addItem(r));
+      Object.entries(reviewsArchive || {}).forEach(([ym, arc]) => {
+        const list = arc && arc.reviews ? Object.values(arc.reviews) : [];
+        list.forEach((r) => addItem(r, ym));
+      });
+      return Object.entries(byMonth)
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .map(([ym, d]) => ({ month: ym, avg: Number((d.sum / d.count).toFixed(2)), count: d.count }));
+    }
+
+    window.leaveTower = async (guardId) => {
+      if (!checkAdminPass()) return;
+      const g = pubGuards[guardId]; if (!g) return;
+      const reason = prompt(`تأكيد مغادرة "${g.name}" للبرج؟ اكتب سبب المغادرة (اختياري):`, "انتهاء التعاقد / مغادرة البرج");
+      if (reason === null) return;
+      const pr = privGuards[guardId] || {};
+      const history = buildGuardMonthlyHistory(guardId);
+      const totalCount = history.reduce((s, x) => s + x.count, 0);
+      const overallAvg = totalCount ? Number((history.reduce((s, x) => s + x.avg * x.count, 0) / totalCount).toFixed(2)) : Number(g.avgRating || 0);
+      const leftAt = new Date().toISOString().slice(0, 10);
+
+      const archPayload = {
+        ...g,
+        status: "archived",
+        leftAt,
+        leaveReason: reason.trim(),
+        ratingHistory: history,
+        overallAvgRating: overallAvg,
+        totalApprovedReviews: totalCount,
+        archivedAt: Date.now()
+      };
+      const privArchPayload = {
+        nationalId: pr.nationalId || "",
+        phone: pr.phone || g.phone || "",
+        idImages: Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean) : [],
+        archivedAt: Date.now()
+      };
+      await Promise.all([
+        db.ref(`archived_guards/${guardId}`).set(archPayload),
+        db.ref(`private_guards_archive/${guardId}`).set(privArchPayload),
+        db.ref(`public_guards/${guardId}`).remove(),
+        db.ref(`private_guards/${guardId}`).remove()
+      ]);
+      toast("تم نقل الحارس للأرشيف بكل تقييماته");
     };
 
-    window.toggleGuardCard = (id) => { if (openGuardIds.has(id)) openGuardIds.delete(id); else openGuardIds.add(id); render(); };
+    window.restoreGuard = async (guardId) => {
+      if (!checkAdminPass()) return;
+      const g = archivedGuards[guardId]; if (!g) return;
+      const tower = prompt("حدد البرج / العمارة لإعادة تعيين الحارس:", g.building || "برج 1");
+      if (tower === null) return;
+      const pr = privArchivedGuards[guardId] || {};
+      const restored = { ...g, status: "active", building: tower.trim() || g.building || "—", restoredAt: Date.now() };
+      delete restored.leftAt; delete restored.leaveReason; delete restored.archivedAt;
+      await Promise.all([
+        db.ref(`public_guards/${guardId}`).set(restored),
+        db.ref(`private_guards/${guardId}`).set({ nationalId: pr.nationalId || "", phone: pr.phone || g.phone || "", idImages: Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean) : [], updatedAt: Date.now() }),
+        db.ref(`archived_guards/${guardId}`).remove(),
+        db.ref(`private_guards_archive/${guardId}`).remove()
+      ]);
+      toast("تمت إعادة الحارس للخدمة");
+    };
+
     function matchesGuardSearch(g, q) {
       const query = normText(q); if (!query) return true;
-      const pr = privGuards[g.id] || {}, qDigits = normDigits(q);
-      return [g.name, g.nickname, g.building, g.phone, g.perks, g.blackReason, pr.nationalId, pr.phone].some((f) => normText(f).includes(query))
+      const pr = privGuards[g.id] || privArchivedGuards[g.id] || {}, qDigits = normDigits(q);
+      return [g.name, g.nickname, g.building, g.phone, g.perks, g.blackReason, g.leaveReason, pr.nationalId, pr.phone].some((f) => normText(f).includes(query))
         || (qDigits && (normDigits(pr.nationalId).includes(qDigits) || normDigits(pr.phone).includes(qDigits) || normDigits(g.phone).includes(qDigits)));
     }
     function matchesCandSearch(id, c, q) {
@@ -535,24 +608,25 @@
       if (!checkAdminPass()) return;
       const now = new Date(), ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
       if (!confirm(`أرشفة وتصفير ${monthLabel(ym)}؟`)) return;
-      const updates = {}; Object.keys(pubGuards || {}).forEach((gid) => { updates[`public_guards/${gid}/avgRating`] = 0; updates[`public_guards/${gid}/approvedCount`] = 0; });
+      const revsSnap = await db.ref("reviews").get();
+      const currentRevs = revsSnap.val() || {};
+      const updates = {};
+      Object.keys(pubGuards || {}).forEach((gid) => { updates[`public_guards/${gid}/avgRating`] = 0; updates[`public_guards/${gid}/approvedCount`] = 0; });
+      if (Object.keys(currentRevs).length) {
+        const vals = Object.values(currentRevs).filter((r) => r.status === "approved");
+        const avg = vals.length ? Number((vals.reduce((s, r) => s + Number(r.overall || 0), 0) / vals.length).toFixed(2)) : 0;
+        updates[`reviews_archive/${ym}`] = { month: ym, avgRating: avg, reviews: currentRevs, archivedAt: Date.now() };
+      }
       await db.ref().update(updates);
       await Promise.all([db.ref("reviews").remove(), db.ref("reviews_private").remove(), db.ref(`resident_votes_monthly/${ym}`).remove()]);
-      selectedMonth = "current"; toast("تم التصفير");
+      selectedMonth = "current"; toast("تمت الأرشفة والتصفير");
     };
     window.setFilter = (f) => { filterMode = f; document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f)); render(); };
 
     function compress(file, maxW = 900, q = 0.72) {
       return new Promise((res) => { const r = new FileReader(); r.onload = (e) => { const img = new Image(); img.onload = () => { const s = Math.min(1, maxW / img.width); const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", q)); }; img.src = e.target.result; }; r.readAsDataURL(file); });
     }
-    $("gAvatar").addEventListener("change", async (e) => {
-      const f = e.target.files[0]; if (!f) return;
-      avatarB64 = await compress(f, 360, 0.7);
-      removeAvatarFlag = false;
-      $("gAvatarPrev").src = avatarB64;
-      $("gAvatarPrev").classList.remove("hidden");
-      $("removeAvatarBtn").classList.remove("hidden");
-    });
+    $("gAvatar").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; avatarB64 = await compress(f, 360, 0.7); removeAvatarFlag = false; $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); $("removeAvatarBtn").classList.remove("hidden"); });
     $("gIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdFrontB64 = await compress(f, 1100, 0.78); renderIdVault(); });
     $("gIdBack").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; gIdBackB64 = await compress(f, 1100, 0.78); renderIdVault(); });
     $("cIdFront").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; cIdFrontB64 = await compress(f, 1100, 0.78); renderCandIdVault(); });
@@ -564,8 +638,8 @@
       $("gAvatarPrev").src = ""; $("gAvatarPrev").classList.add("hidden"); $("removeAvatarBtn").classList.add("hidden");
       $("gChildren").value = 0; $("gSecurityCheck").value = "جاري"; $("gDrugTest").value = "لا"; $("gDrugTestDate").value = ""; $("drawerTitle").textContent = "إضافة حارس جديد";
       if (id) {
-        const p = pubGuards[id] || {}, pr = privGuards[id] || {};
-        $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || ""; $("gStatus").value = p.status || "active"; $("gBlackReason").value = p.blackReason || ""; $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || ""; $("gSecurityCheck").value = normalizeSecurityStatus(p.securityCheck); $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا"; $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : ""; $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || p.phone || ""; avatarB64 = p.avatar || "";
+        const p = pubGuards[id] || archivedGuards[id] || {}, pr = privGuards[id] || privArchivedGuards[id] || {};
+        $("gId").value = id; $("gName").value = p.name || ""; $("gNickname").value = p.nickname || ""; $("gBuilding").value = p.building || ""; $("gStatus").value = p.status === "blacklisted" ? "blacklisted" : "active"; $("gBlackReason").value = p.blackReason || ""; $("gStart").value = p.startDate || ""; $("gOff").value = p.dayOff || ""; $("gChildren").value = p.children ?? 0; $("gPerks").value = p.perks || ""; $("gSecurityCheck").value = normalizeSecurityStatus(p.securityCheck); $("gDrugTest").value = p.drugTest === "تم" ? "تم" : "لا"; $("gDrugTestDate").value = p.drugTest === "تم" ? (p.drugTestDate || "") : ""; $("gNationalId").value = pr.nationalId || ""; $("gPhone").value = pr.phone || p.phone || ""; avatarB64 = p.avatar || "";
         const imgs = Array.isArray(pr.idImages) ? pr.idImages : []; gIdFrontB64 = imgs[0] || ""; gIdBackB64 = imgs[1] || "";
         if (avatarB64) { $("gAvatarPrev").src = avatarB64; $("gAvatarPrev").classList.remove("hidden"); $("removeAvatarBtn").classList.remove("hidden"); }
         $("drawerTitle").textContent = "تعديل بيانات الحارس والملف السري";
@@ -621,28 +695,39 @@
 
     $("guardForm").addEventListener("submit", async (e) => {
       e.preventDefault(); if (!checkAdminPass()) return;
-      const id = $("gId").value || ("g_" + Date.now()), ep = pubGuards[id] || {}, er = privGuards[id] || {}, status = $("gStatus").value;
+      const id = $("gId").value || ("g_" + Date.now()), isArchived = Boolean(!pubGuards[id] && archivedGuards[id]);
+      const ep = isArchived ? archivedGuards[id] : (pubGuards[id] || {}), er = isArchived ? (privArchivedGuards[id] || {}) : (privGuards[id] || {});
+      const status = isArchived ? "archived" : $("gStatus").value;
       const phone = $("gPhone").value.trim(), prevImgs = Array.isArray(er.idImages) ? er.idImages : [], drugTest = $("gDrugTest").value === "تم" ? "تم" : "لا";
       const finalAvatar = removeAvatarFlag ? "" : (avatarB64 || ep.avatar || "");
+      const pubRef = isArchived ? `archived_guards/${id}` : `public_guards/${id}`;
+      const privRef = isArchived ? `private_guards_archive/${id}` : `private_guards/${id}`;
       await Promise.all([
-        db.ref(`public_guards/${id}`).update({ id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(), phone, status, blackReason: status === "blacklisted" ? $("gBlackReason").value.trim() : "", startDate: $("gStart").value || ep.startDate || "", dayOff: $("gOff").value.trim(), children: Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0), securityCheck: normalizeSecurityStatus($("gSecurityCheck").value), drugTest, drugTestDate: drugTest === "تم" ? ($("gDrugTestDate").value || "") : "", perks: $("gPerks").value.trim(), avatar: finalAvatar, avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0, updatedAt: Date.now() }),
-        db.ref(`private_guards/${id}`).update({ nationalId: $("gNationalId").value.trim(), phone, idImages: [gIdFrontB64 || prevImgs[0] || "", gIdBackB64 || prevImgs[1] || ""].filter(Boolean), updatedAt: Date.now() })
+        db.ref(pubRef).update({ id, name: $("gName").value.trim(), nickname: $("gNickname").value.trim(), building: $("gBuilding").value.trim(), phone, status, blackReason: $("gStatus").value === "blacklisted" ? $("gBlackReason").value.trim() : (ep.blackReason || ""), startDate: $("gStart").value || ep.startDate || "", dayOff: $("gOff").value.trim(), children: Math.max(0, parseInt($("gChildren").value ?? "0", 10) || 0), securityCheck: normalizeSecurityStatus($("gSecurityCheck").value), drugTest, drugTestDate: drugTest === "تم" ? ($("gDrugTestDate").value || "") : "", perks: $("gPerks").value.trim(), avatar: finalAvatar, avgRating: ep.avgRating || 0, approvedCount: ep.approvedCount || 0, updatedAt: Date.now() }),
+        db.ref(privRef).update({ nationalId: $("gNationalId").value.trim(), phone, idImages: [gIdFrontB64 || prevImgs[0] || "", gIdBackB64 || prevImgs[1] || ""].filter(Boolean), updatedAt: Date.now() })
       ]);
       closeDrawer(); toast("تم الحفظ والمزامنة");
     });
 
-    window.delGuard = async (id) => { if (!checkAdminPass() || !confirm("حذف الحارس؟")) return; await Promise.all([db.ref(`public_guards/${id}`).remove(), db.ref(`private_guards/${id}`).remove()]); toast("تم الحذف"); };
+    window.delGuard = async (id) => {
+      if (!checkAdminPass() || !confirm("حذف الحارس نهائياً؟")) return;
+      await Promise.all([db.ref(`public_guards/${id}`).remove(), db.ref(`private_guards/${id}`).remove(), db.ref(`archived_guards/${id}`).remove(), db.ref(`private_guards_archive/${id}`).remove()]);
+      toast("تم الحذف");
+    };
     window.approveRev = async (rid, gid) => { if (!checkAdminPass()) return; await db.ref(`reviews/${rid}`).update({ status: "approved" }); await recompute(gid); toast("تم الاعتماد"); };
     window.rejectRev = async (rid, gid) => { if (!checkAdminPass()) return; await Promise.all([db.ref(`reviews/${rid}`).remove(), db.ref(`reviews_private/${rid}`).remove()]); await recompute(gid); toast("تم الحذف"); };
     window.copyShare = async () => { await navigator.clipboard.writeText("https://mk771717-rgb.github.io/horasmido/residents.html"); toast("تم النسخ"); };
 
-    function classify(g) { const isBlack = g.status === "blacklisted"; const isWarn = !isBlack && Number(g.approvedCount || 0) > 0 && Number(g.avgRating || 0) <= 3; return { isBlack, isWarn }; }
+    function classify(g) { const isArch = g.status === "archived"; const isBlack = !isArch && g.status === "blacklisted"; const isWarn = !isArch && !isBlack && Number(g.approvedCount || 0) > 0 && Number(g.avgRating || 0) <= 3; return { isArch, isBlack, isWarn }; }
     function checkPillClass(val, okVal) { return val === okVal ? "ok" : (String(val || "").trim() === "لا" ? "danger" : "warn"); }
     function renderMonthPicker() { const keys = Object.keys(reviewsArchive || {}).sort().reverse(), picker = $("monthPicker"); picker.innerHTML = `<option value="current">الشهر الحالي</option>` + keys.map((k) => `<option value="${esc(k)}">${esc(monthLabel(k))}</option>`).join(""); if (selectedMonth !== "current" && !reviewsArchive[selectedMonth]) selectedMonth = "current"; picker.value = selectedMonth; }
 
     function render() {
       renderMonthPicker();
-      const list = Object.values(pubGuards || {});
+      const activeList = Object.values(pubGuards || {});
+      const archList = Object.values(archivedGuards || {}).map((g) => ({ ...g, status: "archived" }));
+      const sourceList = filterMode === "archive" ? archList : activeList;
+
       const revs = Object.entries(reviews || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
       const pending = revs.filter((r) => r.status === "pending");
       const reqs = Object.entries(guardRequests || {}).map(([id, r]) => ({ id, ...r })).sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
@@ -650,32 +735,34 @@
       const isArchive = selectedMonth !== "current" && reviewsArchive[selectedMonth], arc = isArchive ? reviewsArchive[selectedMonth] : null;
       $("archiveBanner").classList.toggle("hidden", !isArchive);
       if (isArchive) $("archiveBannerText").textContent = `أرشيف شهر ${monthLabel(selectedMonth)}`;
-      const rated = list.filter((g) => Number(g.avgRating || 0) > 0);
-      $("kGuards").textContent = list.length;
+      const rated = activeList.filter((g) => Number(g.avgRating || 0) > 0);
+      $("kGuards").textContent = activeList.length;
       $("kAvg").textContent = isArchive ? Number(arc.avgRating || 0).toFixed(1) : (rated.length ? (rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(1) : "0.0");
       $("navPending").textContent = pending.length; $("navPending").classList.toggle("hidden", pending.length === 0);
       $("navReq").textContent = openReqs.length; $("navReq").classList.toggle("hidden", openReqs.length === 0);
 
-      const som = list.filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0).sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
+      const som = activeList.filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0).sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
       if (som) { $("admSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`; $("admSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`; $("admSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`; }
       else { $("admSomName").textContent = "بانتظار التقييمات"; $("admSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر"; $("admSomScore").textContent = "0.0 / 5"; }
 
       const bSelect = $("buildingFilter"), prevB = bSelect ? bSelect.value : "";
-      const buildings = [...new Set(list.map((g) => String(g.building || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+      const buildings = [...new Set([...activeList, ...archList].map((g) => String(g.building || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
       if (bSelect) { bSelect.innerHTML = `<option value="">كل الأبراج</option>` + buildings.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join(""); if (buildings.includes(prevB)) bSelect.value = prevB; }
 
       const q = $("guardSearch")?.value || "", bFilter = bSelect?.value || "", sortMode = $("guardSort")?.value || "default";
-      const visible = list.filter((g) => {
-        const { isBlack, isWarn } = classify(g);
+      const visible = sourceList.filter((g) => {
+        const { isArch, isBlack, isWarn } = classify(g);
+        if (filterMode === "archive" && !isArch) return false;
         if (filterMode === "warning" && !isWarn) return false;
         if (filterMode === "blacklist" && !isBlack) return false;
         if (bFilter && String(g.building || "").trim() !== bFilter) return false;
         return matchesGuardSearch(g, q);
-      }).sort((a, b) => sortMode === "rating_desc" ? ((Number(b.avgRating||0)-Number(a.avgRating||0))||(Number(b.approvedCount||0)-Number(a.approvedCount||0))) : sortMode === "rating_asc" ? (Number(a.avgRating||0)-Number(b.avgRating||0)) : sortMode === "name" ? String(a.name||"").localeCompare(String(b.name||""),"ar") : 0);
+      }).sort((a, b) => sortMode === "rating_desc" ? ((Number(b.overallAvgRating || b.avgRating || 0) - Number(a.overallAvgRating || a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0))) : sortMode === "rating_asc" ? (Number(a.overallAvgRating || a.avgRating || 0) - Number(b.overallAvgRating || b.avgRating || 0)) : sortMode === "name" ? String(a.name||"").localeCompare(String(b.name||""),"ar") : 0);
 
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
-        const pr = privGuards[g.id] || {}, idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
-        const { isBlack, isWarn } = classify(g), isOpen = openGuardIds.has(g.id);
+        const pr = (g.status === "archived" ? privArchivedGuards[g.id] : privGuards[g.id]) || {};
+        const idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0;
+        const { isArch, isBlack, isWarn } = classify(g), isOpen = openGuardIds.has(g.id);
         const nickTxt = g.nickname ? ` <span class="g-nick">(${esc(g.nickname)})</span>` : "";
         const tenureTxt = g.startDate ? (formatAgo(g.startDate) || `تعيين ${formatDate(g.startDate)}`) : "مدة التعيين غير مسجلة";
         const rawPhone = String(pr.phone || g.phone || "").trim();
@@ -684,12 +771,21 @@
         const callBtn = callHref ? `<a class="btn btn-primary" href="${esc(callHref)}" onclick="event.stopPropagation()"><svg class="ico"><use href="#i-phone"/></svg> اتصال</a>` : "";
         const drugDone = g.drugTest === "تم", drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
         const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
-        const statusMini = isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
-        const banner = isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>` : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
-        const critAvg = getGuardCriteriaSummary(g.id);
+        const statusMini = isArch ? `<span class="meta-pill arch" style="padding:2px 6px;font-size:10px;">أرشيف</span>` : isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
+        const banner = isArch
+          ? `<div class="status-banner st-arch"><svg class="ico"><use href="#i-archive"/></svg><span>غادر البرج${g.leftAt ? " في " + formatDate(g.leftAt) : ""}${g.leaveReason ? " — " + esc(g.leaveReason) : ""}</span></div>`
+          : isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
+          : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
+        const hist = Array.isArray(g.ratingHistory) && g.ratingHistory.length ? g.ratingHistory : (isArch ? buildGuardMonthlyHistory(g.id) : []);
+        const histHtml = hist.length ? `<div class="history-box"><strong style="font-size:11.5px;">سجل التقييمات في الشهور:</strong>${hist.map((h) => `<div class="history-row"><span>${esc(monthLabel(h.month))}</span><span>${Number(h.avg || 0).toFixed(1)} / 5 (${h.count})</span></div>`).join("")}</div>` : "";
+        const critAvg = !isArch ? getGuardCriteriaSummary(g.id) : null;
         const critSummaryHtml = critAvg ? `<div class="admin-crit-grid" style="margin:0;"><div class="admin-crit-card"><span>الأمن</span><span class="admin-crit-score">${critAvg.security}/5</span></div><div class="admin-crit-card"><span>النظافة</span><span class="admin-crit-score">${critAvg.cleanliness}/5</span></div><div class="admin-crit-card"><span>التعامل</span><span class="admin-crit-score">${critAvg.conduct}/5</span></div><div class="admin-crit-card"><span>الالتزام</span><span class="admin-crit-score">${critAvg.punctuality}/5</span></div></div>` : "";
+        const scoreVal = isArch ? Number(g.overallAvgRating ?? g.avgRating ?? 0) : Number(g.avgRating || 0);
+        const actionBtns = isArch
+          ? `<button class="btn btn-primary" onclick="restoreGuard('${g.id}')">إعادة تعيين</button><button class="btn btn-soft" onclick="openDrawer('${g.id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل</button><button class="btn btn-danger" onclick="delGuard('${g.id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button>`
+          : `${callBtn}<button class="btn btn-warn" onclick="leaveTower('${g.id}')"><svg class="ico"><use href="#i-archive"/></svg> غادر البرج</button><button class="btn btn-soft" onclick="openDrawer('${g.id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل</button><button class="btn btn-danger" onclick="delGuard('${g.id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button>`;
         return `
-          <div class="g-card ${isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
+          <div class="g-card ${isArch ? "is-arch" : isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
             <div class="g-head" onclick="toggleGuardCard('${esc(g.id)}')">
               <div class="g-head-left">
                 <img class="g-avatar" src="${g.avatar || 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22/>'}" alt="" />
@@ -698,7 +794,7 @@
                   <div class="g-meta">${esc(g.building || "-")} • ${esc(tenureTxt)} • ${phoneTxt}</div>
                 </div>
               </div>
-              <div class="g-head-right">${statusMini}<span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${Number(g.avgRating || 0).toFixed(1)}</span><span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span></div>
+              <div class="g-head-right">${statusMini}<span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${scoreVal.toFixed(1)}</span><span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span></div>
             </div>
             <div class="g-details">
               <div class="meta-pills">
@@ -709,17 +805,17 @@
                 <span class="meta-pill ${checkPillClass(g.drugTest, "تم")}">تحليل مخدرات: ${esc(drugTxt)}</span>
                 <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
               </div>
-              <div class="stars-box">${renderStars(g.avgRating)}<span class="g-meta">${g.approvedCount || 0} تقييم</span></div>
+              <div class="stars-box">${renderStars(scoreVal)}<span class="g-meta">${isArch ? (g.totalApprovedReviews ?? g.approvedCount ?? 0) : (g.approvedCount || 0)} تقييم</span></div>
               ${critSummaryHtml}
+              ${histHtml}
               ${banner}
               <div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(rawPhone || "—")}</strong></span></div>
-              <div class="g-actions">${callBtn}<button class="btn btn-soft" onclick="openDrawer('${g.id}')"><svg class="ico"><use href="#i-edit"/></svg> تعديل / ملف</button><button class="btn btn-danger" onclick="delGuard('${g.id}')"><svg class="ico"><use href="#i-trash"/></svg> حذف</button></div>
+              <div class="g-actions">${actionBtns}</div>
             </div>
           </div>`;
       }).join("") : `<div class="empty"><strong>لا يوجد حراس مطابقون للبحث أو التصنيف</strong></div>`;
 
-      const candQ = $("candSearch")?.value || "";
-      const candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesCandSearch(id, c, candQ));
+      const candQ = $("candSearch")?.value || "", candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesCandSearch(id, c, candQ));
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
         const pr = privCandidates[id] || {}, idCount = Array.isArray(pr.idImages) ? pr.idImages.filter(Boolean).length : 0, hired = c.status === "hired";
         return `<div class="g-card"><div class="g-name">${esc(c.name)}</div><div class="g-meta">${esc(c.experience || "")}</div><div class="meta-pills"><span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح"}</span><span class="meta-pill">البطاقة: ${idCount}</span></div><div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(pr.phone || "—")}</strong></span></div><div class="g-actions"><button class="btn btn-soft" onclick="openCandDrawer('${id}')">تعديل</button><button class="btn btn-danger" onclick="delCand('${id}')">حذف</button></div></div>`;
@@ -728,7 +824,7 @@
       $("requestsBox").innerHTML = reqs.length ? reqs.map((r) => `<div class="rev-card"><div style="display:flex;justify-content:space-between;"><strong>${esc(r.candidateName || "مرشح")}</strong><span class="pill-pending">${esc(r.status)}</span></div><div class="g-meta">${esc(r.residentName || "")} • ${esc(r.tower || "")} • ${esc(r.residentPhone || "")}</div>${r.status === "pending" ? `<div class="g-actions" style="margin-top:8px;"><button class="btn btn-primary" onclick="approveRequest('${r.id}','${r.candidateId || ""}')">موافقة</button><button class="btn btn-danger" onclick="rejectRequest('${r.id}')">رفض</button></div>` : ""}</div>`).join("") : `<div class="empty"><div class="g-meta">لا توجد طلبات.</div></div>`;
 
       $("reviewsBox").innerHTML = revs.length ? revs.map((r) => {
-        const gObj = pubGuards[r.guardId] || {}, pr = privReviews[r.id] || {}, cr = r.criteria || {};
+        const gObj = pubGuards[r.guardId] || archivedGuards[r.guardId] || {}, pr = privReviews[r.id] || {}, cr = r.criteria || {};
         const hasCriteria = ["security", "cleanliness", "conduct", "punctuality"].some((k) => cr[k] !== undefined && cr[k] !== null);
         const critHtml = hasCriteria ? `<div class="admin-crit-grid"><div class="admin-crit-card"><span>الأمن</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.security)}<span class="admin-crit-score">${Number(cr.security||0)}/5</span></span></div><div class="admin-crit-card"><span>النظافة</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.cleanliness)}<span class="admin-crit-score">${Number(cr.cleanliness||0)}/5</span></span></div><div class="admin-crit-card"><span>التعامل</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.conduct)}<span class="admin-crit-score">${Number(cr.conduct||0)}/5</span></span></div><div class="admin-crit-card"><span>الالتزام</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.punctuality)}<span class="admin-crit-score">${Number(cr.punctuality||0)}/5</span></span></div></div>` : "";
         return `<div class="rev-card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${esc(gObj.name || "حارس")}</strong><span class="${r.status === "approved" ? "pill-ok" : "pill-pending"}">${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</span></div><div class="g-meta" style="margin-top:4px;">المتوسط: ${Number(r.overall||0).toFixed(1)}/5 • هاتف: ${esc(pr.phone || "—")}</div>${critHtml}${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}<div class="g-actions" style="margin-top:8px;">${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')">اعتماد</button>` : ""}<button class="btn btn-danger" onclick="rejectRev('${r.id}','${r.guardId}')">حذف</button></div></div>`;
@@ -738,7 +834,9 @@
     document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active")); b.classList.add("active"); const v = b.dataset.v; ["guards", "candidates", "requests", "reviews", "share"].forEach((k) => $("view-" + k).classList.toggle("hidden", k !== v)); }));
     db.ref(".info/connected").on("value", (s) => $("connLabel").textContent = s.val() ? "مباشر" : "أوفلاين");
     db.ref("public_guards").on("value", (s) => { pubGuards = s.val() || {}; render(); });
+    db.ref("archived_guards").on("value", (s) => { archivedGuards = s.val() || {}; render(); });
     db.ref("private_guards").on("value", (s) => { privGuards = s.val() || {}; render(); });
+    db.ref("private_guards_archive").on("value", (s) => { privArchivedGuards = s.val() || {}; render(); });
     db.ref("reviews").on("value", (s) => { reviews = s.val() || {}; render(); });
     db.ref("reviews_private").on("value", (s) => { privReviews = s.val() || {}; render(); });
     db.ref("reviews_archive").on("value", (s) => { reviewsArchive = s.val() || {}; render(); });
