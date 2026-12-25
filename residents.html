@@ -28,78 +28,157 @@
       --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
     }
     * { box-sizing: border-box; }
-    body {
+    html, body {
       margin: 0;
+      max-width: 100%;
+      overflow-x: clip;
       font-family: "Cairo", system-ui, sans-serif;
       background:
         radial-gradient(circle at 90% 0%, rgba(18, 155, 118, 0.13), transparent 42%),
         radial-gradient(circle at 10% 18%, rgba(11, 110, 86, 0.09), transparent 36%),
         var(--bg);
       color: var(--ink);
-      padding-bottom: 112px;
+      padding-bottom: 104px;
     }
-    .ico { width: 17px; height: 17px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .ico-lg { width: 20px; height: 20px; flex-shrink: 0; }
+    .ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ico-lg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .topbar, .wrap, main, section, .hero, .hero-grid, .section-head, .search-bar {
+      max-width: 100%;
+      min-width: 0;
+    }
+
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 18px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
     .logo {
-      width: 44px; height: 44px; border-radius: 15px;
+      width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0;
       background: linear-gradient(145deg, #084c3c, #14b88a);
       color: #fff; display: grid; place-items: center;
-      box-shadow: 0 10px 20px rgba(11, 110, 86, 0.25);
+      box-shadow: 0 8px 16px rgba(11, 110, 86, 0.22);
     }
-    .brand h1 { margin: 0; font-size: 16px; font-weight: 900; }
-    .brand p { margin: 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .brand > div { min-width: 0; }
+    .brand h1 { margin: 0; font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .live-badge {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
       background: var(--mint); color: var(--emerald);
       border: 1px solid rgba(11, 110, 86, 0.18);
-      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
     }
-    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 4px rgba(20,184,138,0.22); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 3px rgba(20,184,138,0.22); }
 
-    .wrap { max-width: 860px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; }
+    .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; }
     .hero {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
-      color: #fff; border-radius: 24px; padding: 18px; box-shadow: var(--shadow-md);
+      color: #fff; border-radius: 20px; padding: 14px; box-shadow: var(--shadow-md);
     }
-    .hero h2 { margin: 0 0 4px; font-size: 20px; font-weight: 900; }
-    .hero p { margin: 0; font-size: 12.5px; opacity: 0.92; }
+    .hero::after {
+      content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
+      background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none;
+    }
+    .hero-grid { display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 1; }
+    .hero h2 { margin: 0 0 3px; font-size: 17.5px; font-weight: 900; }
+    .hero p { margin: 0; font-size: 12px; opacity: 0.92; line-height: 1.45; }
 
-    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-    .section-head h3 { margin: 0; font-size: 16px; font-weight: 900; display: inline-flex; align-items: center; gap: 7px; }
-    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hero-star {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 14px; padding: 8px 10px; min-width: 0;
+    }
+    .hero-star-trophy {
+      width: 30px; height: 30px; border-radius: 10px;
+      background: rgba(255, 214, 92, 0.26); color: #ffd966;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .hero-star-body { min-width: 0; flex: 1; }
+    .hero-star-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+    .hero-star-lbl { font-size: 10.5px; opacity: 0.92; font-weight: 800; flex-shrink: 0; }
+    .hero-star-val {
+      font-size: 12.5px; font-weight: 900;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-star-meta {
+      font-size: 10.5px; opacity: 0.85; font-weight: 700;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .hero-star-score {
+      background: #fff3c4; color: #7a4b00; flex-shrink: 0;
+      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;
+    }
+
+    .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .section-head h3 { margin: 0; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; max-width: 100%; }
     .chip-btn {
       border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      border-radius: 999px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .chip-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
 
-    .guards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 12px; }
+    .search-bar {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px;
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 8px; box-shadow: var(--shadow-sm);
+    }
+    .search-bar input { grid-column: 1 / -1; min-width: 0; width: 100%; }
+    .search-bar select { min-width: 0; width: 100%; }
+
+    .guards-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    @media (min-width: 640px) {
+      .guards-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+    }
     .g-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
-      padding: 15px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 17px;
+      padding: 11px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+      min-width: 0; max-width: 100%;
     }
     .g-card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
     .g-card.is-warn { border-color: rgba(217, 155, 22, 0.35); }
-    .g-name { font-weight: 900; font-size: 15px; line-height: 1.3; }
-    .g-nick { color: var(--emerald); font-weight: 800; font-size: 13px; margin-top: 2px; }
-    .g-meta { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .g-card.is-open .g-details { display: grid; gap: 9px; }
+    .g-card.is-open .g-chev { transform: rotate(180deg); }
 
-    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .g-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; user-select: none; min-width: 0; max-width: 100%;
+    }
+    .g-head-left { min-width: 0; flex: 1; }
+    .g-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .g-name { font-weight: 900; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
+    .g-nick { color: var(--emerald); font-weight: 800; font-size: 12px; margin-top: 2px; }
+    .g-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; overflow-wrap: anywhere; }
+
+    .g-mini-score {
+      background: #fffaf0; border: 1px solid rgba(217,155,22,0.28);
+      color: #8a5a00; border-radius: 999px; padding: 2px 7px;
+      font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px;
+    }
+    .g-chev {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--surface-2); border: 1px solid var(--line);
+      display: grid; place-items: center; color: var(--emerald);
+      transition: transform 0.2s ease;
+    }
+    .g-details {
+      display: none;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
     .meta-pill {
       background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
-      border-radius: 12px; padding: 5px 9px; font-size: 11.5px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 11px; padding: 4px 8px; font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 4px;
     }
     .meta-pill.ok { background: var(--mint); border-color: rgba(11,110,86,0.2); color: var(--emerald); }
     .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
@@ -108,22 +187,22 @@
 
     .rate-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 13px; padding: 7px 11px;
+      background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px;
     }
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
-    .star-ico { width: 15px; height: 15px; color: var(--gold-off); }
+    .star-ico { width: 14px; height: 14px; color: var(--gold-off); }
     .star-ico.on { color: var(--gold); }
 
     .status-banner {
-      border-radius: 13px; padding: 8px 11px; font-size: 12px; font-weight: 800;
-      display: flex; align-items: flex-start; gap: 7px;
+      border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: flex-start; gap: 6px;
     }
     .st-black { background: var(--danger-bg); color: var(--danger); }
     .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
 
     .btn {
-      border: 0; border-radius: 12px; padding: 10px 12px; font-family: inherit;
-      font-weight: 800; font-size: 12.5px; cursor: pointer;
+      border: 0; border-radius: 12px; padding: 9px 12px; font-family: inherit;
+      font-weight: 800; font-size: 12px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary { background: var(--emerald); color: #fff; }
@@ -131,52 +210,67 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .rev-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 16px; box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 14px; box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
     input, textarea, select {
-      width: 100%; padding: 11px 13px; border-radius: 14px;
+      width: 100%; min-width: 0; padding: 9px 12px; border-radius: 13px;
       border: 1px solid var(--line); background: var(--surface-2);
-      font-family: inherit; font-size: 13.5px; color: var(--ink);
+      font-family: inherit; font-size: 13px; color: var(--ink);
+    }
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      padding-left: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+      background-size: 15px;
     }
     .quote {
       background: var(--surface-2); border-right: 3px solid var(--emerald-2);
-      border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; color: #223832;
+      border-radius: 11px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: #223832;
+      overflow-wrap: anywhere;
     }
 
     .dock {
-      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 40;
-      width: min(560px, calc(100% - 20px));
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 40;
+      width: min(560px, calc(100% - 16px));
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px);
-      border: 1px solid var(--line); border-radius: 22px; padding: 6px;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
-      box-shadow: 0 14px 32px rgba(13, 35, 29, 0.16);
+      border: 1px solid var(--line); border-radius: 18px; padding: 4px;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
+      box-shadow: 0 12px 28px rgba(13, 35, 29, 0.16);
     }
     .dock button {
-      border: 0; background: transparent; border-radius: 16px; padding: 9px 4px;
-      font-family: inherit; font-weight: 800; font-size: 11.5px; color: var(--muted);
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      border: 0; background: transparent; border-radius: 14px; padding: 7px 2px;
+      font-family: inherit; font-weight: 800; font-size: 10.5px; color: var(--muted);
+      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-width: 0;
     }
     .dock button.active { background: var(--mint); color: var(--emerald); }
 
-    .app-footer { text-align: center; padding: 18px 12px 12px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .app-footer { text-align: center; padding: 16px 12px 10px; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.65; }
+    .app-footer .footer-sub { display: block; font-size: 11px; font-weight: 700; opacity: 0.85; }
     .hidden { display: none !important; }
     .toast {
-      position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 70;
-      background: #073f32; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 800; box-shadow: 0 12px 26px rgba(0,0,0,0.2);
+      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 70;
+      background: #073f32; color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 26px rgba(0,0,0,0.2);
+      max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .empty {
       background: var(--surface); border: 1px dashed rgba(11,110,86,0.25);
-      border-radius: 22px; padding: 30px 18px; text-align: center; color: var(--muted); font-weight: 700;
+      border-radius: 20px; padding: 28px 16px; text-align: center; color: var(--muted); font-weight: 700;
     }
   </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="hidden">
     <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
     <symbol id="i-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></symbol>
     <symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></symbol>
@@ -184,6 +278,7 @@
     <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
   </svg>
 
   <header class="topbar">
@@ -202,11 +297,27 @@
   <main class="wrap">
     <section id="view-guards">
       <div class="hero">
-        <h2>فريق الحراسة</h2>
-        <p>متابعة بيانات الحراس والترتيب الشهري والتحذيرات والبلاك ليست.</p>
+        <div class="hero-grid">
+          <div>
+            <h2>فريق الحراسة</h2>
+            <p>متابعة بيانات الحراس والترتيب الشهري والتحذيرات والبلاك ليست.</p>
+          </div>
+
+          <div class="hero-star" id="heroStarBox">
+            <div class="hero-star-trophy"><svg class="ico-lg"><use href="#i-trophy"/></svg></div>
+            <div class="hero-star-body">
+              <div class="hero-star-line">
+                <span class="hero-star-lbl">نجم الشهر:</span>
+                <span class="hero-star-val" id="resSomName">بانتظار التقييمات</span>
+              </div>
+              <div class="hero-star-meta" id="resSomMeta">—</div>
+            </div>
+            <span class="hero-star-score" id="resSomScore">0.0 / 5</span>
+          </div>
+        </div>
       </div>
 
-      <div class="section-head" style="margin-top:12px;">
+      <div class="section-head" style="margin-top:8px;">
         <h3><svg class="ico"><use href="#i-users"/></svg> فريق الحراسة</h3>
         <div class="filters">
           <button class="chip-btn active" data-f="all" onclick="setFilter('all')">الكل</button>
@@ -214,6 +325,20 @@
           <button class="chip-btn" data-f="blacklist" onclick="setFilter('blacklist')"><svg class="ico"><use href="#i-ban"/></svg> بلاك ليست</button>
         </div>
       </div>
+
+      <div class="search-bar">
+        <input id="guardSearch" type="search" placeholder="ابحث بالاسم، الشهرة، أو البرج..." oninput="render()" />
+        <select id="buildingFilter" onchange="render()">
+          <option value="">كل الأبراج</option>
+        </select>
+        <select id="guardSort" onchange="render()">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="rating_desc">الأعلى تقييماً</option>
+          <option value="rating_asc">الأقل تقييماً</option>
+          <option value="name">الاسم (أ - ي)</option>
+        </select>
+      </div>
+
       <div class="guards-grid" id="guardsGrid"></div>
     </section>
 
@@ -221,9 +346,12 @@
       <div class="section-head">
         <h3><svg class="ico"><use href="#i-userplus"/></svg> اطلب حارس من المرشحين</h3>
       </div>
+      <div class="search-bar">
+        <input id="candSearch" type="search" placeholder="ابحث في المرشحين بالاسم أو الخبرة..." oninput="render()" />
+      </div>
       <div class="guards-grid" id="candidatesGrid"></div>
 
-      <div class="rev-card hidden" id="requestFormBox" style="margin-top:14px;">
+      <div class="rev-card hidden" id="requestFormBox" style="margin-top:12px;">
         <h3 style="margin:0 0 10px;" id="reqTitle">إرسال طلب ترشيح حارس</h3>
         <form id="requestForm" class="form-grid">
           <input type="hidden" id="reqCandId" />
@@ -233,8 +361,8 @@
           <div><label>رقم الشقة (سري للإدارة)</label><input id="reqApartment" placeholder="شقة 5" /></div>
           <div><label>رقم الهاتف (سري للإدارة)</label><input id="reqPhone" required placeholder="01xxxxxxxxx" /></div>
           <div style="grid-column:1/-1;"><label>ملاحظات إضافية</label><input id="reqNote" placeholder="مواعيد العمل أو شروط خاصة" /></div>
-          <div style="grid-column:1/-1;display:flex;gap:8px;">
-            <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-check"/></svg> إرسال الطلب</button>
+          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" style="flex:1;" type="submit"><svg class="ico"><use href="#i-check"/></svg> إرسال الطلب</button>
             <button class="btn btn-soft" type="button" onclick="$('requestFormBox').classList.add('hidden')">إلغاء</button>
           </div>
         </form>
@@ -275,13 +403,16 @@
         </form>
       </div>
 
-      <div style="margin-top:14px;">
+      <div style="margin-top:12px;">
         <div class="section-head"><h3>آراء معتمدة من السكان</h3></div>
         <div id="approvedReviewsBox"></div>
       </div>
     </section>
 
-    <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد</footer>
+    <footer class="app-footer">
+      فكرة وتنفيذ م/ محمد خالد
+      <span class="footer-sub">تحت إشراف اتحاد أبراج ميدو</span>
+    </footer>
   </main>
 
   <nav class="dock">
@@ -300,6 +431,7 @@
 
     let pubGuards = {}, candidates = {}, reviews = {};
     let filterMode = "all";
+    const openGuardIds = new Set();
     const $ = (id) => document.getElementById(id);
 
     const toast = (m) => {
@@ -307,6 +439,27 @@
       clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add("hidden"), 2800);
     };
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const normText = (v) => String(v ?? "").toLowerCase().trim();
+
+    window.toggleGuardCard = (id) => {
+      if (openGuardIds.has(id)) openGuardIds.delete(id);
+      else openGuardIds.add(id);
+      render();
+    };
+
+    function matchesPublicGuardSearch(g, q) {
+      const query = normText(q);
+      if (!query) return true;
+      return [g.name, g.nickname, g.building, g.perks, g.blackReason]
+        .some((field) => normText(field).includes(query));
+    }
+
+    function matchesPublicCandSearch(c, q) {
+      const query = normText(q);
+      if (!query) return true;
+      return [c.name, c.nickname, c.experience, c.notes]
+        .some((field) => normText(field).includes(query));
+    }
 
     function normalizeSecurityStatus(val) {
       const s = String(val ?? "").trim().toLowerCase();
@@ -409,50 +562,100 @@
     function render() {
       const list = Object.values(pubGuards || {});
 
+      const som = list
+        .filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0)
+        .sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
+
+      if (som) {
+        $("resSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`;
+        $("resSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`;
+        $("resSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`;
+      } else {
+        $("resSomName").textContent = "بانتظار التقييمات";
+        $("resSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر";
+        $("resSomScore").textContent = "0.0 / 5";
+      }
+
       const sel = $("revGuard");
       const prevVal = sel.value;
       const activeGuards = list.filter((g) => g.status !== "blacklisted");
       sel.innerHTML = activeGuards.map((g) => `<option value="${esc(g.id)}">${esc(g.name)} (${esc(g.building || "-")})</option>`).join("");
       if (prevVal && activeGuards.some((g) => g.id === prevVal)) sel.value = prevVal;
 
-      const visible = list.filter((g) => {
-        const { isBlack, isWarn } = classify(g);
-        if (filterMode === "warning") return isWarn;
-        if (filterMode === "blacklist") return isBlack;
-        return true;
-      });
+      const bSelect = $("buildingFilter");
+      const prevB = bSelect ? bSelect.value : "";
+      const buildings = [...new Set(list.map((g) => String(g.building || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+      if (bSelect) {
+        bSelect.innerHTML = `<option value="">كل الأبراج</option>` + buildings.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+        if (buildings.includes(prevB)) bSelect.value = prevB;
+      }
+
+      const q = $("guardSearch")?.value || "";
+      const bFilter = bSelect?.value || "";
+      const sortMode = $("guardSort")?.value || "default";
+
+      const visible = list
+        .filter((g) => {
+          const { isBlack, isWarn } = classify(g);
+          if (filterMode === "warning" && !isWarn) return false;
+          if (filterMode === "blacklist" && !isBlack) return false;
+          if (bFilter && String(g.building || "").trim() !== bFilter) return false;
+          return matchesPublicGuardSearch(g, q);
+        })
+        .sort((a, b) => {
+          if (sortMode === "rating_desc") return (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0));
+          if (sortMode === "rating_asc") return (Number(a.avgRating || 0) - Number(b.avgRating || 0));
+          if (sortMode === "name") return String(a.name || "").localeCompare(String(b.name || ""), "ar");
+          return 0;
+        });
 
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
         const { isBlack, isWarn } = classify(g);
+        const isOpen = openGuardIds.has(g.id);
         const secLabel = normalizeSecurityStatus(g.securityCheck);
         const secCls = securityPillClass(g.securityCheck);
         const drugDone = g.drugTest === "تم";
         const drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
         const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
+        const statusMini = isBlack
+          ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>`
+          : isWarn
+            ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>`
+            : "";
         const banner = isBlack
           ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
           : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
         return `
-          <div class="g-card ${isBlack ? "is-black" : isWarn ? "is-warn" : ""}">
-            <div>
-              <div class="g-name">${esc(g.name)}${g.nickname ? ` (${esc(g.nickname)})` : ""}</div>
-              ${g.nickname ? `<div class="g-nick">الشهرة: ${esc(g.nickname)}</div>` : ""}
+          <div class="g-card ${isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
+            <div class="g-head" onclick="toggleGuardCard('${esc(g.id)}')">
+              <div class="g-head-left">
+                <div class="g-name">${esc(g.name)}${g.nickname ? ` (${esc(g.nickname)})` : ""}</div>
+                <div class="g-meta">${esc(g.building || "—")}${g.nickname ? ` • الشهرة: ${esc(g.nickname)}` : ""}</div>
+              </div>
+              <div class="g-head-right">
+                ${statusMini}
+                <span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${Number(g.avgRating || 0).toFixed(1)}</span>
+                <span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span>
+              </div>
             </div>
-            <div class="meta-pills">
-              <span class="meta-pill">البرج: ${esc(g.building || "—")}</span>
-              <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
-              <span class="meta-pill"><svg class="ico" style="width:13px;height:13px;"><use href="#i-cal"/></svg> التعيين: ${formatDate(g.startDate)}</span>
-              ${g.startDate && formatAgo(g.startDate) ? `<span class="meta-pill">المدة: ${esc(formatAgo(g.startDate).replace(/^من\s*/, ""))}</span>` : ""}
-              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
-              <span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugTxt)}</span>
-            </div>
-            ${banner}
-            <div class="rate-row">
-              <span class="g-meta">(${Number(g.approvedCount || 0)}) ${Number(g.avgRating || 0).toFixed(1)}</span>
-              ${renderStars(g.avgRating)}
+
+            <div class="g-details">
+              <div class="meta-pills">
+                <span class="meta-pill">البرج: ${esc(g.building || "—")}</span>
+                <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
+                <span class="meta-pill"><svg class="ico" style="width:12px;height:12px;"><use href="#i-cal"/></svg> التعيين: ${formatDate(g.startDate)}</span>
+                ${g.startDate && formatAgo(g.startDate) ? `<span class="meta-pill">المدة: ${esc(formatAgo(g.startDate).replace(/^من\s*/, ""))}</span>` : ""}
+                <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
+                <span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugTxt)}</span>
+              </div>
+              ${banner}
+              <div class="rate-row">
+                <span class="g-meta">(${Number(g.approvedCount || 0)}) ${Number(g.avgRating || 0).toFixed(1)}</span>
+                ${renderStars(g.avgRating)}
+              </div>
             </div>
           </div>`;
-      }).join("") : `<div class="empty">لا يوجد حراس في هذا التصنيف</div>`;
+      }).join("") : `<div class="empty">لا يوجد حراس مطابقون للبحث أو التصنيف</div>`;
 
       const blackList = list.filter((g) => g.status === "blacklisted");
       $("blacklistGrid").innerHTML = blackList.length ? blackList.map((g) => `
@@ -462,7 +665,8 @@
           <div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(g.blackReason || "مُدرج في القائمة السوداء")}</span></div>
         </div>`).join("") : `<div class="empty">لا يوجد حراس في القائمة السوداء حالياً.</div>`;
 
-      const candEntries = Object.entries(candidates || {});
+      const candQ = $("candSearch")?.value || "";
+      const candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesPublicCandSearch(c, candQ));
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
         const hired = c.status === "hired";
         const secLabel = normalizeSecurityStatus(c.securityCheck);
@@ -483,7 +687,7 @@
               ${hired ? "تم التعيين" : "طلب هذا الحارس"}
             </button>
           </div>`;
-      }).join("") : `<div class="empty">لا يوجد مرشحون متاحون حالياً.</div>`;
+      }).join("") : `<div class="empty">لا يوجد مرشحون مطابقون للبحث.</div>`;
 
       const approved = Object.values(reviews || {}).filter((r) => r.status === "approved").sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
       $("approvedReviewsBox").innerHTML = approved.length ? approved.map((r) => {
@@ -492,7 +696,7 @@
         const who = rawTower ? `ساكن ${/^(برج|عمارة)/i.test(rawTower) ? rawTower : "برج " + rawTower}` : "مقيم بأبراج ميدو";
         return `
           <div class="rev-card" style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <strong>${esc(who)}</strong>
               <span class="meta-pill ok">${Number(r.overall || 0)}/5</span>
             </div>
