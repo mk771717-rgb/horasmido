@@ -247,6 +247,30 @@
     .star-ico.on { color: var(--gold); }
     .stars-box { display: flex; align-items: center; justify-content: space-between; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
 
+    .admin-crit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin: 8px 0;
+    }
+    .admin-crit-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 6px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .admin-crit-score {
+      color: #8a5a00;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
     .status-banner { border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
     .st-black { background: var(--danger-bg); color: var(--danger); }
     .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
@@ -767,6 +791,36 @@
       return html + `</span>`;
     }
 
+    function renderMiniStars(val) {
+      const n = Math.max(0, Math.min(5, Math.round(Number(val || 0))));
+      let s = `<span class="stars-row">`;
+      for (let i = 1; i <= 5; i++) {
+        s += `<svg class="star-ico ${i <= n ? "on" : ""}" style="width:12px;height:12px;"><use href="#i-star"/></svg>`;
+      }
+      return s + `</span>`;
+    }
+
+    function getGuardCriteriaSummary(guardId) {
+      const app = Object.values(reviews || {}).filter((r) => r.guardId === guardId && r.status === "approved" && r.criteria);
+      if (!app.length) return null;
+      const keys = ["security", "cleanliness", "conduct", "punctuality"];
+      const sums = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
+      const counts = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
+      app.forEach((r) => {
+        keys.forEach((k) => {
+          const v = Number(r.criteria[k]);
+          if (v > 0) { sums[k] += v; counts[k] += 1; }
+        });
+      });
+      const avg = {};
+      let any = false;
+      keys.forEach((k) => {
+        if (counts[k]) { avg[k] = Number((sums[k] / counts[k]).toFixed(1)); any = true; }
+        else avg[k] = 0;
+      });
+      return any ? avg : null;
+    }
+
     function downloadDataUrl(src, filename) {
       if (!src) return;
       const a = document.createElement("a"); a.href = src; a.download = filename;
@@ -909,20 +963,26 @@
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
       if (selectedMonth === "current") {
-        const rows = Object.entries(reviews || {}).map(([id, r]) => `<tr><td>${esc(id)}</td><td>${esc((pubGuards[r.guardId] || {}).name || r.guardId)}</td><td>${esc(r.overall || 0)}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
-        downloadXls(`mido-reviews-${ym}.xls`, `<h3>تقييمات ${monthLabel(ym)}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>التقييم</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
+        const rows = Object.entries(reviews || {}).map(([id, r]) => {
+          const cr = r.criteria || {};
+          return `<tr><td>${esc(id)}</td><td>${esc((pubGuards[r.guardId] || {}).name || r.guardId)}</td><td>${esc(r.overall || 0)}</td><td>${esc(cr.security || "")}</td><td>${esc(cr.cleanliness || "")}</td><td>${esc(cr.conduct || "")}</td><td>${esc(cr.punctuality || "")}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`;
+        }).join("");
+        downloadXls(`mido-reviews-${ym}.xls`, `<h3>تقييمات ${monthLabel(ym)}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>المتوسط</th><th>الأمن</th><th>النظافة</th><th>التعامل</th><th>الالتزام</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
         return;
       }
       const arc = reviewsArchive[selectedMonth]; if (!arc) return;
-      const rows = Object.entries(arc.reviews || {}).map(([id, r]) => `<tr><td>${esc(id)}</td><td>${esc(r.guardName || r.guardId || "")}</td><td>${esc(r.overall || 0)}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`).join("");
-      downloadXls(`mido-archive-${selectedMonth}.xls`, `<h3>أرشيف ${monthLabel(selectedMonth)}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>التقييم</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
+      const rows = Object.entries(arc.reviews || {}).map(([id, r]) => {
+        const cr = r.criteria || {};
+        return `<tr><td>${esc(id)}</td><td>${esc(r.guardName || r.guardId || "")}</td><td>${esc(r.overall || 0)}</td><td>${esc(cr.security || "")}</td><td>${esc(cr.cleanliness || "")}</td><td>${esc(cr.conduct || "")}</td><td>${esc(cr.punctuality || "")}</td><td>${esc(r.status || "")}</td><td>${esc(r.note || "")}</td></tr>`;
+      }).join("");
+      downloadXls(`mido-archive-${selectedMonth}.xls`, `<h3>أرشيف ${monthLabel(selectedMonth)}</h3><table border="1"><thead><tr><th>المعرف</th><th>الحارس</th><th>المتوسط</th><th>الأمن</th><th>النظافة</th><th>التعامل</th><th>الالتزام</th><th>الحالة</th><th>ملاحظة</th></tr></thead><tbody>${rows}</tbody></table>`);
     };
 
     window.resetMonthlyReviews = async () => {
       if (!checkAdminPass()) return;
       const now = new Date();
       const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      if (!confirm(`سيتم حفظ أرشيف شهر ${monthLabel(ym)} وتصدير Excel ثم تصفير التقييمات الحالية. متأكد؟`)) return;
+      if (!confirm(`سيتم حفظ أرشيف شهر ${monthLabel(ym)} وتصفير التقييمات الحالية. متأكد؟`)) return;
       const list = Object.values(pubGuards || {});
       const rated = list.filter((g) => Number(g.avgRating || 0) > 0);
       const avgAll = rated.length ? Number((rated.reduce((s,g) => s + Number(g.avgRating||0), 0) / rated.length).toFixed(2)) : 0;
@@ -1126,6 +1186,14 @@
         const secLabel = normalizeSecurityStatus(g.securityCheck);
         const statusMini = isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
         const banner = isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>` : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
+        const critAvg = getGuardCriteriaSummary(g.id);
+        const critSummaryHtml = critAvg ? `
+          <div class="admin-crit-grid" style="margin:0;">
+            <div class="admin-crit-card"><span>الأمن</span><span class="admin-crit-score">${critAvg.security}/5</span></div>
+            <div class="admin-crit-card"><span>النظافة</span><span class="admin-crit-score">${critAvg.cleanliness}/5</span></div>
+            <div class="admin-crit-card"><span>التعامل</span><span class="admin-crit-score">${critAvg.conduct}/5</span></div>
+            <div class="admin-crit-card"><span>الالتزام</span><span class="admin-crit-score">${critAvg.punctuality}/5</span></div>
+          </div>` : "";
         return `
           <div class="g-card ${isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
             <div class="g-head" onclick="toggleGuardCard('${esc(g.id)}')">
@@ -1151,6 +1219,7 @@
                 <span class="meta-pill">البطاقة: ${idCount ? `${idCount} صور` : "غير مرفقة"}</span>
               </div>
               <div class="stars-box">${renderStars(g.avgRating)}<span class="g-meta">${g.approvedCount || 0} تقييم</span></div>
+              ${critSummaryHtml}
               ${banner}
               <div class="secret-strip"><span>قومي: <strong>${esc(pr.nationalId || "—")}</strong></span><span>هاتف: <strong>${esc(pr.phone || "—")}</strong></span></div>
               <div class="g-actions">
@@ -1172,8 +1241,29 @@
       $("requestsBox").innerHTML = reqs.length ? reqs.map((r) => `<div class="rev-card"><div style="display:flex;justify-content:space-between;"><strong>${esc(r.candidateName || "مرشح")}</strong><span class="pill-pending">${esc(r.status)}</span></div><div class="g-meta">${esc(r.residentName || "")} • ${esc(r.tower || "")} • ${esc(r.residentPhone || "")}</div>${r.status === "pending" ? `<div class="g-actions" style="margin-top:8px;"><button class="btn btn-primary" onclick="approveRequest('${r.id}','${r.candidateId || ""}')">موافقة</button><button class="btn btn-danger" onclick="rejectRequest('${r.id}')">رفض</button></div>` : ""}</div>`).join("") : `<div class="empty"><div class="g-meta">لا توجد طلبات.</div></div>`;
 
       $("reviewsBox").innerHTML = revs.length ? revs.map((r) => {
-        const gObj = pubGuards[r.guardId] || {}, pr = privReviews[r.id] || {};
-        return `<div class="rev-card"><div style="display:flex;justify-content:space-between;"><strong>${esc(gObj.name || "حارس")}</strong><span class="${r.status === "approved" ? "pill-ok" : "pill-pending"}">${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</span></div><div class="g-meta">${Number(r.overall || 0)}/5 • هاتف: ${esc(pr.phone || "—")}</div>${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}<div class="g-actions" style="margin-top:8px;">${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')">اعتماد</button>` : ""}<button class="btn btn-danger" onclick="rejectRev('${r.id}','${r.guardId}')">حذف</button></div></div>`;
+        const gObj = pubGuards[r.guardId] || {}, pr = privReviews[r.id] || {}, cr = r.criteria || {};
+        const hasCriteria = ["security", "cleanliness", "conduct", "punctuality"].some((k) => cr[k] !== undefined && cr[k] !== null);
+        const critHtml = hasCriteria ? `
+          <div class="admin-crit-grid">
+            <div class="admin-crit-card"><span>الأمن</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.security)}<span class="admin-crit-score">${Number(cr.security || 0)}/5</span></span></div>
+            <div class="admin-crit-card"><span>النظافة</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.cleanliness)}<span class="admin-crit-score">${Number(cr.cleanliness || 0)}/5</span></span></div>
+            <div class="admin-crit-card"><span>التعامل</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.conduct)}<span class="admin-crit-score">${Number(cr.conduct || 0)}/5</span></span></div>
+            <div class="admin-crit-card"><span>الالتزام</span><span style="display:flex;align-items:center;gap:4px;">${renderMiniStars(cr.punctuality)}<span class="admin-crit-score">${Number(cr.punctuality || 0)}/5</span></span></div>
+          </div>` : `<div class="g-meta" style="margin-top:6px;">تقييم إجمالي قديم (بدون تفاصيل بنود)</div>`;
+        return `
+          <div class="rev-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <strong>${esc(gObj.name || "حارس")}</strong>
+              <span class="${r.status === "approved" ? "pill-ok" : "pill-pending"}">${r.status === "approved" ? "معتمد" : "قيد المراجعة"}</span>
+            </div>
+            <div class="g-meta" style="margin-top:4px;">المتوسط: ${Number(r.overall || 0).toFixed(1)}/5 • هاتف: ${esc(pr.phone || "—")}</div>
+            ${critHtml}
+            ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
+            <div class="g-actions" style="margin-top:8px;">
+              ${r.status !== "approved" ? `<button class="btn btn-primary" onclick="approveRev('${r.id}','${r.guardId}')">اعتماد</button>` : ""}
+              <button class="btn btn-danger" onclick="rejectRev('${r.id}','${r.guardId}')">حذف</button>
+            </div>
+          </div>`;
       }).join("") : `<div class="empty"><div class="g-meta">لا توجد تقييمات.</div></div>`;
     }
 
