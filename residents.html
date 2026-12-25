@@ -9,293 +9,110 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef4f1;
-      --surface: #ffffff;
-      --surface-2: #f6faf8;
-      --ink: #0d231d;
-      --muted: #5d736c;
-      --emerald: #0b6e56;
-      --emerald-2: #129b76;
-      --mint: #e3f5ee;
-      --gold: #d99b16;
-      --gold-off: #d6dfd9;
-      --warn-bg: #fff4db;
-      --warn-ink: #9c6200;
-      --danger: #cf3b3b;
-      --danger-bg: #fdecec;
-      --line: rgba(13, 35, 29, 0.08);
-      --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
+      --bg: #eef4f1; --surface: #ffffff; --surface-2: #f6faf8; --ink: #0d231d; --muted: #5d736c;
+      --emerald: #0b6e56; --emerald-2: #129b76; --mint: #e3f5ee; --gold: #d99b16; --gold-off: #d6dfd9;
+      --warn-bg: #fff4db; --warn-ink: #9c6200; --danger: #cf3b3b; --danger-bg: #fdecec;
+      --line: rgba(13, 35, 29, 0.08); --shadow-sm: 0 6px 18px rgba(13, 35, 29, 0.05);
       --shadow-md: 0 16px 36px rgba(11, 110, 86, 0.14);
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      max-width: 100%;
-      overflow-x: clip;
-      font-family: "Cairo", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 90% 0%, rgba(18, 155, 118, 0.13), transparent 42%),
-        radial-gradient(circle at 10% 18%, rgba(11, 110, 86, 0.09), transparent 36%),
-        var(--bg);
-      color: var(--ink);
-      padding-bottom: 104px;
+      margin: 0; max-width: 100%; overflow-x: clip; font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(circle at 90% 0%, rgba(18, 155, 118, 0.13), transparent 42%),
+        radial-gradient(circle at 10% 18%, rgba(11, 110, 86, 0.09), transparent 36%), var(--bg);
+      color: var(--ink); padding-bottom: 104px;
     }
     .ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
     .ico-lg { width: 18px; height: 18px; flex-shrink: 0; }
-
-    .topbar, .wrap, main, section, .hero, .hero-grid, .section-head, .search-bar {
-      max-width: 100%;
-      min-width: 0;
-    }
-
-    .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-      padding: 10px 12px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    }
+    .topbar, .wrap, main, section, .hero, .hero-grid, .section-head, .search-bar { max-width: 100%; min-width: 0; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .brand { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
-    .logo {
-      width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0;
-      background: linear-gradient(145deg, #084c3c, #14b88a);
-      color: #fff; display: grid; place-items: center;
-      box-shadow: 0 8px 16px rgba(11, 110, 86, 0.22);
-    }
+    .logo { width: 38px; height: 38px; border-radius: 13px; flex-shrink: 0; background: linear-gradient(145deg, #084c3c, #14b88a); color: #fff; display: grid; place-items: center; box-shadow: 0 8px 16px rgba(11, 110, 86, 0.22); }
     .brand > div { min-width: 0; }
     .brand h1 { margin: 0; font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .live-badge {
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;
-      background: var(--mint); color: var(--emerald);
-      border: 1px solid rgba(11, 110, 86, 0.18);
-      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
-    }
+    .live-badge { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; background: var(--mint); color: var(--emerald); border: 1px solid rgba(11, 110, 86, 0.18); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 3px rgba(20,184,138,0.22); }
-
     .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; }
-    .hero {
-      position: relative; overflow: hidden;
-      background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%);
-      color: #fff; border-radius: 20px; padding: 14px; box-shadow: var(--shadow-md);
-    }
-    .hero::after {
-      content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%;
-      background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none;
-    }
+    .hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #073f32 0%, #0b6e56 58%, #14a87e 100%); color: #fff; border-radius: 20px; padding: 14px; box-shadow: var(--shadow-md); }
+    .hero::after { content: ""; position: absolute; width: 180px; height: 180px; border-radius: 50%; background: rgba(255,255,255,0.08); top: -70px; left: -60px; pointer-events: none; }
     .hero-grid { display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 1; }
     .hero h2 { margin: 0 0 3px; font-size: 17.5px; font-weight: 900; }
     .hero p { margin: 0; font-size: 12px; opacity: 0.92; line-height: 1.45; }
-
-    .hero-star {
-      display: flex; align-items: center; gap: 9px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 14px; padding: 8px 10px; min-width: 0;
-    }
-    .hero-star-trophy {
-      width: 30px; height: 30px; border-radius: 10px;
-      background: rgba(255, 214, 92, 0.26); color: #ffd966;
-      display: grid; place-items: center; flex-shrink: 0;
-    }
+    .hero-star { display: flex; align-items: center; gap: 9px; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 14px; padding: 8px 10px; min-width: 0; }
+    .hero-star-trophy { width: 30px; height: 30px; border-radius: 10px; background: rgba(255, 214, 92, 0.26); color: #ffd966; display: grid; place-items: center; flex-shrink: 0; }
     .hero-star-body { min-width: 0; flex: 1; }
     .hero-star-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
     .hero-star-lbl { font-size: 10.5px; opacity: 0.92; font-weight: 800; flex-shrink: 0; }
-    .hero-star-val {
-      font-size: 12.5px; font-weight: 900;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .hero-star-meta {
-      font-size: 10.5px; opacity: 0.85; font-weight: 700;
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .hero-star-score {
-      background: #fff3c4; color: #7a4b00; flex-shrink: 0;
-      padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900;
-    }
-
+    .hero-star-val { font-size: 12.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-star-meta { font-size: 10.5px; opacity: 0.85; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hero-star-score { background: #fff3c4; color: #7a4b00; flex-shrink: 0; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 900; }
     .section-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
     .section-head h3 { margin: 0; font-size: 15px; font-weight: 900; display: inline-flex; align-items: center; gap: 6px; }
     .filters { display: flex; gap: 6px; flex-wrap: wrap; max-width: 100%; }
-    .chip-btn {
-      border: 1px solid var(--line); background: var(--surface); color: var(--muted);
-      border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11.5px; font-weight: 800;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
-    }
+    .chip-btn { border: 1px solid var(--line); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 5px 11px; font-family: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
     .chip-btn.active { background: var(--emerald); color: #fff; border-color: var(--emerald); }
-
-    .search-bar {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px;
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 16px; padding: 8px; box-shadow: var(--shadow-sm);
-    }
+    .search-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 8px; box-shadow: var(--shadow-sm); }
     .search-bar input { grid-column: 1 / -1; min-width: 0; width: 100%; }
     .search-bar select { min-width: 0; width: 100%; }
-
     .guards-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-    @media (min-width: 640px) {
-      .guards-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
-    }
-    .g-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 17px;
-      padding: 11px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
-      min-width: 0; max-width: 100%;
-    }
+    @media (min-width: 640px) { .guards-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); } }
+    .g-card { background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 11px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px; min-width: 0; max-width: 100%; }
     .g-card.is-black { border-color: rgba(207, 59, 59, 0.35); background: #fffafa; }
     .g-card.is-warn { border-color: rgba(217, 155, 22, 0.35); }
     .g-card.is-open .g-details { display: grid; gap: 9px; }
     .g-card.is-open .g-chev { transform: rotate(180deg); }
-
-    .g-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      cursor: pointer; user-select: none; min-width: 0; max-width: 100%;
-    }
+    .g-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; user-select: none; min-width: 0; max-width: 100%; }
     .g-head-left { min-width: 0; flex: 1; }
     .g-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .g-name { font-weight: 900; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere; }
     .g-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; overflow-wrap: anywhere; }
-
-    .g-mini-score {
-      background: #fffaf0; border: 1px solid rgba(217,155,22,0.28);
-      color: #8a5a00; border-radius: 999px; padding: 2px 7px;
-      font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px;
-    }
-    .g-chev {
-      width: 28px; height: 28px; border-radius: 9px;
-      background: var(--surface-2); border: 1px solid var(--line);
-      display: grid; place-items: center; color: var(--emerald);
-      transition: transform 0.2s ease;
-    }
+    .g-mini-score { background: #fffaf0; border: 1px solid rgba(217,155,22,0.28); color: #8a5a00; border-radius: 999px; padding: 2px 7px; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; gap: 3px; }
+    .g-chev { width: 28px; height: 28px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); display: grid; place-items: center; color: var(--emerald); transition: transform 0.2s ease; }
     .g-details { display: none; padding-top: 9px; border-top: 1px dashed var(--line); }
-
     .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-    .meta-pill {
-      background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
-      border-radius: 11px; padding: 4px 8px; font-size: 11px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
+    .meta-pill { background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); border-radius: 11px; padding: 4px 8px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
     .meta-pill.ok { background: var(--mint); border-color: rgba(11,110,86,0.2); color: var(--emerald); }
     .meta-pill.warn { background: var(--warn-bg); border-color: rgba(156,98,0,0.22); color: var(--warn-ink); }
     .meta-pill.danger { background: var(--danger-bg); border-color: rgba(207,59,59,0.25); color: var(--danger); }
     .meta-pill.booked { background: #e8eefc; border-color: rgba(37,99,235,0.25); color: #1d4ed8; }
-
-    .rate-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px;
-    }
+    .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fffaf0; border: 1px solid rgba(217,155,22,0.22); border-radius: 12px; padding: 6px 10px; }
     .stars-row { display: inline-flex; align-items: center; gap: 2px; direction: ltr; }
     .star-ico { width: 14px; height: 14px; color: var(--gold-off); }
     .star-ico.on { color: var(--gold); }
-
-    .criteria-box {
-      grid-column: 1 / -1;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px;
-      display: grid;
-      gap: 9px;
-    }
-    .criteria-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    }
-    .avg-chip {
-      background: #fffaf0; border: 1px solid rgba(217, 155, 22, 0.35); color: #8a5a00;
-      border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 900;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
-    .crit-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
-    }
+    .criteria-box { grid-column: 1 / -1; background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 12px; display: grid; gap: 9px; }
+    .criteria-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .avg-chip { background: #fffaf0; border: 1px solid rgba(217, 155, 22, 0.35); color: #8a5a00; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; gap: 4px; }
+    .crit-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
     .crit-label { font-size: 12.5px; font-weight: 800; color: var(--ink); }
     .star-picker { display: inline-flex; align-items: center; gap: 3px; direction: ltr; }
-    .star-btn {
-      border: 0; background: transparent; padding: 2px; cursor: pointer;
-      color: var(--gold-off); display: grid; place-items: center; transition: transform 0.1s ease;
-    }
-    .star-btn:hover { transform: scale(1.12); }
+    .star-btn { border: 0; background: transparent; padding: 2px; cursor: pointer; color: var(--gold-off); display: grid; place-items: center; }
     .star-btn.on { color: var(--gold); }
     .star-btn svg { width: 22px; height: 22px; }
-
-    .crit-mini-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px;
-    }
-    .crit-mini {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px;
-      padding: 4px 8px; font-size: 11px; font-weight: 800; color: var(--muted);
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .crit-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+    .crit-mini { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 8px; font-size: 11px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
     .crit-mini strong { color: var(--ink); }
-
-    .status-banner {
-      border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800;
-      display: flex; align-items: flex-start; gap: 6px;
-    }
+    .status-banner { border-radius: 12px; padding: 7px 10px; font-size: 11.5px; font-weight: 800; display: flex; align-items: flex-start; gap: 6px; }
     .st-black { background: var(--danger-bg); color: var(--danger); }
     .st-warn { background: var(--warn-bg); color: var(--warn-ink); }
-
-    .btn {
-      border: 0; border-radius: 12px; padding: 9px 12px; font-family: inherit;
-      font-weight: 800; font-size: 12px; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    }
+    .btn { border: 0; border-radius: 12px; padding: 9px 12px; font-family: inherit; font-weight: 800; font-size: 12px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-primary { background: var(--emerald); color: #fff; }
     .btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .rev-card {
-      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: 14px; box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%;
-    }
+    .rev-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); min-width: 0; max-width: 100%; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
     label { display: block; font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 4px; }
-    input, textarea, select {
-      width: 100%; min-width: 0; padding: 9px 12px; border-radius: 13px;
-      border: 1px solid var(--line); background: var(--surface-2);
-      font-family: inherit; font-size: 13px; color: var(--ink);
-    }
-    select {
-      appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-left: 32px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: left 10px center; background-size: 15px;
-    }
-    .quote {
-      background: var(--surface-2); border-right: 3px solid var(--emerald-2);
-      border-radius: 11px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: #223832;
-      overflow-wrap: anywhere;
-    }
-
-    .dock {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 40;
-      width: min(560px, calc(100% - 16px));
-      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px);
-      border: 1px solid var(--line); border-radius: 18px; padding: 4px;
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px;
-      box-shadow: 0 12px 28px rgba(13, 35, 29, 0.16);
-    }
-    .dock button {
-      border: 0; background: transparent; border-radius: 14px; padding: 7px 2px;
-      font-family: inherit; font-weight: 800; font-size: 10.5px; color: var(--muted);
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      min-width: 0;
-    }
+    input, textarea, select { width: 100%; min-width: 0; padding: 9px 12px; border-radius: 13px; border: 1px solid var(--line); background: var(--surface-2); font-family: inherit; font-size: 13px; color: var(--ink); }
+    select { appearance: none; -webkit-appearance: none; -moz-appearance: none; padding-left: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230b6e56' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: left 10px center; background-size: 15px; }
+    .quote { background: var(--surface-2); border-right: 3px solid var(--emerald-2); border-radius: 11px; padding: 9px 12px; margin-top: 8px; font-size: 12.5px; color: #223832; overflow-wrap: anywhere; }
+    .dock { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 40; width: min(560px, calc(100% - 16px)); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(16px); border: 1px solid var(--line); border-radius: 18px; padding: 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; box-shadow: 0 12px 28px rgba(13, 35, 29, 0.16); }
+    .dock button { border: 0; background: transparent; border-radius: 14px; padding: 7px 2px; font-family: inherit; font-weight: 800; font-size: 10.5px; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; }
     .dock button.active { background: var(--mint); color: var(--emerald); }
-
     .app-footer { text-align: center; padding: 16px 12px 10px; font-size: 12px; font-weight: 800; color: var(--muted); line-height: 1.65; }
     .app-footer .footer-sub { display: block; font-size: 11px; font-weight: 700; opacity: 0.85; }
     .hidden { display: none !important; }
-    .toast {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 70;
-      background: #073f32; color: #fff; padding: 9px 16px; border-radius: 999px;
-      font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 26px rgba(0,0,0,0.2);
-      max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .empty {
-      background: var(--surface); border: 1px dashed rgba(11,110,86,0.25);
-      border-radius: 20px; padding: 28px 16px; text-align: center; color: var(--muted); font-weight: 700;
-    }
+    .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 70; background: #073f32; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 800; box-shadow: 0 12px 26px rgba(0,0,0,0.2); max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .empty { background: var(--surface); border: 1px dashed rgba(11,110,86,0.25); border-radius: 20px; padding: 28px 16px; text-align: center; color: var(--muted); font-weight: 700; }
   </style>
 </head>
 <body>
@@ -310,15 +127,13 @@
     <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
     <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   </svg>
 
   <header class="topbar">
     <div class="brand">
       <div class="logo"><svg class="ico-lg"><use href="#i-shield"/></svg></div>
-      <div>
-        <h1>اتحاد أبراج ميدو</h1>
-        <p>بوابة السكان • تصويت واحد لكل ساكن شهرياً</p>
-      </div>
+      <div><h1>اتحاد أبراج ميدو</h1><p>بوابة السكان • تصويت واحد لكل ساكن شهرياً</p></div>
     </div>
     <div class="live-badge"><span class="dot-live"></span><span id="connLabel">مباشر</span></div>
   </header>
@@ -329,17 +144,11 @@
     <section id="view-guards">
       <div class="hero">
         <div class="hero-grid">
-          <div>
-            <h2>فريق الحراسة</h2>
-            <p>متابعة بيانات الحراس والترتيب الشهري والتحذيرات والبلاك ليست.</p>
-          </div>
+          <div><h2>فريق الحراسة</h2><p>متابعة بيانات الحراس والترتيب الشهري والتحذيرات والبلاك ليست.</p></div>
           <div class="hero-star" id="heroStarBox">
             <div class="hero-star-trophy"><svg class="ico-lg"><use href="#i-trophy"/></svg></div>
             <div class="hero-star-body">
-              <div class="hero-star-line">
-                <span class="hero-star-lbl">نجم الشهر:</span>
-                <span class="hero-star-val" id="resSomName">بانتظار التقييمات</span>
-              </div>
+              <div class="hero-star-line"><span class="hero-star-lbl">نجم الشهر:</span><span class="hero-star-val" id="resSomName">بانتظار التقييمات</span></div>
               <div class="hero-star-meta" id="resSomMeta">—</div>
             </div>
             <span class="hero-star-score" id="resSomScore">0.0 / 5</span>
@@ -357,7 +166,7 @@
       </div>
 
       <div class="search-bar">
-        <input id="guardSearch" type="search" placeholder="ابحث بالاسم، الشهرة، أو البرج..." oninput="render()" />
+        <input id="guardSearch" type="search" placeholder="ابحث بالاسم، الشهرة، البرج، أو الهاتف..." oninput="render()" />
         <select id="buildingFilter" onchange="render()"><option value="">كل الأبراج</option></select>
         <select id="guardSort" onchange="render()">
           <option value="default">الترتيب الافتراضي</option>
@@ -374,21 +183,16 @@
       <div class="section-head"><h3><svg class="ico"><use href="#i-userplus"/></svg> اطلب حارس من المرشحين</h3></div>
       <div class="search-bar"><input id="candSearch" type="search" placeholder="ابحث في المرشحين بالاسم أو الخبرة..." oninput="render()" /></div>
       <div class="guards-grid" id="candidatesGrid"></div>
-
       <div class="rev-card hidden" id="requestFormBox" style="margin-top:12px;">
         <h3 style="margin:0 0 10px;" id="reqTitle">إرسال طلب ترشيح حارس</h3>
         <form id="requestForm" class="form-grid">
-          <input type="hidden" id="reqCandId" />
-          <input type="hidden" id="reqCandName" />
+          <input type="hidden" id="reqCandId" /><input type="hidden" id="reqCandName" />
           <div><label>اسم الساكن</label><input id="reqResidentName" required placeholder="أحمد محمود" /></div>
           <div><label>البرج / العمارة</label><input id="reqTower" required placeholder="برج 4" /></div>
           <div><label>رقم الشقة (سري للإدارة)</label><input id="reqApartment" placeholder="شقة 5" /></div>
           <div><label>رقم الهاتف (سري للإدارة)</label><input id="reqPhone" required placeholder="01xxxxxxxxx" /></div>
-          <div style="grid-column:1/-1;"><label>ملاحظات إضافية</label><input id="reqNote" placeholder="مواعيد العمل أو شروط خاصة" /></div>
-          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn btn-primary" style="flex:1;" type="submit"><svg class="ico"><use href="#i-check"/></svg> إرسال الطلب</button>
-            <button class="btn btn-soft" type="button" onclick="$('requestFormBox').classList.add('hidden')">إلغاء</button>
-          </div>
+          <div style="grid-column:1/-1;"><label>ملاحظات إضافية</label><input id="reqNote" /></div>
+          <div style="grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-primary" style="flex:1;" type="submit">إرسال الطلب</button><button class="btn btn-soft" type="button" onclick="$('requestFormBox').classList.add('hidden')">إلغاء</button></div>
         </form>
       </div>
     </section>
@@ -407,32 +211,18 @@
           <div><label>رقم الشقة (سري للإدارة)</label><input id="revApartment" required placeholder="شقة 12" /></div>
           <div><label>اسم الساكن (سري للإدارة)</label><input id="revName" placeholder="أحمد محمود" /></div>
           <div style="grid-column:1/-1;"><label>رقم الهاتف (سري للإدارة)</label><input id="revPhone" required placeholder="01xxxxxxxxx" /></div>
-
           <div class="criteria-box">
-            <div class="criteria-head">
-              <strong style="font-size:13px;">بنود التقييم (من 1 إلى 5 نجوم)</strong>
-              <span class="avg-chip"><svg class="ico" style="width:13px;height:13px;"><use href="#i-star"/></svg> المتوسط: <span id="liveAvgScore">5.0</span> / 5</span>
-            </div>
+            <div class="criteria-head"><strong style="font-size:13px;">بنود التقييم (من 1 إلى 5 نجوم)</strong><span class="avg-chip"><svg class="ico" style="width:13px;height:13px;"><use href="#i-star"/></svg> المتوسط: <span id="liveAvgScore">5.0</span> / 5</span></div>
             <div id="criteriaList"></div>
           </div>
-
-          <div style="grid-column:1/-1;"><label>ملاحظتك (اختياري)</label><textarea id="revNote" rows="3" placeholder="اكتب رأيك باحترام ووضوح..."></textarea></div>
-          <div style="grid-column:1/-1;">
-            <button class="btn btn-primary" style="width:100%;" type="submit"><svg class="ico"><use href="#i-check"/></svg> إرسال التقييم للمراجعة</button>
-          </div>
+          <div style="grid-column:1/-1;"><label>ملاحظتك (اختياري)</label><textarea id="revNote" rows="3"></textarea></div>
+          <div style="grid-column:1/-1;"><button class="btn btn-primary" style="width:100%;" type="submit">إرسال التقييم للمراجعة</button></div>
         </form>
       </div>
-
-      <div style="margin-top:12px;">
-        <div class="section-head"><h3>آراء معتمدة من السكان</h3></div>
-        <div id="approvedReviewsBox"></div>
-      </div>
+      <div style="margin-top:12px;"><div class="section-head"><h3>آراء معتمدة من السكان</h3></div><div id="approvedReviewsBox"></div></div>
     </section>
 
-    <footer class="app-footer">
-      فكرة وتنفيذ م/ محمد خالد
-      <span class="footer-sub">تحت إشراف اتحاد أبراج ميدو</span>
-    </footer>
+    <footer class="app-footer">فكرة وتنفيذ م/ محمد خالد<span class="footer-sub">تحت إشراف اتحاد أبراج ميدو</span></footer>
   </main>
 
   <nav class="dock">
@@ -449,268 +239,87 @@
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
-    const CRITERIA = [
-      { key: "security", label: "الأمن واليقظة" },
-      { key: "cleanliness", label: "النظافة والترتيب" },
-      { key: "conduct", label: "التعامل والأخلاق" },
-      { key: "punctuality", label: "الالتزام والمواعيد" }
-    ];
-    let ratings = { security: 5, cleanliness: 5, conduct: 5, punctuality: 5 };
-
-    let pubGuards = {}, candidates = {}, reviews = {};
-    let filterMode = "all";
+    const CRITERIA = [{ key: "security", label: "الأمن واليقظة" }, { key: "cleanliness", label: "النظافة والترتيب" }, { key: "conduct", label: "التعامل والأخلاق" }, { key: "punctuality", label: "الالتزام والمواعيد" }];
+    let ratings = { security: 5, cleanliness: 5, conduct: 5, punctuality: 5 }, pubGuards = {}, candidates = {}, reviews = {}, filterMode = "all";
     const openGuardIds = new Set();
     const $ = (id) => document.getElementById(id);
 
-    const toast = (m) => {
-      const el = $("toast"); el.textContent = m; el.classList.remove("hidden");
-      clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add("hidden"), 2800);
-    };
+    const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.remove("hidden"); clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.add("hidden"), 2800); };
     const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     const normText = (v) => String(v ?? "").toLowerCase().trim();
-
-    function normPhone(p) {
-      return String(p || "")
-        .replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)])
-        .replace(/\D+/g, "")
-        .replace(/^20/, "0");
-    }
-
-    function normKeyPart(s) {
-      return String(s || "")
-        .trim()
-        .toLowerCase()
-        .replace(/[أإآ]/g, "ا")
-        .replace(/ة/g, "ه")
-        .replace(/\s+/g, "_")
-        .replace(/[^\w\u0600-\u06FF_-]/g, "");
-    }
-
-    function deviceFingerprint() {
-      const raw = [navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join("|");
-      let h = 0;
-      for (let i = 0; i < raw.length; i++) h = ((h << 5) - h + raw.charCodeAt(i)) | 0;
-      return "fp_" + Math.abs(h);
-    }
-
-    function calcOverall() {
-      const vals = CRITERIA.map((c) => Number(ratings[c.key] || 0));
-      return Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2));
-    }
-
-    function renderCriteriaPicker() {
-      $("liveAvgScore").textContent = calcOverall().toFixed(1);
-      $("criteriaList").innerHTML = CRITERIA.map((c) => {
-        const val = Number(ratings[c.key] || 0);
-        let btns = "";
-        for (let i = 1; i <= 5; i++) {
-          btns += `<button type="button" class="star-btn ${i <= val ? "on" : ""}" onclick="setCriterion('${c.key}', ${i})" aria-label="${c.label} ${i}"><svg><use href="#i-star"/></svg></button>`;
-        }
-        return `<div class="crit-row"><span class="crit-label">${c.label}</span><div class="star-picker">${btns}</div></div>`;
-      }).join("");
-    }
-
+    const telHref = (phone) => { const d = String(phone || "").replace(/[٠-٩]/g, (ch) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(ch)]).replace(/\D+/g, ""); return d ? `tel:${d}` : ""; };
+    const normPhone = (p) => String(p || "").replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "").replace(/^20/, "0");
+    const normKeyPart = (s) => String(s || "").trim().toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/\s+/g, "_").replace(/[^\w\u0600-\u06FF_-]/g, "");
+    function deviceFingerprint() { const raw = [navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone].join("|"); let h = 0; for (let i = 0; i < raw.length; i++) h = ((h << 5) - h + raw.charCodeAt(i)) | 0; return "fp_" + Math.abs(h); }
+    const calcOverall = () => Number((CRITERIA.map((c) => Number(ratings[c.key] || 0)).reduce((a, b) => a + b, 0) / CRITERIA.length).toFixed(2));
+    function renderCriteriaPicker() { $("liveAvgScore").textContent = calcOverall().toFixed(1); $("criteriaList").innerHTML = CRITERIA.map((c) => { const val = Number(ratings[c.key] || 0); let btns = ""; for (let i = 1; i <= 5; i++) btns += `<button type="button" class="star-btn ${i <= val ? "on" : ""}" onclick="setCriterion('${c.key}', ${i})"><svg><use href="#i-star"/></svg></button>`; return `<div class="crit-row"><span class="crit-label">${c.label}</span><div class="star-picker">${btns}</div></div>`; }).join(""); }
     window.setCriterion = (key, val) => { ratings[key] = val; renderCriteriaPicker(); };
     window.toggleGuardCard = (id) => { if (openGuardIds.has(id)) openGuardIds.delete(id); else openGuardIds.add(id); render(); };
-
-    function matchesPublicGuardSearch(g, q) {
-      const query = normText(q);
-      if (!query) return true;
-      return [g.name, g.nickname, g.building, g.perks, g.blackReason].some((f) => normText(f).includes(query));
-    }
-    function matchesPublicCandSearch(c, q) {
-      const query = normText(q);
-      if (!query) return true;
-      return [c.name, c.nickname, c.experience, c.notes].some((f) => normText(f).includes(query));
-    }
-    function normalizeSecurityStatus(val) {
-      const s = String(val ?? "").trim().toLowerCase();
-      return (s === "تم الاستعلام" || s === "نعم" || s === "yes" || s === "true" || s === "1" || s === "تم") ? "تم الاستعلام" : "جاري";
-    }
-    function securityPillClass(val) { return normalizeSecurityStatus(val) === "تم الاستعلام" ? "ok" : "warn"; }
-    function formatDate(d) {
-      if (!d) return "—";
-      const parts = String(d).split("-");
-      return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : d;
-    }
-    function formatAgo(d) {
-      if (!d) return "";
-      const dt = new Date(String(d).trim());
-      if (Number.isNaN(dt.getTime())) return "";
+    const matchesPublicGuardSearch = (g, q) => !normText(q) || [g.name, g.nickname, g.building, g.phone, g.perks, g.blackReason].some((f) => normText(f).includes(normText(q)));
+    const matchesPublicCandSearch = (c, q) => !normText(q) || [c.name, c.nickname, c.experience, c.notes].some((f) => normText(f).includes(normText(q)));
+    const normalizeSecurityStatus = (val) => (String(val ?? "").trim().toLowerCase() === "تم الاستعلام" || /^(نعم|yes|true|1|تم)$/i.test(String(val ?? "").trim())) ? "تم الاستعلام" : "جاري";
+    const securityPillClass = (val) => normalizeSecurityStatus(val) === "تم الاستعلام" ? "ok" : "warn";
+    function formatDate(d) { if (!d) return "—"; const p = String(d).split("-"); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; }
+    function formatAgoShort(d) {
+      if (!d) return ""; const dt = new Date(String(d).trim()); if (Number.isNaN(dt.getTime())) return "";
       const days = Math.max(0, Math.floor((Date.now() - dt.getTime()) / 86400000));
-      if (days === 0) return "من اليوم";
-      const y = Math.floor(days / 365), m = Math.floor((days % 365) / 30), rem = (days % 365) % 30;
-      const parts = [];
-      if (y) parts.push(y === 1 ? "سنة" : y === 2 ? "سنتان" : `${y} سنوات`);
-      if (m) parts.push(m === 1 ? "شهر" : m === 2 ? "شهران" : `${m} أشهر`);
-      if (!parts.length) parts.push(rem === 1 ? "يوم واحد" : `${rem} أيام`);
-      return `من ${parts.join(" و ")}`;
+      if (days === 0) return "منذ اليوم";
+      const y = Math.floor(days / 365); if (y) return y === 1 ? "منذ سنة" : y === 2 ? "منذ سنتين" : `منذ ${y} سنوات`;
+      const m = Math.floor(days / 30); if (m) return m === 1 ? "منذ شهر" : m === 2 ? "منذ شهرين" : `منذ ${m} أشهر`;
+      return days === 1 ? "منذ يوم" : `منذ ${days} أيام`;
     }
-    function renderStars(score) {
-      const rounded = Math.round(Number(score || 0));
-      let html = `<span class="stars-row">`;
-      for (let i = 1; i <= 5; i++) html += `<svg class="star-ico ${i <= rounded ? "on" : ""}"><use href="#i-star"/></svg>`;
-      return html + `</span>`;
-    }
-    function classify(g) {
-      const isBlack = g.status === "blacklisted";
-      const isWarn = !isBlack && Number(g.approvedCount || 0) > 0 && Number(g.avgRating || 0) <= 3;
-      return { isBlack, isWarn };
-    }
-
+    function renderStars(score) { const r = Math.round(Number(score || 0)); let h = `<span class="stars-row">`; for (let i = 1; i <= 5; i++) h += `<svg class="star-ico ${i <= r ? "on" : ""}"><use href="#i-star"/></svg>`; return h + `</span>`; }
+    function classify(g) { const isBlack = g.status === "blacklisted"; const isWarn = !isBlack && Number(g.approvedCount || 0) > 0 && Number(g.avgRating || 0) <= 3; return { isBlack, isWarn }; }
     function getGuardCriteriaSummary(guardId) {
       const app = Object.values(reviews || {}).filter((r) => r.guardId === guardId && r.status === "approved" && r.criteria);
       if (!app.length) return null;
-      const keys = ["security", "cleanliness", "conduct", "punctuality"];
-      const sums = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
-      const counts = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
-      app.forEach((r) => {
-        keys.forEach((k) => {
-          const v = Number(r.criteria[k]);
-          if (v > 0) { sums[k] += v; counts[k] += 1; }
-        });
-      });
-      const avg = {};
-      let any = false;
-      keys.forEach((k) => {
-        if (counts[k]) { avg[k] = Number((sums[k] / counts[k]).toFixed(1)); any = true; }
-        else avg[k] = 0;
-      });
+      const keys = ["security", "cleanliness", "conduct", "punctuality"], sums = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 }, counts = { security: 0, cleanliness: 0, conduct: 0, punctuality: 0 };
+      app.forEach((r) => keys.forEach((k) => { const v = Number(r.criteria[k]); if (v > 0) { sums[k] += v; counts[k] += 1; } }));
+      const avg = {}; let any = false;
+      keys.forEach((k) => { avg[k] = counts[k] ? (any = true, Number((sums[k] / counts[k]).toFixed(1))) : 0; });
       return any ? avg : null;
     }
-
-    window.setFilter = (f) => {
-      filterMode = f;
-      document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f));
-      render();
-    };
-
-    window.openRequestForm = (candId, candName) => {
-      $("reqCandId").value = candId;
-      $("reqCandName").value = candName;
-      $("reqTitle").textContent = `طلب ترشيح: ${candName}`;
-      $("requestFormBox").classList.remove("hidden");
-      $("requestFormBox").scrollIntoView({ behavior: "smooth" });
-    };
+    window.setFilter = (f) => { filterMode = f; document.querySelectorAll(".chip-btn").forEach((b) => b.classList.toggle("active", b.dataset.f === f)); render(); };
+    window.openRequestForm = (candId, candName) => { $("reqCandId").value = candId; $("reqCandName").value = candName; $("reqTitle").textContent = `طلب ترشيح: ${candName}`; $("requestFormBox").classList.remove("hidden"); $("requestFormBox").scrollIntoView({ behavior: "smooth" }); };
 
     $("requestForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = "req_" + Date.now();
-      await db.ref(`guard_requests/${id}`).set({
-        id,
-        candidateId: $("reqCandId").value,
-        candidateName: $("reqCandName").value,
-        residentName: $("reqResidentName").value.trim(),
-        tower: $("reqTower").value.trim(),
-        apartment: $("reqApartment").value.trim(),
-        residentPhone: $("reqPhone").value.trim(),
-        note: $("reqNote").value.trim(),
-        status: "pending",
-        createdAt: Date.now()
-      });
-      $("requestForm").reset();
-      $("requestFormBox").classList.add("hidden");
-      toast("تم إرسال طلبك لرئيس الاتحاد");
+      e.preventDefault(); const id = "req_" + Date.now();
+      await db.ref(`guard_requests/${id}`).set({ id, candidateId: $("reqCandId").value, candidateName: $("reqCandName").value, residentName: $("reqResidentName").value.trim(), tower: $("reqTower").value.trim(), apartment: $("reqApartment").value.trim(), residentPhone: $("reqPhone").value.trim(), note: $("reqNote").value.trim(), status: "pending", createdAt: Date.now() });
+      $("requestForm").reset(); $("requestFormBox").classList.add("hidden"); toast("تم إرسال طلبك لرئيس الاتحاد");
     });
 
     $("reviewForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const guardId = $("revGuard").value;
-      if (!guardId) return toast("اختر حارساً أولاً");
-
-      const towerRaw = $("revTower").value.trim();
-      const aptRaw = $("revApartment").value.trim();
-      const residentName = $("revName").value.trim();
-      const phone = normPhone($("revPhone").value);
-      const towerKey = normKeyPart(towerRaw);
-      const aptKey = normKeyPart(aptRaw);
-      const nameKey = normKeyPart(residentName);
-      const fp = deviceFingerprint();
-
+      e.preventDefault(); const guardId = $("revGuard").value; if (!guardId) return toast("اختر حارساً أولاً");
+      const towerRaw = $("revTower").value.trim(), aptRaw = $("revApartment").value.trim(), residentName = $("revName").value.trim(), phone = normPhone($("revPhone").value);
+      const towerKey = normKeyPart(towerRaw), aptKey = normKeyPart(aptRaw), nameKey = normKeyPart(residentName), fp = deviceFingerprint();
       if (!phone || phone.length < 10) return toast("اكتب رقم هاتف صحيح");
       if (!towerKey || !aptKey) return toast("اكتب البرج ورقم الشقة");
-
-      const now = new Date();
-      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      const localKey = `mido_voted_${ym}_${guardId}`;
-      if (localStorage.getItem(localKey) === "1") {
-        return toast("تم تسجيل تقييم لهذا الحارس من هذا الجهاز هذا الشهر");
-      }
-
-      const voteKeys = [
-        `phone_${phone}_${guardId}`,
-        `apt_${towerKey}_${aptKey}_${guardId}`,
-        nameKey ? `name_${towerKey}_${nameKey}_${guardId}` : "",
-        `${fp}_${guardId}`
-      ].filter(Boolean);
-
+      const now = new Date(), ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`, localKey = `mido_voted_${ym}_${guardId}`;
+      if (localStorage.getItem(localKey) === "1") return toast("تم تسجيل تقييم لهذا الحارس من هذا الجهاز هذا الشهر");
+      const voteKeys = [`phone_${phone}_${guardId}`, `apt_${towerKey}_${aptKey}_${guardId}`, nameKey ? `name_${towerKey}_${nameKey}_${guardId}` : "", `${fp}_${guardId}`].filter(Boolean);
       const snaps = await Promise.all(voteKeys.map((k) => db.ref(`resident_votes_monthly/${ym}/${k}`).get()));
-      if (snaps.some((s) => s.exists())) {
-        localStorage.setItem(localKey, "1");
-        return toast("تم تسجيل تقييم لهذا الحارس مسبقاً هذا الشهر");
-      }
-
-      const id = "rev_" + Date.now();
-      const overall = calcOverall();
-      const note = $("revNote").value.trim();
-
-      const updates = {};
-      updates[`reviews/${id}`] = {
-        guardId,
-        overall,
-        criteria: { ...ratings },
-        note,
-        tower: towerRaw,
-        status: "pending",
-        month: ym,
-        createdAt: Date.now()
-      };
-      updates[`reviews_private/${id}`] = {
-        residentName,
-        tower: towerRaw,
-        apartment: aptRaw,
-        phone,
-        fp,
-        createdAt: Date.now()
-      };
+      if (snaps.some((s) => s.exists())) { localStorage.setItem(localKey, "1"); return toast("تم تسجيل تقييم لهذا الحارس مسبقاً هذا الشهر"); }
+      const id = "rev_" + Date.now(), updates = {};
+      updates[`reviews/${id}`] = { guardId, overall: calcOverall(), criteria: { ...ratings }, note: $("revNote").value.trim(), tower: towerRaw, status: "pending", month: ym, createdAt: Date.now() };
+      updates[`reviews_private/${id}`] = { residentName, tower: towerRaw, apartment: aptRaw, phone, fp, createdAt: Date.now() };
       voteKeys.forEach((k) => { updates[`resident_votes_monthly/${ym}/${k}`] = true; });
-
-      await db.ref().update(updates);
-      localStorage.setItem(localKey, "1");
-
-      $("reviewForm").reset();
-      ratings = { security: 5, cleanliness: 5, conduct: 5, punctuality: 5 };
-      renderCriteriaPicker();
-      toast("تم إرسال التقييم للمراجعة");
+      await db.ref().update(updates); localStorage.setItem(localKey, "1");
+      $("reviewForm").reset(); ratings = { security: 5, cleanliness: 5, conduct: 5, punctuality: 5 }; renderCriteriaPicker(); toast("تم إرسال التقييم للمراجعة");
     });
 
     function render() {
       const list = Object.values(pubGuards || {});
-      const som = list
-        .filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0)
-        .sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
+      const som = list.filter((g) => g.status !== "blacklisted" && Number(g.approvedCount || 0) > 0).sort((a, b) => (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0)))[0];
+      if (som) { $("resSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`; $("resSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`; $("resSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`; }
+      else { $("resSomName").textContent = "بانتظار التقييمات"; $("resSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر"; $("resSomScore").textContent = "0.0 / 5"; }
 
-      if (som) {
-        $("resSomName").textContent = `${som.name}${som.nickname ? ` (${som.nickname})` : ""}`;
-        $("resSomMeta").textContent = `${som.building || "—"} • ${som.approvedCount || 0} تقييم معتمد`;
-        $("resSomScore").textContent = `${Number(som.avgRating || 0).toFixed(1)} / 5`;
-      } else {
-        $("resSomName").textContent = "بانتظار التقييمات";
-        $("resSomMeta").textContent = "لا توجد تقييمات معتمدة هذا الشهر";
-        $("resSomScore").textContent = "0.0 / 5";
-      }
-
-      const sel = $("revGuard"), prevVal = sel.value;
-      const activeGuards = list.filter((g) => g.status !== "blacklisted");
+      const sel = $("revGuard"), prevVal = sel.value, activeGuards = list.filter((g) => g.status !== "blacklisted");
       sel.innerHTML = activeGuards.map((g) => `<option value="${esc(g.id)}">${esc(g.name)} (${esc(g.building || "-")})</option>`).join("");
       if (prevVal && activeGuards.some((g) => g.id === prevVal)) sel.value = prevVal;
 
       const bSelect = $("buildingFilter"), prevB = bSelect ? bSelect.value : "";
       const buildings = [...new Set(list.map((g) => String(g.building || "").trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
-      if (bSelect) {
-        bSelect.innerHTML = `<option value="">كل الأبراج</option>` + buildings.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
-        if (buildings.includes(prevB)) bSelect.value = prevB;
-      }
+      if (bSelect) { bSelect.innerHTML = `<option value="">كل الأبراج</option>` + buildings.map((b) => `<option value="${esc(b)}">${esc(b)}</option>`).join(""); if (buildings.includes(prevB)) bSelect.value = prevB; }
 
       const q = $("guardSearch")?.value || "", bFilter = bSelect?.value || "", sortMode = $("guardSort")?.value || "default";
       const visible = list.filter((g) => {
@@ -719,120 +328,64 @@
         if (filterMode === "blacklist" && !isBlack) return false;
         if (bFilter && String(g.building || "").trim() !== bFilter) return false;
         return matchesPublicGuardSearch(g, q);
-      }).sort((a, b) => {
-        if (sortMode === "rating_desc") return (Number(b.avgRating || 0) - Number(a.avgRating || 0)) || (Number(b.approvedCount || 0) - Number(a.approvedCount || 0));
-        if (sortMode === "rating_asc") return (Number(a.avgRating || 0) - Number(b.avgRating || 0));
-        if (sortMode === "name") return String(a.name || "").localeCompare(String(b.name || ""), "ar");
-        return 0;
-      });
+      }).sort((a, b) => sortMode === "rating_desc" ? ((Number(b.avgRating||0)-Number(a.avgRating||0))||(Number(b.approvedCount||0)-Number(a.approvedCount||0))) : sortMode === "rating_asc" ? (Number(a.avgRating||0)-Number(b.avgRating||0)) : sortMode === "name" ? String(a.name||"").localeCompare(String(b.name||""),"ar") : 0);
 
       $("guardsGrid").innerHTML = visible.length ? visible.map((g) => {
         const { isBlack, isWarn } = classify(g), isOpen = openGuardIds.has(g.id);
-        const secLabel = normalizeSecurityStatus(g.securityCheck), secCls = securityPillClass(g.securityCheck);
-        const drugDone = g.drugTest === "تم", drugAgo = drugDone && g.drugTestDate ? formatAgo(g.drugTestDate) : "";
+        const tenureTxt = g.startDate ? (formatAgoShort(g.startDate) || `تعيين ${formatDate(g.startDate)}`) : "";
+        const rawPhone = String(g.phone || "").trim();
+        const phonePart = rawPhone ? ` • هاتف: ${esc(rawPhone)}` : "";
+        const phoneHref = telHref(rawPhone);
+        const callBtnHtml = phoneHref ? `<a class="btn btn-primary" href="${esc(phoneHref)}" onclick="event.stopPropagation()"><svg class="ico"><use href="#i-phone"/></svg> اتصال مباشر</a>` : "";
+        const drugDone = g.drugTest === "تم", drugAgo = drugDone && g.drugTestDate ? formatAgoShort(g.drugTestDate) : "";
         const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
         const statusMini = isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
         const banner = isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>` : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
         const critAvg = getGuardCriteriaSummary(g.id);
-        const critSummaryHtml = critAvg ? `
-          <div class="crit-mini-grid" style="margin:0;">
-            <div class="crit-mini"><span>الأمن</span><strong>${critAvg.security}/5</strong></div>
-            <div class="crit-mini"><span>النظافة</span><strong>${critAvg.cleanliness}/5</strong></div>
-            <div class="crit-mini"><span>التعامل</span><strong>${critAvg.conduct}/5</strong></div>
-            <div class="crit-mini"><span>الالتزام</span><strong>${critAvg.punctuality}/5</strong></div>
-          </div>` : "";
+        const critSummaryHtml = critAvg ? `<div class="crit-mini-grid" style="margin:0;"><div class="crit-mini"><span>الأمن</span><strong>${critAvg.security}/5</strong></div><div class="crit-mini"><span>النظافة</span><strong>${critAvg.cleanliness}/5</strong></div><div class="crit-mini"><span>التعامل</span><strong>${critAvg.conduct}/5</strong></div><div class="crit-mini"><span>الالتزام</span><strong>${critAvg.punctuality}/5</strong></div></div>` : "";
         return `
           <div class="g-card ${isBlack ? "is-black" : isWarn ? "is-warn" : ""} ${isOpen ? "is-open" : ""}">
             <div class="g-head" onclick="toggleGuardCard('${esc(g.id)}')">
               <div class="g-head-left">
                 <div class="g-name">${esc(g.name)}${g.nickname ? ` (${esc(g.nickname)})` : ""}</div>
-                <div class="g-meta">${esc(g.building || "—")}${g.nickname ? ` • الشهرة: ${esc(g.nickname)}` : ""}</div>
+                <div class="g-meta">${esc(g.building || "—")}${tenureTxt ? ` • ${esc(tenureTxt)}` : ""}${phonePart}</div>
               </div>
-              <div class="g-head-right">
-                ${statusMini}
-                <span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${Number(g.avgRating || 0).toFixed(1)}</span>
-                <span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span>
-              </div>
+              <div class="g-head-right">${statusMini}<span class="g-mini-score"><svg class="star-ico on" style="width:12px;height:12px;"><use href="#i-star"/></svg>${Number(g.avgRating || 0).toFixed(1)}</span><span class="g-chev"><svg class="ico" style="width:14px;height:14px;"><use href="#i-chev"/></svg></span></div>
             </div>
             <div class="g-details">
               <div class="meta-pills">
                 <span class="meta-pill">البرج: ${esc(g.building || "—")}</span>
                 <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
                 <span class="meta-pill"><svg class="ico" style="width:12px;height:12px;"><use href="#i-cal"/></svg> التعيين: ${formatDate(g.startDate)}</span>
-                <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
+                <span class="meta-pill ${securityPillClass(g.securityCheck)}">استعلام أمني: ${esc(normalizeSecurityStatus(g.securityCheck))}</span>
                 <span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugTxt)}</span>
               </div>
               ${banner}
               ${critSummaryHtml}
-              <div class="rate-row">
-                <span class="g-meta">(${Number(g.approvedCount || 0)}) ${Number(g.avgRating || 0).toFixed(1)}</span>
-                ${renderStars(g.avgRating)}
-              </div>
+              <div class="rate-row"><span class="g-meta">(${Number(g.approvedCount || 0)}) ${Number(g.avgRating || 0).toFixed(1)}</span>${renderStars(g.avgRating)}</div>
+              ${callBtnHtml}
             </div>
           </div>`;
       }).join("") : `<div class="empty">لا يوجد حراس مطابقون للبحث أو التصنيف</div>`;
 
       const blackList = list.filter((g) => g.status === "blacklisted");
-      $("blacklistGrid").innerHTML = blackList.length ? blackList.map((g) => `
-        <div class="g-card is-black">
-          <div class="g-name">${esc(g.name)}</div>
-          <div class="g-meta">${esc(g.building || "—")}</div>
-          <div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(g.blackReason || "مُدرج في القائمة السوداء")}</span></div>
-        </div>`).join("") : `<div class="empty">لا يوجد حراس في القائمة السوداء حالياً.</div>`;
+      $("blacklistGrid").innerHTML = blackList.length ? blackList.map((g) => `<div class="g-card is-black"><div class="g-name">${esc(g.name)}</div><div class="g-meta">${esc(g.building || "—")}${g.phone ? ` • هاتف: ${esc(g.phone)}` : ""}</div><div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(g.blackReason || "مُدرج في القائمة السوداء")}</span></div></div>`).join("") : `<div class="empty">لا يوجد حراس في القائمة السوداء حالياً.</div>`;
 
-      const candQ = $("candSearch")?.value || "";
-      const candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesPublicCandSearch(c, candQ));
+      const candQ = $("candSearch")?.value || "", candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesPublicCandSearch(c, candQ));
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
-        const hired = c.status === "hired";
-        const secLabel = normalizeSecurityStatus(c.securityCheck), secCls = securityPillClass(c.securityCheck);
-        const drugDone = c.drugTest === "تم", drugAgo = drugDone && c.drugTestDate ? formatAgo(c.drugTestDate) : "";
-        return `
-          <div class="g-card">
-            <div class="g-name">${esc(c.name)}${c.nickname ? ` (${esc(c.nickname)})` : ""}</div>
-            <div class="g-meta">${c.age ? `${esc(c.age)} سنة` : ""}${c.experience ? (c.age ? " • " : "") + esc(c.experience) : ""}</div>
-            <div class="meta-pills">
-              <span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span>
-              <span class="meta-pill ${secCls}">استعلام أمني: ${esc(secLabel)}</span>
-              <span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا")}</span>
-            </div>
-            ${c.notes ? `<div class="g-meta">${esc(c.notes)}</div>` : ""}
-            <button class="btn btn-primary" ${hired ? "disabled" : ""} onclick="openRequestForm('${esc(id)}','${esc(c.name)}')">${hired ? "تم التعيين" : "طلب هذا الحارس"}</button>
-          </div>`;
+        const hired = c.status === "hired", drugDone = c.drugTest === "تم", drugAgo = drugDone && c.drugTestDate ? formatAgoShort(c.drugTestDate) : "";
+        return `<div class="g-card"><div class="g-name">${esc(c.name)}</div><div class="g-meta">${esc(c.experience || "")}</div><div class="meta-pills"><span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span><span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا")}</span></div><button class="btn btn-primary" ${hired ? "disabled" : ""} onclick="openRequestForm('${esc(id)}','${esc(c.name)}')">${hired ? "تم التعيين" : "طلب هذا الحارس"}</button></div>`;
       }).join("") : `<div class="empty">لا يوجد مرشحون مطابقون للبحث.</div>`;
 
       const approved = Object.values(reviews || {}).filter((r) => r.status === "approved").sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
       $("approvedReviewsBox").innerHTML = approved.length ? approved.map((r) => {
-        const g = pubGuards[r.guardId] || {};
-        const rawTower = String(r.tower || "").trim();
+        const g = pubGuards[r.guardId] || {}, rawTower = String(r.tower || "").trim();
         const who = rawTower ? `ساكن ${/^(برج|عمارة)/i.test(rawTower) ? rawTower : "برج " + rawTower}` : "مقيم بأبراج ميدو";
-        const cr = r.criteria || {};
-        const critHtml = (cr.security || cr.cleanliness || cr.conduct || cr.punctuality) ? `
-          <div class="crit-mini-grid">
-            <div class="crit-mini"><span>الأمن</span><strong>${Number(cr.security || 0)}/5</strong></div>
-            <div class="crit-mini"><span>النظافة</span><strong>${Number(cr.cleanliness || 0)}/5</strong></div>
-            <div class="crit-mini"><span>التعامل</span><strong>${Number(cr.conduct || 0)}/5</strong></div>
-            <div class="crit-mini"><span>الالتزام</span><strong>${Number(cr.punctuality || 0)}/5</strong></div>
-          </div>` : "";
-        return `
-          <div class="rev-card" style="margin-bottom:10px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <strong>${esc(who)}</strong>
-              <span class="meta-pill ok">${Number(r.overall || 0).toFixed(1)}/5</span>
-            </div>
-            <div class="g-meta" style="margin-top:4px;">لـ: ${esc(g.name || "حارس")}</div>
-            ${critHtml}
-            ${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}
-          </div>`;
+        return `<div class="rev-card" style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${esc(who)}</strong><span class="meta-pill ok">${Number(r.overall || 0).toFixed(1)}/5</span></div><div class="g-meta" style="margin-top:4px;">لـ: ${esc(g.name || "حارس")}</div>${r.note ? `<div class="quote">"${esc(r.note)}"</div>` : ""}</div>`;
       }).join("") : `<div class="empty">لا توجد تقييمات معتمدة بعد.</div>`;
     }
 
-    document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => {
-      document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active"));
-      b.classList.add("active");
-      const v = b.dataset.v;
-      ["guards", "candidates", "blacklist", "review"].forEach((k) => $("view-" + k).classList.toggle("hidden", k !== v));
-    }));
-
+    document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active")); b.classList.add("active"); const v = b.dataset.v; ["guards", "candidates", "blacklist", "review"].forEach((k) => $("view-" + k).classList.toggle("hidden", k !== v)); }));
     renderCriteriaPicker();
     db.ref(".info/connected").on("value", (s) => $("connLabel").textContent = s.val() ? "مباشر" : "أوفلاين");
     db.ref("public_guards").on("value", (s) => { pubGuards = s.val() || {}; render(); });
