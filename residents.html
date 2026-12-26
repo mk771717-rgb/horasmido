@@ -260,6 +260,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const DB_URL = "https://horasmido-413c3-default-rtdb.europe-west1.firebasedatabase.app/";
+    const DEFAULT_BLACKLIST_MSG = "تنبيه إداري: تم استبعاد شخص من العمل بالمنظومة لعدم استيفاء الاشتراطات يُرجى عدم التعامل معه";
     if (!firebase.apps.length) firebase.initializeApp({ databaseURL: DB_URL });
     const db = firebase.database();
 
@@ -281,6 +282,17 @@
     const telHref = (phone) => { const d = String(phone || "").replace(/[٠-٩]/g, (ch) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(ch)]).replace(/\D+/g, ""); return d ? `tel:${d}` : ""; };
     const normPhone = (p) => String(p || "").replace(/[٠-٩]/g, (d) => "0123456789"["٠١٢٣٤٥٦٧٨٩".indexOf(d)]).replace(/\D+/g, "").replace(/^20/, "0");
     const normKeyPart = (s) => String(s || "").trim().toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/\s+/g, "_").replace(/[^\w\u0600-\u06FF_-]/g, "");
+
+    const isDrugNegative = (val) => {
+      const s = String(val ?? "").trim().toLowerCase();
+      return s === "سلبي" || s === "تم" || s === "نعم" || s === "true" || s === "1";
+    };
+    function getDrugBadge(g, agoFn) {
+      const neg = isDrugNegative(g.drugTest);
+      const ago = neg && g.drugTestDate && typeof agoFn === "function" ? agoFn(g.drugTestDate) : "";
+      return { cls: neg ? "ok" : "danger", label: neg ? (ago ? `سلبي (${ago})` : "سلبي") : "قيد الاستكمال" };
+    }
+    const getBlacklistReason = (r) => String(r || "").trim() || DEFAULT_BLACKLIST_MSG;
 
     function loadResidentProfile() {
       try {
@@ -471,12 +483,11 @@
         const phonePart = rawPhone ? ` • هاتف: ${esc(rawPhone)}` : "";
         const phoneHref = telHref(rawPhone);
         const callBtnHtml = (!isArch && phoneHref) ? `<a class="btn btn-primary" href="${esc(phoneHref)}" onclick="event.stopPropagation()"><svg class="ico"><use href="#i-phone"/></svg> اتصال مباشر</a>` : "";
-        const drugDone = g.drugTest === "تم", drugAgo = drugDone && g.drugTestDate ? formatAgoShort(g.drugTestDate) : "";
-        const drugTxt = drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : (g.drugTest || "لا");
+        const drug = getDrugBadge(g, formatAgoShort);
         const statusMini = isArch ? `<span class="meta-pill arch" style="padding:2px 6px;font-size:10px;">أرشيف</span>` : isBlack ? `<span class="meta-pill danger" style="padding:2px 6px;font-size:10px;">بلاك ليست</span>` : isWarn ? `<span class="meta-pill warn" style="padding:2px 6px;font-size:10px;">تحذير</span>` : "";
         const banner = isArch
           ? `<div class="status-banner st-arch"><svg class="ico"><use href="#i-archive"/></svg><span>غادر البرج${g.leftAt ? " في " + formatDate(g.leftAt) : ""}${g.leaveReason ? " — " + esc(g.leaveReason) : ""}</span></div>`
-          : isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>بلاك ليست${g.blackReason ? " — " + esc(g.blackReason) : ""}</span></div>`
+          : isBlack ? `<div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(getBlacklistReason(g.blackReason))}</span></div>`
           : isWarn ? `<div class="status-banner st-warn"><svg class="ico"><use href="#i-warn"/></svg><span>قائمة التحذيرات (تقييم 3 فأقل)</span></div>` : "";
         const hist = Array.isArray(g.ratingHistory) && g.ratingHistory.length ? g.ratingHistory : (isArch ? buildGuardMonthlyHistory(g.id) : []);
         const histHtml = hist.length ? `<div class="history-box"><strong style="font-size:11.5px;">سجل التقييمات في الشهور:</strong>${hist.map((h) => `<div class="history-row"><span>${esc(monthLabel(h.month))}</span><span>${Number(h.avg || 0).toFixed(1)} / 5 (${h.count})</span></div>`).join("")}</div>` : "";
@@ -499,7 +510,7 @@
                 <span class="meta-pill">الأبناء: ${Number(g.children ?? 0)}</span>
                 <span class="meta-pill"><svg class="ico" style="width:12px;height:12px;"><use href="#i-cal"/></svg> التعيين: ${formatDate(g.startDate)}</span>
                 <span class="meta-pill ${securityPillClass(g.securityCheck)}">استعلام أمني: ${esc(normalizeSecurityStatus(g.securityCheck))}</span>
-                <span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugTxt)}</span>
+                <span class="meta-pill ${drug.cls}">تحليل المخدرات: ${esc(drug.label)}</span>
               </div>
               ${banner}
               ${critSummaryHtml}
@@ -511,12 +522,13 @@
       }).join("") : `<div class="empty">لا يوجد حراس مطابقون للبحث أو التصنيف</div>`;
 
       const blackList = activeList.filter((g) => g.status === "blacklisted");
-      $("blacklistGrid").innerHTML = blackList.length ? blackList.map((g) => `<div class="g-card is-black"><div class="g-name">${esc(g.name)}</div><div class="g-meta">${esc(g.building || "—")}${g.phone ? ` • هاتف: ${esc(g.phone)}` : ""}</div><div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(g.blackReason || "مُدرج في القائمة السوداء")}</span></div></div>`).join("") : `<div class="empty">لا يوجد حراس في القائمة السوداء حالياً.</div>`;
+      $("blacklistGrid").innerHTML = blackList.length ? blackList.map((g) => `<div class="g-card is-black"><div class="g-name">${esc(g.name)}</div><div class="g-meta">${esc(g.building || "—")}${g.phone ? ` • هاتف: ${esc(g.phone)}` : ""}</div><div class="status-banner st-black"><svg class="ico"><use href="#i-ban"/></svg><span>${esc(getBlacklistReason(g.blackReason))}</span></div></div>`).join("") : `<div class="empty">لا يوجد حراس في القائمة السوداء حالياً.</div>`;
 
       const candQ = $("candSearch")?.value || "", candEntries = Object.entries(candidates || {}).filter(([id, c]) => matchesPublicCandSearch(c, candQ));
       $("candidatesGrid").innerHTML = candEntries.length ? candEntries.map(([id, c]) => {
-        const hired = c.status === "hired", drugDone = c.drugTest === "تم", drugAgo = drugDone && c.drugTestDate ? formatAgoShort(c.drugTestDate) : "";
-        return `<div class="g-card"><div class="g-name">${esc(c.name)}</div><div class="g-meta">${esc(c.experience || "")}</div><div class="meta-pills"><span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span><span class="meta-pill ${drugDone ? "ok" : "danger"}">تحليل مخدرات: ${esc(drugDone ? (drugAgo ? `تم (${drugAgo})` : "تم") : "لا")}</span></div><button class="btn btn-primary" ${hired ? "disabled" : ""} onclick="openRequestForm('${esc(id)}','${esc(c.name)}')">${hired ? "تم التعيين" : "طلب هذا الحارس"}</button></div>`;
+        const hired = c.status === "hired";
+        const drug = getDrugBadge(c, formatAgoShort);
+        return `<div class="g-card"><div class="g-name">${esc(c.name)}</div><div class="g-meta">${esc(c.experience || "")}</div><div class="meta-pills"><span class="meta-pill ${hired ? "booked" : "ok"}">${hired ? "تم التعيين" : "متاح للترشيح"}</span><span class="meta-pill ${drug.cls}">تحليل المخدرات: ${esc(drug.label)}</span></div><button class="btn btn-primary" ${hired ? "disabled" : ""} onclick="openRequestForm('${esc(id)}','${esc(c.name)}')">${hired ? "تم التعيين" : "طلب هذا الحارس"}</button></div>`;
       }).join("") : `<div class="empty">لا يوجد مرشحون حالياً — يمكنك إرسال طلب عام من النموذج بالأسفل.</div>`;
 
       const approved = Object.values(reviews || {}).filter((r) => r.status === "approved").sort((a,b) => (b.createdAt||0)-(a.createdAt||0));
