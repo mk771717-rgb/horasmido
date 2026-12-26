@@ -40,8 +40,8 @@
     .brand h1 { margin: 0; font-size: 14.5px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brand p { margin: 0; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .live-badge {
-      display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; background: var(--mint); color: var(--emerald);
-      border: 1px solid rgba(11, 110, 86, 0.18); padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; white-space: nowrap; background: var(--mint); color: var(--emerald);
+      border: 1px solid rgba(11, 110, 86, 0.18); padding: 5px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
     }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: #14b88a; box-shadow: 0 0 0 3px rgba(20,184,138,0.22); }
     .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 10px; display: grid; gap: 10px; }
@@ -203,7 +203,7 @@
       <div class="logo"><svg class="ico-lg"><use href="#i-shield"/></svg></div>
       <div><h1>اتحاد أبراج ميدو</h1><p>لوحة رئيس الاتحاد</p></div>
     </div>
-    <div class="live-badge"><span class="dot-live"></span><span id="connLabel">مزامنة</span></div>
+    <div class="live-badge"><span class="dot-live"></span><span id="connLabel">بث تجريبي</span></div>
   </header>
 
   <div class="toast hidden" id="toast"></div>
@@ -892,7 +892,7 @@
     }
 
     document.querySelectorAll(".dock button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".dock button").forEach((x) => x.classList.remove("active")); b.classList.add("active"); const v = b.dataset.v; ["guards", "candidates", "requests", "reviews", "share"].forEach((k) => $("view-" + k).classList.toggle("hidden", k !== v)); }));
-    db.ref(".info/connected").on("value", (s) => $("connLabel").textContent = s.val() ? "مباشر" : "أوفلاين");
+    db.ref(".info/connected").on("value", (s) => $("connLabel").textContent = s.val() ? "بث تجريبي" : "أوفلاين");
     db.ref("public_guards").on("value", (s) => { pubGuards = s.val() || {}; render(); });
     db.ref("archived_guards").on("value", (s) => { archivedGuards = s.val() || {}; render(); });
     db.ref("private_guards").on("value", (s) => { privGuards = s.val() || {}; render(); });
